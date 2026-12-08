@@ -1,0 +1,22 @@
+{
+  "name": "@captionit/shared",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./remotion": "./src/remotion/index.ts",
+    "./composition": "./src/remotion/CaptionedVideo.tsx"
+  },
+  "dependencies": {
+    "@remotion/google-fonts": "4.0.549",
+    "remotion": "4.0.549"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0"
+  }
+}
