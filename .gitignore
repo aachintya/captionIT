@@ -1,0 +1,21 @@
+node_modules/
+.env
+data/
+python/.venv/
+__pycache__/
+web/dist/
+*.log
+.DS_Store
+model-compare/.env
+# Benchmark fixtures and saved runs are kept (docs/benchmark-report.md cites them).
+# Only the large app-timing clips and scratch audio are left out.
+model-compare/clips/reel-67s-1080p.mp4
+model-compare/clips/deal-colour.mp4
+model-compare/results/tmp/
+# Real creator clips: used locally under fair use, never committed.
+model-compare/clips-real/
+model-compare/results/transcripts-real/
+!model-compare/results/*.log
+
+# Local tool config
+.claude/
