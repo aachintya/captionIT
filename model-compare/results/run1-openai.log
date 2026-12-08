@@ -1,0 +1,97 @@
+
+=== gpt-5-nano ===
+  run 1 PASS free-ambiguous         4130ms 
+  run 1 FAIL free-both              1830ms missing set_word_style {"tool":"set_word_style","word_ids":["w5","w21"],"color":"yellow"}; got set_word_style({"color":"#FFD400","word_ids":["w6","w21"]})
+  run 1 PASS free-second            2215ms 
+  run 1 PASS free-first-line        2145ms 
+  run 1 PASS last-line-angry        1688ms 
+  run 1 PASS position-top           2177ms 
+  run 1 PASS position-middle        1849ms 
+  run 1 PASS paisa-red              1548ms 
+  run 1 PASS scene-bold             2322ms 
+  run 1 PASS all-calm               2633ms 
+  run 1 PASS offer-ambiguous        1778ms 
+  run 1 PASS this-line              1895ms 
+  run 1 PASS missing-word           2417ms 
+  run 1 FAIL two-edits              1841ms missing set_word_style {"tool":"set_word_style","word_ids":["w5","w21"],"color":"yellow"}; got set_word_style({"color":"#FFD400","word_ids":["w6","w21"]}), set_line_emotion({"emotion":"angry","line_ids":["l5"]})
+  run 1 PASS english-bigger         1508ms 
+  run 1 PASS english-line-excited   1299ms 
+  run 1 PASS third-line-scene       1922ms 
+  run 1 emotion 8/8   2849ms 
+
+=== gpt-6-luna ===
+  run 1 FAIL free-ambiguous            -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no
+  run 1 FAIL free-both                 -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no
+  run 1 FAIL free-second               -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no
+  run 1 FAIL free-first-line           -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no
+  run 1 FAIL last-line-angry           -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no
+  run 1 FAIL position-top              -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no
+  run 1 FAIL position-middle           -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no
+  run 1 FAIL paisa-red                 -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no
+  run 1 FAIL scene-bold                -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no
+  run 1 FAIL all-calm                  -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no
+  run 1 FAIL offer-ambiguous           -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no
+  run 1 FAIL this-line                 -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no
+  run 1 FAIL missing-word              -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no
+  run 1 FAIL two-edits                 -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no
+  run 1 FAIL english-bigger            -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no
+  run 1 FAIL english-line-excited      -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no
+  run 1 FAIL third-line-scene          -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no
+  run 1 emotion 0/8      -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no
+
+=== gpt-5-mini ===
+  run 1 PASS free-ambiguous         3673ms 
+  run 1 FAIL free-both              2520ms missing set_word_style {"tool":"set_word_style","word_ids":["w5","w21"],"color":"yellow"}; got set_word_style({"color":"#FFD400","word_ids":["w6","w21"]})
+  run 1 PASS free-second            2688ms 
+  run 1 PASS free-first-line        2062ms 
+  run 1 PASS last-line-angry        2042ms 
+  run 1 PASS position-top           2059ms 
+  run 1 PASS position-middle        2329ms 
+  run 1 PASS paisa-red              3279ms 
+  run 1 PASS scene-bold             2425ms 
+  run 1 PASS all-calm               2312ms 
+  run 1 PASS offer-ambiguous        3399ms 
+  run 1 PASS this-line              3568ms 
+  run 1 PASS missing-word           2853ms 
+  run 1 PASS two-edits              3720ms 
+  run 1 PASS english-bigger         2325ms 
+  run 1 PASS english-line-excited   2218ms 
+  run 1 PASS third-line-scene       2144ms 
+  run 1 emotion 8/8   4480ms 
+
+
+┌─────────┬──────────────┬───────────────┬──────────────────────┬────────────────┬───────────┬────────┬────────┬────────┬──────┐
+│ (index) │ model        │ edits right   │ asked when it should │ emotions right │ median ms │ p90 ms │ tokens │ errors │ 429s │
+├─────────┼──────────────┼───────────────┼──────────────────────┼────────────────┼───────────┼────────┼────────┼────────┼──────┤
+│ 0       │ 'gpt-5-nano' │ '15/17 (88%)' │ '4/4'                │ '8/8'          │ 1922      │ 2849   │ 17850  │ 0      │ 0    │
+│ 1       │ 'gpt-6-luna' │ '0/17 (0%)'   │ '0/4'                │ '0/8'          │ '-'       │ '-'    │ 0      │ 18     │ 0    │
+│ 2       │ 'gpt-5-mini' │ '16/17 (94%)' │ '4/4'                │ '8/8'          │ 2520      │ 3720   │ 16012  │ 0      │ 0    │
+└─────────┴──────────────┴───────────────┴──────────────────────┴────────────────┴───────────┴────────┴────────┴────────┴──────┘
+
+gpt-5-nano failures:
+  free-both: "dono free ko yellow karo" -> missing set_word_style {"tool":"set_word_style","word_ids":["w5","w21"],"color":"yellow"}; got set_word_style({"color":"#FFD400","word_ids":["w6","w21"]})
+  two-edits: "dono free yellow karo aur last line angry" -> missing set_word_style {"tool":"set_word_style","word_ids":["w5","w21"],"color":"yellow"}; got set_word_style({"color":"#FFD400","word_ids":["w6","w21"]}), set_line_emotion({"emotion":"angry","line_ids":["l5"]})
+
+gpt-6-luna failures:
+  free-ambiguous: "free ko yellow karo" -> error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no
+  free-both: "dono free ko yellow karo" -> error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no
+  free-second: "doosre wale free ko yellow karo" -> error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no
+  free-first-line: "pehli line mein free ko yellow karo" -> error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no
+  last-line-angry: "last line ko angry bana do" -> error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no
+  position-top: "captions upar le jao" -> error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no
+  position-middle: "captions beech mein rakho" -> error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no
+  paisa-red: "paisa ko red karo" -> error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no
+  scene-bold: "scene word ko bold kar do" -> error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no
+  all-calm: "saari lines calm kar do" -> error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no
+  offer-ambiguous: "offer ko green karo" -> error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no
+  this-line: "is line ko sad karo" -> error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no
+  missing-word: "discount ko yellow karo" -> error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no
+  two-edits: "dono free yellow karo aur last line angry" -> error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no
+  english-bigger: "make bhai bigger" -> error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no
+  english-line-excited: "make the second line excited" -> error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no
+  third-line-scene: "teesri line mein scene ko yellow kar do" -> error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no
+
+gpt-5-mini failures:
+  free-both: "dono free ko yellow karo" -> missing set_word_style {"tool":"set_word_style","word_ids":["w5","w21"],"color":"yellow"}; got set_word_style({"color":"#FFD400","word_ids":["w6","w21"]})
+
+Full answers saved to results/2026-12-08T17-34-45-985Z.json

@@ -1,0 +1,585 @@
+{
+  "words": [
+    {
+      "text": "Bhai",
+      "start": 0.198,
+      "end": 0.395
+    },
+    {
+      "text": "log,",
+      "start": 0.395,
+      "end": 0.701
+    },
+    {
+      "text": "aaj",
+      "start": 0.75,
+      "end": 1.025
+    },
+    {
+      "text": "ka",
+      "start": 1.075,
+      "end": 1.125
+    },
+    {
+      "text": "deal",
+      "start": 1.125,
+      "end": 1.364
+    },
+    {
+      "text": "sun",
+      "start": 1.364,
+      "end": 1.525
+    },
+    {
+      "text": "ke",
+      "start": 1.613,
+      "end": 1.658
+    },
+    {
+      "text": "aapka",
+      "start": 1.658,
+      "end": 1.858
+    },
+    {
+      "text": "dimaag",
+      "start": 1.858,
+      "end": 2.137
+    },
+    {
+      "text": "ghoom",
+      "start": 2.141,
+      "end": 2.331
+    },
+    {
+      "text": "jayega.",
+      "start": 2.34,
+      "end": 2.74
+    },
+    {
+      "text": "Ye",
+      "start": 2.958,
+      "end": 3.139
+    },
+    {
+      "text": "wireless",
+      "start": 3.139,
+      "end": 3.61
+    },
+    {
+      "text": "earbuds",
+      "start": 3.61,
+      "end": 4.02
+    },
+    {
+      "text": "normally",
+      "start": 4.025,
+      "end": 4.446
+    },
+    {
+      "text": "teen",
+      "start": 4.487,
+      "end": 4.695
+    },
+    {
+      "text": "hazaar",
+      "start": 4.708,
+      "end": 4.971
+    },
+    {
+      "text": "ke",
+      "start": 4.993,
+      "end": 5.071
+    },
+    {
+      "text": "aate",
+      "start": 5.078,
+      "end": 5.284
+    },
+    {
+      "text": "hain,",
+      "start": 5.323,
+      "end": 5.534
+    },
+    {
+      "text": "but",
+      "start": 5.583,
+      "end": 5.91
+    },
+    {
+      "text": "aaj,",
+      "start": 5.941,
+      "end": 6.373
+    },
+    {
+      "text": "sirf",
+      "start": 6.407,
+      "end": 7.01
+    },
+    {
+      "text": "aaj,",
+      "start": 7.01,
+      "end": 7.413
+    },
+    {
+      "text": "ye",
+      "start": 7.521,
+      "end": 7.661
+    },
+    {
+      "text": "aapko",
+      "start": 7.682,
+      "end": 7.857
+    },
+    {
+      "text": "mil",
+      "start": 7.857,
+      "end": 7.985
+    },
+    {
+      "text": "rahe",
+      "start": 8.017,
+      "end": 8.104
+    },
+    {
+      "text": "hain",
+      "start": 8.155,
+      "end": 8.249
+    },
+    {
+      "text": "bilkul",
+      "start": 8.249,
+      "end": 9.032
+    },
+    {
+      "text": "aadhe",
+      "start": 9.085,
+      "end": 9.461
+    },
+    {
+      "text": "price",
+      "start": 9.48,
+      "end": 9.716
+    },
+    {
+      "text": "mein.",
+      "start": 9.724,
+      "end": 9.995
+    },
+    {
+      "text": "Aur",
+      "start": 10.079,
+      "end": 10.217
+    },
+    {
+      "text": "wait,",
+      "start": 10.217,
+      "end": 10.539
+    },
+    {
+      "text": "delivery",
+      "start": 10.603,
+      "end": 10.95
+    },
+    {
+      "text": "bhi",
+      "start": 10.957,
+      "end": 11.081
+    },
+    {
+      "text": "free",
+      "start": 11.089,
+      "end": 11.243
+    },
+    {
+      "text": "hai.",
+      "start": 11.274,
+      "end": 11.489
+    },
+    {
+      "text": "Maine",
+      "start": 11.683,
+      "end": 11.915
+    },
+    {
+      "text": "khud",
+      "start": 11.915,
+      "end": 12.111
+    },
+    {
+      "text": "ek",
+      "start": 12.111,
+      "end": 12.255
+    },
+    {
+      "text": "hafte",
+      "start": 12.258,
+      "end": 12.529
+    },
+    {
+      "text": "use",
+      "start": 12.529,
+      "end": 12.73
+    },
+    {
+      "text": "kiye",
+      "start": 12.751,
+      "end": 12.883
+    },
+    {
+      "text": "hain,",
+      "start": 12.931,
+      "end": 13.032
+    },
+    {
+      "text": "battery",
+      "start": 13.032,
+      "end": 13.521
+    },
+    {
+      "text": "full",
+      "start": 13.521,
+      "end": 13.976
+    },
+    {
+      "text": "day",
+      "start": 13.98,
+      "end": 14.176
+    },
+    {
+      "text": "chalti",
+      "start": 14.177,
+      "end": 14.463
+    },
+    {
+      "text": "hai,",
+      "start": 14.512,
+      "end": 14.734
+    },
+    {
+      "text": "aur",
+      "start": 14.746,
+      "end": 14.992
+    },
+    {
+      "text": "bass",
+      "start": 14.992,
+      "end": 15.302
+    },
+    {
+      "text": "toh",
+      "start": 15.318,
+      "end": 15.451
+    },
+    {
+      "text": "ekdam",
+      "start": 15.451,
+      "end": 15.977
+    },
+    {
+      "text": "solid",
+      "start": 15.977,
+      "end": 16.284
+    },
+    {
+      "text": "hai.",
+      "start": 16.325,
+      "end": 16.505
+    },
+    {
+      "text": "Gym",
+      "start": 16.576,
+      "end": 16.856
+    },
+    {
+      "text": "mein,",
+      "start": 16.871,
+      "end": 17.106
+    },
+    {
+      "text": "metro",
+      "start": 17.107,
+      "end": 17.376
+    },
+    {
+      "text": "mein",
+      "start": 17.392,
+      "end": 17.515
+    },
+    {
+      "text": "kahin",
+      "start": 17.524,
+      "end": 17.696
+    },
+    {
+      "text": "bhi",
+      "start": 17.709,
+      "end": 17.784
+    },
+    {
+      "text": "lagao,",
+      "start": 17.784,
+      "end": 18.096
+    },
+    {
+      "text": "gaane",
+      "start": 18.096,
+      "end": 18.361
+    },
+    {
+      "text": "ka",
+      "start": 18.401,
+      "end": 18.435
+    },
+    {
+      "text": "maza",
+      "start": 18.435,
+      "end": 18.667
+    },
+    {
+      "text": "double",
+      "start": 18.667,
+      "end": 18.943
+    },
+    {
+      "text": "ho",
+      "start": 18.952,
+      "end": 19.009
+    },
+    {
+      "text": "jayega.",
+      "start": 19.012,
+      "end": 19.395
+    },
+    {
+      "text": "Lekin",
+      "start": 19.623,
+      "end": 19.856
+    },
+    {
+      "text": "dhyan",
+      "start": 19.874,
+      "end": 20.076
+    },
+    {
+      "text": "rakhna,",
+      "start": 20.079,
+      "end": 20.367
+    },
+    {
+      "text": "stock",
+      "start": 20.367,
+      "end": 20.82
+    },
+    {
+      "text": "bahut",
+      "start": 20.827,
+      "end": 21.23
+    },
+    {
+      "text": "limited",
+      "start": 21.235,
+      "end": 21.524
+    },
+    {
+      "text": "hai,",
+      "start": 21.554,
+      "end": 21.653
+    },
+    {
+      "text": "kal",
+      "start": 21.675,
+      "end": 21.838
+    },
+    {
+      "text": "tak",
+      "start": 21.838,
+      "end": 22.062
+    },
+    {
+      "text": "sab",
+      "start": 22.062,
+      "end": 22.383
+    },
+    {
+      "text": "khatam",
+      "start": 22.383,
+      "end": 22.658
+    },
+    {
+      "text": "ho",
+      "start": 22.658,
+      "end": 22.717
+    },
+    {
+      "text": "jayega.",
+      "start": 22.717,
+      "end": 23.096
+    },
+    {
+      "text": "To",
+      "start": 23.307,
+      "end": 23.361
+    },
+    {
+      "text": "jaldi",
+      "start": 23.361,
+      "end": 23.637
+    },
+    {
+      "text": "karo,",
+      "start": 23.651,
+      "end": 23.883
+    },
+    {
+      "text": "link",
+      "start": 23.883,
+      "end": 24.118
+    },
+    {
+      "text": "bio",
+      "start": 24.118,
+      "end": 24.364
+    },
+    {
+      "text": "mein",
+      "start": 24.364,
+      "end": 24.484
+    },
+    {
+      "text": "hai,",
+      "start": 24.527,
+      "end": 24.59
+    },
+    {
+      "text": "abhi",
+      "start": 24.59,
+      "end": 24.93
+    },
+    {
+      "text": "order",
+      "start": 24.933,
+      "end": 25.177
+    },
+    {
+      "text": "karo",
+      "start": 25.192,
+      "end": 25.372
+    },
+    {
+      "text": "aur",
+      "start": 25.379,
+      "end": 25.52
+    },
+    {
+      "text": "comment",
+      "start": 25.53,
+      "end": 25.783
+    },
+    {
+      "text": "mein",
+      "start": 25.829,
+      "end": 25.891
+    },
+    {
+      "text": "batao",
+      "start": 25.892,
+      "end": 26.123
+    },
+    {
+      "text": "ki",
+      "start": 26.152,
+      "end": 26.211
+    },
+    {
+      "text": "aapko",
+      "start": 26.211,
+      "end": 26.44
+    },
+    {
+      "text": "kaun",
+      "start": 26.452,
+      "end": 26.578
+    },
+    {
+      "text": "sa",
+      "start": 26.598,
+      "end": 26.738
+    },
+    {
+      "text": "color",
+      "start": 26.755,
+      "end": 26.941
+    },
+    {
+      "text": "chahiye.",
+      "start": 26.951,
+      "end": 27.295
+    },
+    {
+      "text": "Aur",
+      "start": 27.399,
+      "end": 27.496
+    },
+    {
+      "text": "haan,",
+      "start": 27.526,
+      "end": 27.823
+    },
+    {
+      "text": "video",
+      "start": 27.933,
+      "end": 28.138
+    },
+    {
+      "text": "ko",
+      "start": 28.152,
+      "end": 28.249
+    },
+    {
+      "text": "share",
+      "start": 28.249,
+      "end": 28.597
+    },
+    {
+      "text": "karna",
+      "start": 28.611,
+      "end": 28.744
+    },
+    {
+      "text": "mat",
+      "start": 28.803,
+      "end": 28.813
+    },
+    {
+      "text": "bhoolna.",
+      "start": 28.831,
+      "end": 28.985
+    },
+    {
+      "text": "Bhoolna",
+      "start": 29.007,
+      "end": 29.236
+    },
+    {
+      "text": "apne",
+      "start": 29.246,
+      "end": 29.371
+    },
+    {
+      "text": "doston",
+      "start": 29.375,
+      "end": 29.622
+    },
+    {
+      "text": "ke",
+      "start": 29.647,
+      "end": 29.695
+    },
+    {
+      "text": "saath.",
+      "start": 29.695,
+      "end": 30.03
+    }
+  ],
+  "ms": 2457
+}

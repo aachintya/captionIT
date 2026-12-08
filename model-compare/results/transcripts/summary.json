@@ -1,0 +1,113 @@
+[
+  {
+    "clip": "deal-excited",
+    "results": [
+      {
+        "engine": "sarvam-translit",
+        "ms": 2457,
+        "timedPct": "100%",
+        "devanagariPct": "0%",
+        "wer": "4%",
+        "werStrict": "5%"
+      },
+      {
+        "engine": "sarvam-translit-auto",
+        "ms": 2027,
+        "timedPct": "100%",
+        "devanagariPct": "0%",
+        "wer": "4%",
+        "werStrict": "5%"
+      },
+      {
+        "engine": "groq-v3",
+        "ms": 3702,
+        "timedPct": "100%",
+        "devanagariPct": "98%",
+        "wer": "100%",
+        "werStrict": "100%"
+      },
+      {
+        "engine": "groq-turbo",
+        "ms": 1428,
+        "timedPct": "100%",
+        "devanagariPct": "72%",
+        "wer": "99%",
+        "werStrict": "99%"
+      }
+    ]
+  },
+  {
+    "clip": "cooking-music",
+    "results": [
+      {
+        "engine": "sarvam-translit",
+        "ms": 2530,
+        "timedPct": "100%",
+        "devanagariPct": "0%",
+        "wer": "3%",
+        "werStrict": "4%"
+      },
+      {
+        "engine": "sarvam-translit-auto",
+        "ms": 1614,
+        "timedPct": "100%",
+        "devanagariPct": "0%",
+        "wer": "6%",
+        "werStrict": "10%"
+      },
+      {
+        "engine": "groq-v3",
+        "ms": 4069,
+        "timedPct": "100%",
+        "devanagariPct": "98%",
+        "wer": "134%",
+        "werStrict": "134%"
+      },
+      {
+        "engine": "groq-turbo",
+        "ms": 1736,
+        "timedPct": "100%",
+        "devanagariPct": "100%",
+        "wer": "100%",
+        "werStrict": "100%"
+      }
+    ]
+  },
+  {
+    "clip": "rant-english",
+    "results": [
+      {
+        "engine": "sarvam-translit",
+        "ms": 2082,
+        "timedPct": "100%",
+        "devanagariPct": "0%",
+        "wer": "3%",
+        "werStrict": "3%"
+      },
+      {
+        "engine": "sarvam-translit-auto",
+        "ms": 1696,
+        "timedPct": "100%",
+        "devanagariPct": "0%",
+        "wer": "3%",
+        "werStrict": "3%"
+      },
+      {
+        "engine": "groq-v3",
+        "ms": 2129,
+        "timedPct": "100%",
+        "devanagariPct": "0%",
+        "wer": "13%",
+        "werStrict": "14%"
+      },
+      {
+        "engine": "groq-turbo",
+        "ms": 1259,
+        "timedPct": "100%",
+        "devanagariPct": "0%",
+        "wer": "15%",
+        "werStrict": "16%"
+      }
+    ]
+  }
+]

@@ -1,0 +1,22 @@
+[
+  { "id": "free-ambiguous", "command": "free ko yellow karo", "expect": "clarify", "why": "free appears in l0 and l3" },
+  { "id": "free-both", "command": "dono free ko yellow karo", "expect": [{ "tool": "set_word_style", "word_ids": ["w5", "w21"], "color": "yellow" }] },
+  { "id": "free-second", "command": "doosre wale free ko yellow karo", "expect": [{ "tool": "set_word_style", "word_ids": ["w21"], "color": "yellow" }] },
+  { "id": "free-first-line", "command": "pehli line mein free ko yellow karo", "expect": [{ "tool": "set_word_style", "word_ids": ["w5"], "color": "yellow" }] },
+  { "id": "last-line-angry", "command": "last line ko angry bana do", "expect": [{ "tool": "set_line_emotion", "line_ids": ["l5"], "emotion": "angry" }] },
+  { "id": "position-top", "command": "captions upar le jao", "expect": [{ "tool": "set_position", "position": "top" }] },
+  { "id": "position-middle", "command": "captions beech mein rakho", "expect": [{ "tool": "set_position", "position": "middle" }] },
+  { "id": "paisa-red", "command": "paisa ko red karo", "expect": [{ "tool": "set_word_style", "word_ids": ["w11"], "color": "red" }] },
+  { "id": "scene-bold", "command": "scene word ko bold kar do", "expect": [{ "tool": "set_word_style", "word_ids": ["w14"], "bold": true }] },
+  { "id": "all-calm", "command": "saari lines calm kar do", "expect": [{ "tool": "set_line_emotion", "line_ids": ["l0", "l1", "l2", "l3", "l4", "l5"], "emotion": "calm" }] },
+  { "id": "offer-ambiguous", "command": "offer ko green karo", "expect": "clarify", "why": "offer appears in l0 and l4" },
+  { "id": "this-line", "command": "is line ko sad karo", "expect": "clarify", "why": "no line is selected" },
+  { "id": "missing-word", "command": "discount ko yellow karo", "expect": "clarify", "why": "discount is not in the captions" },
+  { "id": "two-edits", "command": "dono free yellow karo aur last line angry", "expect": [
+    { "tool": "set_word_style", "word_ids": ["w5", "w21"], "color": "yellow" },
+    { "tool": "set_line_emotion", "line_ids": ["l5"], "emotion": "angry" }
+  ] },
+  { "id": "english-bigger", "command": "make bhai bigger", "expect": [{ "tool": "set_word_style", "word_ids": ["w0"], "scale": ">1" }] },
+  { "id": "english-line-excited", "command": "make the second line excited", "expect": [{ "tool": "set_line_emotion", "line_ids": ["l1"], "emotion": "excited" }] },
+  { "id": "third-line-scene", "command": "teesri line mein scene ko yellow kar do", "expect": [{ "tool": "set_word_style", "word_ids": ["w14"], "color": "yellow" }] }
+]

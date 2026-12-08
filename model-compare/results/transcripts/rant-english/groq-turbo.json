@@ -1,0 +1,525 @@
+{
+  "words": [
+    {
+      "text": "Okay,",
+      "start": 0.18,
+      "end": 0.56
+    },
+    {
+      "text": "I",
+      "start": 0.56,
+      "end": 0.72
+    },
+    {
+      "text": "need",
+      "start": 0.72,
+      "end": 0.86
+    },
+    {
+      "text": "to",
+      "start": 0.86,
+      "end": 1
+    },
+    {
+      "text": "talk",
+      "start": 1,
+      "end": 1.14
+    },
+    {
+      "text": "about",
+      "start": 1.14,
+      "end": 1.34
+    },
+    {
+      "text": "this",
+      "start": 1.34,
+      "end": 1.56
+    },
+    {
+      "text": "because",
+      "start": 1.56,
+      "end": 1.82
+    },
+    {
+      "text": "I",
+      "start": 1.82,
+      "end": 2.1
+    },
+    {
+      "text": "am",
+      "start": 2.1,
+      "end": 2.2
+    },
+    {
+      "text": "honestly",
+      "start": 2.2,
+      "end": 2.52
+    },
+    {
+      "text": "so",
+      "start": 2.52,
+      "end": 2.94
+    },
+    {
+      "text": "frustrated",
+      "start": 2.94,
+      "end": 3.4
+    },
+    {
+      "text": "right",
+      "start": 3.4,
+      "end": 3.68
+    },
+    {
+      "text": "now.",
+      "start": 3.68,
+      "end": 4
+    },
+    {
+      "text": "I",
+      "start": 4.4,
+      "end": 4.54
+    },
+    {
+      "text": "ordered",
+      "start": 4.54,
+      "end": 4.84
+    },
+    {
+      "text": "a",
+      "start": 4.84,
+      "end": 5.02
+    },
+    {
+      "text": "phone",
+      "start": 5.02,
+      "end": 5.38
+    },
+    {
+      "text": "online,",
+      "start": 5.38,
+      "end": 6.12
+    },
+    {
+      "text": "paid",
+      "start": 6.12,
+      "end": 6.32
+    },
+    {
+      "text": "the",
+      "start": 6.32,
+      "end": 6.46
+    },
+    {
+      "text": "full",
+      "start": 6.46,
+      "end": 6.7
+    },
+    {
+      "text": "amount,",
+      "start": 6.7,
+      "end": 7.18
+    },
+    {
+      "text": "and",
+      "start": 7.18,
+      "end": 7.26
+    },
+    {
+      "text": "what",
+      "start": 7.26,
+      "end": 7.44
+    },
+    {
+      "text": "did",
+      "start": 7.44,
+      "end": 7.58
+    },
+    {
+      "text": "I",
+      "start": 7.58,
+      "end": 7.66
+    },
+    {
+      "text": "get?",
+      "start": 7.66,
+      "end": 8.08
+    },
+    {
+      "text": "E",
+      "start": 8.42,
+      "end": 8.54
+    },
+    {
+      "text": "kali",
+      "start": 8.54,
+      "end": 8.94
+    },
+    {
+      "text": "dabba.",
+      "start": 8.94,
+      "end": 9.52
+    },
+    {
+      "text": "Literally",
+      "start": 9.52,
+      "end": 10.08
+    },
+    {
+      "text": "an",
+      "start": 10.08,
+      "end": 10.32
+    },
+    {
+      "text": "empty",
+      "start": 10.32,
+      "end": 10.64
+    },
+    {
+      "text": "box.",
+      "start": 10.64,
+      "end": 11.34
+    },
+    {
+      "text": "Many",
+      "start": 11.84,
+      "end": 12
+    },
+    {
+      "text": "customer",
+      "start": 12,
+      "end": 12.34
+    },
+    {
+      "text": "care",
+      "start": 12.34,
+      "end": 12.54
+    },
+    {
+      "text": "ko",
+      "start": 12.54,
+      "end": 12.7
+    },
+    {
+      "text": "paanch",
+      "start": 12.7,
+      "end": 13.14
+    },
+    {
+      "text": "bar",
+      "start": 13.14,
+      "end": 13.4
+    },
+    {
+      "text": "kol",
+      "start": 13.4,
+      "end": 13.66
+    },
+    {
+      "text": "kya,",
+      "start": 13.66,
+      "end": 13.94
+    },
+    {
+      "text": "and",
+      "start": 13.94,
+      "end": 14.06
+    },
+    {
+      "text": "every",
+      "start": 14.06,
+      "end": 14.5
+    },
+    {
+      "text": "single",
+      "start": 14.5,
+      "end": 14.84
+    },
+    {
+      "text": "time",
+      "start": 14.84,
+      "end": 15.2
+    },
+    {
+      "text": "they",
+      "start": 15.2,
+      "end": 15.36
+    },
+    {
+      "text": "just",
+      "start": 15.36,
+      "end": 15.56
+    },
+    {
+      "text": "say,",
+      "start": 15.56,
+      "end": 15.82
+    },
+    {
+      "text": "Sir,",
+      "start": 15.24,
+      "end": 16.2
+    },
+    {
+      "text": "we",
+      "start": 16.2,
+      "end": 16.48
+    },
+    {
+      "text": "will",
+      "start": 16.48,
+      "end": 16.6
+    },
+    {
+      "text": "check",
+      "start": 16.6,
+      "end": 16.82
+    },
+    {
+      "text": "and",
+      "start": 16.82,
+      "end": 16.98
+    },
+    {
+      "text": "get",
+      "start": 16.98,
+      "end": 17.12
+    },
+    {
+      "text": "back",
+      "start": 17.12,
+      "end": 17.3
+    },
+    {
+      "text": "to",
+      "start": 17.3,
+      "end": 17.44
+    },
+    {
+      "text": "you.",
+      "start": 17.44,
+      "end": 17.7
+    },
+    {
+      "text": "Kab!",
+      "start": 18.24,
+      "end": 18.58
+    },
+    {
+      "text": "Kab",
+      "start": 18.58,
+      "end": 19.18
+    },
+    {
+      "text": "check",
+      "start": 19.18,
+      "end": 19.4
+    },
+    {
+      "text": "karoge!",
+      "start": 19.4,
+      "end": 19.9
+    },
+    {
+      "text": "It",
+      "start": 19.9,
+      "end": 20.38
+    },
+    {
+      "text": "has",
+      "start": 20.38,
+      "end": 20.5
+    },
+    {
+      "text": "been",
+      "start": 20.5,
+      "end": 20.62
+    },
+    {
+      "text": "two",
+      "start": 20.62,
+      "end": 20.92
+    },
+    {
+      "text": "weeks!",
+      "start": 20.92,
+      "end": 21.4
+    },
+    {
+      "text": "This",
+      "start": 21.4,
+      "end": 22.1
+    },
+    {
+      "text": "is",
+      "start": 22.1,
+      "end": 22.3
+    },
+    {
+      "text": "not",
+      "start": 22.3,
+      "end": 22.5
+    },
+    {
+      "text": "okay.",
+      "start": 22.5,
+      "end": 22.84
+    },
+    {
+      "text": "Akar",
+      "start": 23.72,
+      "end": 23.9
+    },
+    {
+      "text": "apke",
+      "start": 23.9,
+      "end": 24.16
+    },
+    {
+      "text": "sad",
+      "start": 24.16,
+      "end": 24.28
+    },
+    {
+      "text": "bie",
+      "start": 24.28,
+      "end": 24.52
+    },
+    {
+      "text": "sa",
+      "start": 24.52,
+      "end": 24.56
+    },
+    {
+      "text": "hua",
+      "start": 24.56,
+      "end": 24.86
+    },
+    {
+      "text": "hai,",
+      "start": 24.86,
+      "end": 25.1
+    },
+    {
+      "text": "comment",
+      "start": 25.1,
+      "end": 25.34
+    },
+    {
+      "text": "me",
+      "start": 25.34,
+      "end": 25.52
+    },
+    {
+      "text": "batao,",
+      "start": 25.52,
+      "end": 25.9
+    },
+    {
+      "text": "because",
+      "start": 25.9,
+      "end": 26.08
+    },
+    {
+      "text": "we",
+      "start": 26.08,
+      "end": 26.28
+    },
+    {
+      "text": "need",
+      "start": 26.28,
+      "end": 26.38
+    },
+    {
+      "text": "to",
+      "start": 26.38,
+      "end": 26.48
+    },
+    {
+      "text": "make",
+      "start": 26.48,
+      "end": 26.6
+    },
+    {
+      "text": "some",
+      "start": 26.6,
+      "end": 26.74
+    },
+    {
+      "text": "noise",
+      "start": 26.74,
+      "end": 26.96
+    },
+    {
+      "text": "about",
+      "start": 26.96,
+      "end": 27.2
+    },
+    {
+      "text": "this.",
+      "start": 27.2,
+      "end": 27.6
+    },
+    {
+      "text": "And",
+      "start": 27.94,
+      "end": 28
+    },
+    {
+      "text": "please,",
+      "start": 28,
+      "end": 28.3
+    },
+    {
+      "text": "unboxing",
+      "start": 28.3,
+      "end": 28.8
+    },
+    {
+      "text": "ka",
+      "start": 28.8,
+      "end": 29
+    },
+    {
+      "text": "video",
+      "start": 29,
+      "end": 29.22
+    },
+    {
+      "text": "zarur",
+      "start": 29.22,
+      "end": 29.66
+    },
+    {
+      "text": "binao.",
+      "start": 29.66,
+      "end": 30.02
+    },
+    {
+      "text": "Wa",
+      "start": 30.14,
+      "end": 30.22
+    },
+    {
+      "text": "na",
+      "start": 30.22,
+      "end": 30.32
+    },
+    {
+      "text": "proofi",
+      "start": 30.32,
+      "end": 30.8
+    },
+    {
+      "text": "nahi",
+      "start": 30.8,
+      "end": 31.02
+    },
+    {
+      "text": "hoga.",
+      "start": 31.02,
+      "end": 31.26
+    }
+  ],
+  "ms": 1259
+}

@@ -1,0 +1,66 @@
+
+=== gemini-3.5-flash-lite ===
+  run 1 FAIL free-ambiguous         3214ms edited instead of asking: set_word_style({"color":"#FFD400","word_ids":["w5","w21"]})
+  run 1 PASS free-both              1648ms 
+  run 1 PASS free-second            1000ms 
+  run 1 PASS free-first-line        8856ms 
+  run 1 PASS last-line-angry       18356ms 
+  run 1 PASS position-top           4654ms 
+  run 1 PASS position-middle       12719ms 
+  run 1 PASS paisa-red              2890ms 
+  run 1 PASS scene-bold              866ms 
+  run 1 PASS all-calm               2726ms 
+  run 1 PASS offer-ambiguous        8730ms 
+  run 1 FAIL this-line                 -ms error: HTTP 503 [{ "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } ]
+  run 1 PASS missing-word           6905ms 
+  run 1 PASS two-edits              5806ms 
+  run 1 PASS english-bigger         3580ms 
+  run 1 PASS english-line-excited  18979ms 
+  run 1 PASS third-line-scene       3469ms 
+  run 1 emotion 8/8   1300ms 
+
+=== gemini-3.6-flash ===
+  run 1 FAIL free-ambiguous            -ms error: fetch failed
+  run 1 PASS free-both              3430ms 
+  run 1 PASS free-second            2907ms 
+  run 1 FAIL free-first-line           -ms error: HTTP 503 [{ "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } ]
+  run 1 PASS last-line-angry        2058ms 
+  run 1 PASS position-top           1182ms 
+  run 1 PASS position-middle        1737ms 
+  run 1 PASS paisa-red              1939ms 
+    rate limited, waiting 15s
+  run 1 PASS scene-bold             1831ms 
+  run 1 PASS all-calm               1742ms 
+  run 1 PASS offer-ambiguous       69140ms 
+  run 1 PASS this-line              2130ms 
+  run 1 PASS missing-word           5839ms 
+  run 1 PASS two-edits              7577ms 
+  run 1 PASS english-bigger         2652ms 
+  run 1 PASS english-line-excited   1407ms 
+  run 1 PASS third-line-scene       2915ms 
+  run 1 emotion 8/8   1346ms 
+
+=== gemini-3.8-flash ===
+  run 1 FAIL free-ambiguous            -ms error: HTTP 503 [{ "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } ]
+  run 1 FAIL free-both                 -ms error: HTTP 503 [{ "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } ]
+  run 1 FAIL free-second               -ms error: HTTP 503 [{ "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } ]
+  run 1 FAIL free-first-line           -ms error: HTTP 503 [{ "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } ]
+  run 1 PASS last-line-angry      270954ms 
+  run 1 FAIL position-top              -ms error: HTTP 503 [{ "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } ]
+  run 1 FAIL position-middle           -ms error: HTTP 503 [{ "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } ]
+  run 1 FAIL paisa-red                 -ms error: HTTP 503 [{ "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } ]
+  run 1 FAIL scene-bold                -ms error: HTTP 503 [{ "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } ]
+  run 1 FAIL all-calm                  -ms error: HTTP 503 [{ "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } ]
+  run 1 FAIL offer-ambiguous           -ms error: HTTP 503 [{ "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } ]
+  run 1 FAIL this-line                 -ms error: HTTP 503 [{ "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } ]
+  run 1 FAIL missing-word              -ms error: HTTP 503 [{ "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } ]
+  run 1 PASS two-edits            165742ms 
+  run 1 FAIL english-bigger            -ms error: HTTP 503 [{ "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } ]
+  run 1 FAIL english-line-excited      -ms error: HTTP 503 [{ "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } ]
+  run 1 FAIL third-line-scene          -ms error: HTTP 503 [{ "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } ]
+  run 1 emotion 8/8 232375ms 
+
+=== gpt-oss-20b ===
+  run 1 PASS free-ambiguous          660ms 
+  run 1 PASS free-both               544ms 
+  run 1 PASS free-second             575ms 

@@ -1,0 +1,138 @@
+{
+  "providers": {
+    "gemini": {
+      "baseUrl": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "keyEnv": "GEMINI_API_KEY",
+      "minIntervalMs": 6000,
+      "note": "Free-tier limits are per project and only shown in AI Studio; 6s spacing keeps us at 10 requests/min."
+    },
+    "groq": {
+      "baseUrl": "https://api.groq.com/openai/v1",
+      "keyEnv": "GROQ_API_KEY",
+      "minIntervalMs": 2500,
+      "note": "gpt-oss models: 30 requests/min, 1,000/day, 8,000 tokens/min."
+    },
+    "openai": {
+      "baseUrl": "https://api.openai.com/v1",
+      "keyEnv": "OPENAI_API_KEY",
+      "minIntervalMs": 500,
+      "note": "Paid only; no free tier."
+    }
+  },
+  "models": [
+    {
+      "name": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "params": {
+        "reasoning_effort": "low"
+      }
+    },
+    {
+      "name": "gemini-3.6-flash",
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "params": {
+        "reasoning_effort": "low"
+      }
+    },
+    {
+      "name": "gemini-3.8-flash",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "params": {
+        "reasoning_effort": "low"
+      },
+      "note": "Free only until 31 Dec 2026"
+    },
+    {
+      "name": "gpt-oss-20b",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "params": {
+        "reasoning_effort": "low"
+      }
+    },
+    {
+      "name": "gpt-oss-120b",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "params": {
+        "reasoning_effort": "low"
+      }
+    },
+    {
+      "name": "gpt-5-nano",
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "params": {
+        "reasoning_effort": "low"
+      }
+    },
+    {
+      "name": "gpt-6-luna",
+      "provider": "openai",
+      "model": "gpt-6-luna",
+      "params": {
+        "reasoning_effort": "none"
+      }
+    },
+    {
+      "name": "gpt-5-mini",
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "params": {
+        "reasoning_effort": "low"
+      }
+    },
+    {
+      "name": "gpt-6.1-terra",
+      "provider": "openai",
+      "model": "gpt-6.1-terra",
+      "params": {
+        "reasoning_effort": "none"
+      }
+    },
+    {
+      "name": "gpt-6-sol",
+      "provider": "openai",
+      "model": "gpt-6-sol",
+      "params": {
+        "reasoning_effort": "low"
+      }
+    },
+    {
+      "name": "gpt-6.1-sol",
+      "provider": "openai",
+      "model": "gpt-6.1-sol",
+      "params": {
+        "reasoning_effort": "low"
+      }
+    },
+    {
+      "name": "gpt-6.2-sol",
+      "provider": "openai",
+      "model": "gpt-6.2-sol",
+      "params": {
+        "reasoning_effort": "low"
+      },
+      "api": "responses"
+    },
+    {
+      "name": "gpt-5.4-mini",
+      "provider": "openai",
+      "model": "gpt-5.4-mini",
+      "params": {
+        "reasoning_effort": "none"
+      }
+    },
+    {
+      "name": "gpt-5.4-nano",
+      "provider": "openai",
+      "model": "gpt-5.4-nano",
+      "params": {
+        "reasoning_effort": "none"
+      }
+    }
+  ]
+}

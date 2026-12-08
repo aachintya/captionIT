@@ -1,0 +1,90 @@
+{
+  "words": [
+    {
+      "text": "bhai",
+      "start": 0,
+      "end": 0.32
+    },
+    {
+      "text": "san,",
+      "start": 0.32,
+      "end": 1.06
+    },
+    {
+      "text": "ye",
+      "start": 1.06,
+      "end": 1.22
+    },
+    {
+      "text": "offer",
+      "start": 1.22,
+      "end": 1.48
+    },
+    {
+      "text": "bilkul",
+      "start": 1.48,
+      "end": 2.02
+    },
+    {
+      "text": "free",
+      "start": 2.02,
+      "end": 2.22
+    },
+    {
+      "text": "hai,",
+      "start": 2.22,
+      "end": 2.54
+    },
+    {
+      "text": "koji",
+      "start": 2.54,
+      "end": 2.7
+    },
+    {
+      "text": "hidden",
+      "start": 2.7,
+      "end": 2.94
+    },
+    {
+      "text": "charge",
+      "start": 2.94,
+      "end": 3.34
+    },
+    {
+      "text": "nahin,",
+      "start": 3.34,
+      "end": 3.96
+    },
+    {
+      "text": "paisa",
+      "start": 3.96,
+      "end": 4.22
+    },
+    {
+      "text": "bachao",
+      "start": 4.22,
+      "end": 4.78
+    },
+    {
+      "text": "or",
+      "start": 4.78,
+      "end": 5.04
+    },
+    {
+      "text": "scene",
+      "start": 5.04,
+      "end": 5.28
+    },
+    {
+      "text": "set",
+      "start": 5.28,
+      "end": 5.6
+    },
+    {
+      "text": "karo.",
+      "start": 5.6,
+      "end": 6.04
+    }
+  ],
+  "ms": 311
+}

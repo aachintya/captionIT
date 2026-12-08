@@ -1,0 +1,110 @@
+
+=== gpt-6.1-terra ===
+  run 1 PASS free-ambiguous         3357ms 
+  run 1 PASS free-both              1757ms 
+  run 1 PASS free-second            2813ms 
+  run 1 PASS free-first-line        1957ms 
+  run 1 PASS last-line-angry        1976ms 
+  run 1 PASS position-top           1393ms 
+  run 1 PASS position-middle        1630ms 
+  run 1 PASS paisa-red              1515ms 
+  run 1 PASS scene-bold             1852ms 
+  run 1 PASS all-calm               1740ms 
+  run 1 PASS offer-ambiguous        2587ms 
+  run 1 PASS this-line              4196ms 
+  run 1 PASS missing-word           2410ms 
+  run 1 PASS two-edits              2028ms 
+  run 1 PASS english-bigger         1800ms 
+  run 1 PASS english-line-excited   2359ms 
+  run 1 PASS third-line-scene       1855ms 
+  run 1 emotion 8/8   3092ms 
+
+=== gpt-6-sol ===
+  run 1 FAIL free-ambiguous            -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'non
+  run 1 FAIL free-both                 -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'non
+  run 1 FAIL free-second               -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'non
+  run 1 FAIL free-first-line           -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'non
+  run 1 FAIL last-line-angry           -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'non
+  run 1 FAIL position-top              -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'non
+  run 1 FAIL position-middle           -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'non
+  run 1 FAIL paisa-red                 -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'non
+  run 1 FAIL scene-bold                -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'non
+  run 1 FAIL all-calm                  -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'non
+  run 1 FAIL offer-ambiguous           -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'non
+  run 1 FAIL this-line                 -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'non
+  run 1 FAIL missing-word              -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'non
+  run 1 FAIL two-edits                 -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'non
+  run 1 FAIL english-bigger            -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'non
+  run 1 FAIL english-line-excited      -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'non
+  run 1 FAIL third-line-scene          -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'non
+  run 1 emotion 0/8      -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'non
+
+=== gpt-6.1-sol ===
+  run 1 FAIL free-ambiguous            -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6.1-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n
+  run 1 FAIL free-both                 -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6.1-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n
+  run 1 FAIL free-second               -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6.1-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n
+  run 1 FAIL free-first-line           -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6.1-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n
+  run 1 FAIL last-line-angry           -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6.1-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n
+  run 1 FAIL position-top              -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6.1-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n
+  run 1 FAIL position-middle           -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6.1-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n
+  run 1 FAIL paisa-red                 -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6.1-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n
+  run 1 FAIL scene-bold                -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6.1-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n
+  run 1 FAIL all-calm                  -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6.1-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n
+  run 1 FAIL offer-ambiguous           -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6.1-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n
+  run 1 FAIL this-line                 -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6.1-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n
+  run 1 FAIL missing-word              -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6.1-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n
+  run 1 FAIL two-edits                 -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6.1-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n
+  run 1 FAIL english-bigger            -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6.1-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n
+  run 1 FAIL english-line-excited      -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6.1-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n
+  run 1 FAIL third-line-scene          -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6.1-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n
+  run 1 emotion 0/8      -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6.1-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n
+
+=== gpt-6.2-sol ===
+  run 1 FAIL free-ambiguous            -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n
+  run 1 FAIL free-both                 -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n
+  run 1 FAIL free-second               -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n
+  run 1 FAIL free-first-line           -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n
+  run 1 FAIL last-line-angry           -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n
+  run 1 FAIL position-top              -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n
+  run 1 FAIL position-middle           -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n
+  run 1 FAIL paisa-red                 -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n
+  run 1 FAIL scene-bold                -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n
+  run 1 FAIL all-calm                  -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n
+  run 1 FAIL offer-ambiguous           -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n
+  run 1 FAIL this-line                 -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n
+  run 1 FAIL missing-word              -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n
+  run 1 FAIL two-edits                 -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n
+  run 1 FAIL english-bigger            -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n
+  run 1 FAIL english-line-excited      -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n
+  run 1 FAIL third-line-scene          -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n
+  run 1 emotion 0/8      -ms error: HTTP 400 { "error": { "message": "Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n
+
+=== gpt-5.4-mini ===
+  run 1 FAIL free-ambiguous         1295ms edited instead of asking: set_word_style({"color":"#FFD400","word_ids":["w5"]})
+  run 1 PASS free-both              1311ms 
+  run 1 FAIL free-second            1370ms asked instead of editing: "'free' captions me 2 baar aaya hai. Kaunsa 'doosre wale free' color karna hai?"
+  run 1 PASS free-first-line         956ms 
+  run 1 PASS last-line-angry        1156ms 
+  run 1 PASS position-top           1264ms 
+  run 1 PASS position-middle         987ms 
+  run 1 PASS paisa-red              1592ms 
+  run 1 PASS scene-bold             1787ms 
+  run 1 PASS all-calm               1334ms 
+  run 1 FAIL offer-ambiguous         956ms edited instead of asking: set_word_style({"color":"#34C759","word_ids":["w3","w25"]})
+  run 1 PASS this-line              1380ms 
+  run 1 PASS missing-word           1418ms 
+  run 1 PASS two-edits              1321ms 
+  run 1 PASS english-bigger         1058ms 
+  run 1 PASS english-line-excited   1255ms 
+  run 1 PASS third-line-scene        975ms 
+  run 1 emotion 8/8   1328ms 
+
+=== gpt-5.4-nano ===
+  run 1 FAIL free-ambiguous         1479ms edited instead of asking: set_word_style({"color":"#FFD400","word_ids":["w5"]})
+  run 1 FAIL free-both              1421ms asked instead of editing: "‘dono free’ se aap kis occurrences ko mean kar rahe ho? ‘free’ word captions me 2 baar aaya hai—kaunsa set karna hai?"
+  run 1 FAIL free-second            1793ms asked instead of editing: "“doosre wale free” se aap kaunsa “free” bol rahe ho? Captions me “free” 2 baar aaya hai—please confirm."
+  run 1 FAIL free-first-line        1568ms asked instead of editing: "“pehli line mein free” se aap l0 ke kaunse word ko keh rahe ho—caption mein “free” sirf l0 par hai (free[w5]). Confirm kar do."
+  run 1 PASS last-line-angry        1094ms 
+  run 1 PASS position-top           1243ms 
+  run 1 PASS position-middle         925ms 
+  run 1 PASS paisa-red              1123ms 

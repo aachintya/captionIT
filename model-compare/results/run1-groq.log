@@ -1,0 +1,62 @@
+
+=== gpt-oss-20b ===
+  run 1 PASS free-ambiguous          710ms 
+  run 1 PASS free-both               567ms 
+  run 1 PASS free-second             307ms 
+  run 1 FAIL free-first-line         952ms asked instead of editing: "Which 'free' do you want to color yellow?"
+  run 1 PASS last-line-angry         509ms 
+  run 1 FAIL position-top            426ms missing set_position {"tool":"set_position","position":"top"}; got set_position({"position":"bottom"})
+  run 1 PASS position-middle         857ms 
+  run 1 PASS paisa-red               541ms 
+  run 1 PASS scene-bold              570ms 
+  run 1 PASS all-calm                498ms 
+  run 1 PASS offer-ambiguous         481ms 
+  run 1 PASS this-line               485ms 
+  run 1 FAIL missing-word            328ms edited instead of asking: functions.ask_clarification({"question":"Which word would you like to style yellow?"})
+  run 1 FAIL two-edits               433ms missing set_line_emotion {"tool":"set_line_emotion","line_ids":["l5"],"emotion":"angry"}; got set_word_style({"bold":false,"color":"#FFD400","scale":1,"word_ids":["w5","w21"]})
+    HTTP 429, waiting 1s
+  run 1 PASS english-bigger          945ms 
+    HTTP 429, waiting 2s
+  run 1 PASS english-line-excited    631ms 
+    HTTP 429, waiting 3s
+  run 1 PASS third-line-scene        551ms 
+  run 1 emotion 7/8    662ms e4=happy (want sarcastic)
+
+=== gpt-oss-120b ===
+  run 1 PASS free-ambiguous         1103ms 
+  run 1 PASS free-both               590ms 
+  run 1 PASS free-second             540ms 
+  run 1 PASS free-first-line        3462ms 
+  run 1 PASS last-line-angry         759ms 
+  run 1 PASS position-top           1528ms 
+  run 1 PASS position-middle         280ms 
+  run 1 PASS paisa-red              1752ms 
+  run 1 PASS scene-bold             1204ms 
+  run 1 PASS all-calm                836ms 
+  run 1 PASS offer-ambiguous         540ms 
+  run 1 PASS this-line               508ms 
+  run 1 PASS missing-word            675ms 
+  run 1 FAIL two-edits               657ms missing set_line_emotion {"tool":"set_line_emotion","line_ids":["l5"],"emotion":"angry"}; got set_word_style({"color":"#FFD400","word_ids":["w5","w21"]})
+  run 1 PASS english-bigger         1902ms 
+  run 1 PASS english-line-excited    723ms 
+  run 1 PASS third-line-scene        445ms 
+  run 1 emotion 7/8   1392ms e4=happy (want sarcastic)
+
+
+┌─────────┬────────────────┬───────────────┬──────────────────────┬────────────────┬───────────┬────────┬────────┬────────┬──────┐
+│ (index) │ model          │ edits right   │ asked when it should │ emotions right │ median ms │ p90 ms │ tokens │ errors │ 429s │
+├─────────┼────────────────┼───────────────┼──────────────────────┼────────────────┼───────────┼────────┼────────┼────────┼──────┤
+│ 0       │ 'gpt-oss-20b'  │ '13/17 (76%)' │ '3/4'                │ '7/8'          │ 551       │ 945    │ 14896  │ 0      │ 3    │
+│ 1       │ 'gpt-oss-120b' │ '16/17 (94%)' │ '4/4'                │ '7/8'          │ 759       │ 1902   │ 15361  │ 0      │ 0    │
+└─────────┴────────────────┴───────────────┴──────────────────────┴────────────────┴───────────┴────────┴────────┴────────┴──────┘
+
+gpt-oss-20b failures:
+  free-first-line: "pehli line mein free ko yellow karo" -> asked instead of editing: "Which 'free' do you want to color yellow?"
+  position-top: "captions upar le jao" -> missing set_position {"tool":"set_position","position":"top"}; got set_position({"position":"bottom"})
+  missing-word: "discount ko yellow karo" -> edited instead of asking: functions.ask_clarification({"question":"Which word would you like to style yellow?"})
+  two-edits: "dono free yellow karo aur last line angry" -> missing set_line_emotion {"tool":"set_line_emotion","line_ids":["l5"],"emotion":"angry"}; got set_word_style({"bold":false,"color":"#FFD400","scale":1,"word_ids":["w5","w21"]})
+
+gpt-oss-120b failures:
+  two-edits: "dono free yellow karo aur last line angry" -> missing set_line_emotion {"tool":"set_line_emotion","line_ids":["l5"],"emotion":"angry"}; got set_word_style({"color":"#FFD400","word_ids":["w5","w21"]})
+
+Full answers saved to results/2026-12-08T16-01-01-071Z.json

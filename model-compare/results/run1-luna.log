@@ -1,0 +1,36 @@
+
+=== gpt-6-luna ===
+  run 1 FAIL free-ambiguous         1550ms edited instead of asking: set_word_style({"color":"#FFD400","word_ids":["w5"]})
+  run 1 PASS free-both              2061ms 
+  run 1 FAIL free-second            1391ms asked instead of editing: ""free" appears more than once. Which occurrence do you mean?"
+  run 1 PASS free-first-line        1298ms 
+  run 1 PASS last-line-angry        1344ms 
+  run 1 PASS position-top           1252ms 
+  run 1 PASS position-middle        1313ms 
+  run 1 PASS paisa-red              1547ms 
+  run 1 PASS scene-bold             1767ms 
+  run 1 PASS all-calm               1200ms 
+  run 1 FAIL offer-ambiguous        1374ms edited instead of asking: set_word_style({"color":"#34C759","word_ids":["w3","w25"]})
+  run 1 PASS this-line              1679ms 
+  run 1 FAIL missing-word           1337ms edited instead of asking: set_word_style({"color":"#FFD400","word_ids":[""]})
+  run 1 FAIL two-edits              1272ms missing set_line_emotion {"tool":"set_line_emotion","line_ids":["l5"],"emotion":"angry"}; got set_word_style({"color":"#FFD400","word_ids":["w5","w21"]})
+  run 1 PASS english-bigger         1402ms 
+  run 1 PASS english-line-excited   1602ms 
+  run 1 PASS third-line-scene       1448ms 
+  run 1 emotion 8/8   2375ms 
+
+
+┌─────────┬──────────────┬───────────────┬──────────────────────┬────────────────┬───────────┬────────┬────────┬────────┬──────┐
+│ (index) │ model        │ edits right   │ asked when it should │ emotions right │ median ms │ p90 ms │ tokens │ errors │ 429s │
+├─────────┼──────────────┼───────────────┼──────────────────────┼────────────────┼───────────┼────────┼────────┼────────┼──────┤
+│ 0       │ 'gpt-6-luna' │ '12/17 (71%)' │ '1/4'                │ '8/8'          │ 1402      │ 2061   │ 13721  │ 0      │ 0    │
+└─────────┴──────────────┴───────────────┴──────────────────────┴────────────────┴───────────┴────────┴────────┴────────┴──────┘
+
+gpt-6-luna failures:
+  free-ambiguous: "free ko yellow karo" -> edited instead of asking: set_word_style({"color":"#FFD400","word_ids":["w5"]})
+  free-second: "doosre wale free ko yellow karo" -> asked instead of editing: ""free" appears more than once. Which occurrence do you mean?"
+  offer-ambiguous: "offer ko green karo" -> edited instead of asking: set_word_style({"color":"#34C759","word_ids":["w3","w25"]})
+  missing-word: "discount ko yellow karo" -> edited instead of asking: set_word_style({"color":"#FFD400","word_ids":[""]})
+  two-edits: "dono free yellow karo aur last line angry" -> missing set_line_emotion {"tool":"set_line_emotion","line_ids":["l5"],"emotion":"angry"}; got set_word_style({"color":"#FFD400","word_ids":["w5","w21"]})
+
+Full answers saved to results/2026-12-08T17-35-20-433Z.json

@@ -1,0 +1,419 @@
+[
+  {
+    "model": "gpt-6.2-sol",
+    "editRuns": [
+      [
+        {
+          "id": "free-ambiguous",
+          "command": "free ko yellow karo",
+          "pass": true,
+          "ms": 7118,
+          "calls": [
+            {
+              "name": "ask_clarification",
+              "args": {
+                "question": "Kaunsa “free” yellow karna hai?",
+                "options": [
+                  "Pehli line (l0): bilkul free hai",
+                  "Chauthi line (l3): delivery bhi free",
+                  "Dono"
+                ]
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "free-both",
+          "command": "dono free ko yellow karo",
+          "pass": true,
+          "ms": 2566,
+          "calls": [
+            {
+              "name": "set_word_style",
+              "args": {
+                "word_ids": [
+                  "w5",
+                  "w21"
+                ],
+                "color": "#FFD400",
+                "bold": false,
+                "scale": 1
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "free-second",
+          "command": "doosre wale free ko yellow karo",
+          "pass": true,
+          "ms": 5294,
+          "calls": [
+            {
+              "name": "set_word_style",
+              "args": {
+                "word_ids": [
+                  "w21"
+                ],
+                "color": "#FFD400",
+                "bold": false,
+                "scale": 1
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "free-first-line",
+          "command": "pehli line mein free ko yellow karo",
+          "pass": true,
+          "ms": 2510,
+          "calls": [
+            {
+              "name": "set_word_style",
+              "args": {
+                "word_ids": [
+                  "w5"
+                ],
+                "color": "#FFD400",
+                "bold": false,
+                "scale": 1
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "last-line-angry",
+          "command": "last line ko angry bana do",
+          "pass": true,
+          "ms": 2392,
+          "calls": [
+            {
+              "name": "set_line_emotion",
+              "args": {
+                "line_ids": [
+                  "l5"
+                ],
+                "emotion": "angry"
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "position-top",
+          "command": "captions upar le jao",
+          "pass": true,
+          "ms": 2352,
+          "calls": [
+            {
+              "name": "set_position",
+              "args": {
+                "position": "top"
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "position-middle",
+          "command": "captions beech mein rakho",
+          "pass": true,
+          "ms": 2216,
+          "calls": [
+            {
+              "name": "set_position",
+              "args": {
+                "position": "middle"
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "paisa-red",
+          "command": "paisa ko red karo",
+          "pass": true,
+          "ms": 2570,
+          "calls": [
+            {
+              "name": "set_word_style",
+              "args": {
+                "word_ids": [
+                  "w11"
+                ],
+                "color": "#FF3B30",
+                "bold": false,
+                "scale": 1
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "scene-bold",
+          "command": "scene word ko bold kar do",
+          "pass": true,
+          "ms": 2462,
+          "calls": [
+            {
+              "name": "set_word_style",
+              "args": {
+                "word_ids": [
+                  "w14"
+                ],
+                "color": "#FFFFFF",
+                "bold": true,
+                "scale": 1
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "all-calm",
+          "command": "saari lines calm kar do",
+          "pass": true,
+          "ms": 2502,
+          "calls": [
+            {
+              "name": "set_line_emotion",
+              "args": {
+                "line_ids": [
+                  "l0",
+                  "l1",
+                  "l2",
+                  "l3",
+                  "l4",
+                  "l5"
+                ],
+                "emotion": "calm"
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "offer-ambiguous",
+          "command": "offer ko green karo",
+          "pass": true,
+          "ms": 3309,
+          "calls": [
+            {
+              "name": "ask_clarification",
+              "args": {
+                "question": "Kaunsa “offer” green karna hai?",
+                "options": [
+                  "Pehli line (l0): ye offer bilkul free hai",
+                  "Paanchvi line (l4): warna offer khatam",
+                  "Dono"
+                ]
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "this-line",
+          "command": "is line ko sad karo",
+          "pass": true,
+          "ms": 3279,
+          "calls": [
+            {
+              "name": "ask_clarification",
+              "args": {
+                "question": "Kaunsi line ko sad karna hai?",
+                "options": [
+                  "l0: bhai sun ye offer bilkul free hai",
+                  "l1: koi hidden charge nahi",
+                  "l2: paisa bachao aur scene set karo",
+                  "l3: aur haan delivery bhi free",
+                  "l4: jaldi karo warna offer khatam",
+                  "l5: log abhi tak soch rahe hain yaar"
+                ]
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "missing-word",
+          "command": "discount ko yellow karo",
+          "pass": true,
+          "ms": 2590,
+          "calls": [
+            {
+              "name": "ask_clarification",
+              "args": {
+                "question": "Captions mein “discount” nahi hai. Kis word ko yellow karna hai?",
+                "options": []
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "two-edits",
+          "command": "dono free yellow karo aur last line angry",
+          "pass": true,
+          "ms": 2885,
+          "calls": [
+            {
+              "name": "set_word_style",
+              "args": {
+                "word_ids": [
+                  "w5",
+                  "w21"
+                ],
+                "color": "#FFD400",
+                "bold": false,
+                "scale": 1
+              }
+            },
+            {
+              "name": "set_line_emotion",
+              "args": {
+                "line_ids": [
+                  "l5"
+                ],
+                "emotion": "angry"
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "english-bigger",
+          "command": "make bhai bigger",
+          "pass": true,
+          "ms": 2485,
+          "calls": [
+            {
+              "name": "set_word_style",
+              "args": {
+                "word_ids": [
+                  "w0"
+                ],
+                "color": "#FFFFFF",
+                "bold": false,
+                "scale": 1.3
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "english-line-excited",
+          "command": "make the second line excited",
+          "pass": true,
+          "ms": 2593,
+          "calls": [
+            {
+              "name": "set_line_emotion",
+              "args": {
+                "line_ids": [
+                  "l1"
+                ],
+                "emotion": "excited"
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "third-line-scene",
+          "command": "teesri line mein scene ko yellow kar do",
+          "pass": true,
+          "ms": 2551,
+          "calls": [
+            {
+              "name": "set_word_style",
+              "args": {
+                "word_ids": [
+                  "w14"
+                ],
+                "color": "#FFD400",
+                "bold": false,
+                "scale": 1
+              }
+            }
+          ],
+          "text": ""
+        }
+      ]
+    ],
+    "emotionRuns": [
+      {
+        "correct": 8,
+        "wrong": [],
+        "ms": 3223,
+        "calls": [
+          {
+            "name": "label_emotions",
+            "args": {
+              "labels": [
+                {
+                  "line_id": "e0",
+                  "emotion": "angry"
+                },
+                {
+                  "line_id": "e1",
+                  "emotion": "excited"
+                },
+                {
+                  "line_id": "e2",
+                  "emotion": "sad"
+                },
+                {
+                  "line_id": "e3",
+                  "emotion": "neutral"
+                },
+                {
+                  "line_id": "e4",
+                  "emotion": "sarcastic"
+                },
+                {
+                  "line_id": "e5",
+                  "emotion": "surprised"
+                },
+                {
+                  "line_id": "e6",
+                  "emotion": "calm"
+                },
+                {
+                  "line_id": "e7",
+                  "emotion": "angry"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "latencies": [
+      7118,
+      2566,
+      5294,
+      2510,
+      2392,
+      2352,
+      2216,
+      2570,
+      2462,
+      2502,
+      3309,
+      3279,
+      2590,
+      2885,
+      2485,
+      2593,
+      2551,
+      3223
+    ],
+    "tokens": 13141,
+    "errors": 0,
+    "rateLimited": 0
+  }
+]

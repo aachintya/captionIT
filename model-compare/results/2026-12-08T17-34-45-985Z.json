@@ -1,0 +1,948 @@
+[
+  {
+    "model": "gpt-5-nano",
+    "editRuns": [
+      [
+        {
+          "id": "free-ambiguous",
+          "command": "free ko yellow karo",
+          "pass": true,
+          "ms": 4130,
+          "calls": [
+            {
+              "name": "ask_clarification",
+              "args": {
+                "question": "Which 'free' should be colored yellow?",
+                "options": [
+                  "l0: 'free' in line 0",
+                  "l3: 'free' in line 3"
+                ]
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "free-both",
+          "command": "dono free ko yellow karo",
+          "pass": false,
+          "reason": "missing set_word_style {\"tool\":\"set_word_style\",\"word_ids\":[\"w5\",\"w21\"],\"color\":\"yellow\"}; got set_word_style({\"color\":\"#FFD400\",\"word_ids\":[\"w6\",\"w21\"]})",
+          "ms": 1830,
+          "calls": [
+            {
+              "name": "set_word_style",
+              "args": {
+                "word_ids": [
+                  "w6",
+                  "w21"
+                ],
+                "color": "#FFD400"
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "free-second",
+          "command": "doosre wale free ko yellow karo",
+          "pass": true,
+          "ms": 2215,
+          "calls": [
+            {
+              "name": "set_word_style",
+              "args": {
+                "word_ids": [
+                  "w21"
+                ],
+                "color": "#FFD400"
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "free-first-line",
+          "command": "pehli line mein free ko yellow karo",
+          "pass": true,
+          "ms": 2145,
+          "calls": [
+            {
+              "name": "set_word_style",
+              "args": {
+                "word_ids": [
+                  "w5"
+                ],
+                "color": "#FFD400"
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "last-line-angry",
+          "command": "last line ko angry bana do",
+          "pass": true,
+          "ms": 1688,
+          "calls": [
+            {
+              "name": "set_line_emotion",
+              "args": {
+                "line_ids": [
+                  "l5"
+                ],
+                "emotion": "angry"
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "position-top",
+          "command": "captions upar le jao",
+          "pass": true,
+          "ms": 2177,
+          "calls": [
+            {
+              "name": "set_position",
+              "args": {
+                "position": "top"
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "position-middle",
+          "command": "captions beech mein rakho",
+          "pass": true,
+          "ms": 1849,
+          "calls": [
+            {
+              "name": "set_position",
+              "args": {
+                "position": "middle"
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "paisa-red",
+          "command": "paisa ko red karo",
+          "pass": true,
+          "ms": 1548,
+          "calls": [
+            {
+              "name": "set_word_style",
+              "args": {
+                "word_ids": [
+                  "w11"
+                ],
+                "color": "#FF3B30"
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "scene-bold",
+          "command": "scene word ko bold kar do",
+          "pass": true,
+          "ms": 2322,
+          "calls": [
+            {
+              "name": "set_word_style",
+              "args": {
+                "word_ids": [
+                  "w14"
+                ],
+                "bold": true
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "all-calm",
+          "command": "saari lines calm kar do",
+          "pass": true,
+          "ms": 2633,
+          "calls": [
+            {
+              "name": "set_line_emotion",
+              "args": {
+                "line_ids": [
+                  "l0",
+                  "l1",
+                  "l2",
+                  "l3",
+                  "l4",
+                  "l5"
+                ],
+                "emotion": "calm"
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "offer-ambiguous",
+          "command": "offer ko green karo",
+          "pass": true,
+          "ms": 1778,
+          "calls": [
+            {
+              "name": "ask_clarification",
+              "args": {
+                "question": "Which 'offer' should be colored green? l0:w3 or l4:w25",
+                "options": [
+                  "l0 w3",
+                  "l4 w25"
+                ]
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "this-line",
+          "command": "is line ko sad karo",
+          "pass": true,
+          "ms": 1895,
+          "calls": [
+            {
+              "name": "ask_clarification",
+              "args": {
+                "question": "Kaunsi line ko sad karo? (lines: l0, l1, l2, l3, l4, l5). Is line ko 'sad' emotion assign karna hai ya yahan 'this line' refer hai?",
+                "options": [
+                  "l0",
+                  "l1",
+                  "l2",
+                  "l3",
+                  "l4",
+                  "l5",
+                  "sabhi lines"
+                ]
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "missing-word",
+          "command": "discount ko yellow karo",
+          "pass": true,
+          "ms": 2417,
+          "calls": [
+            {
+              "name": "ask_clarification",
+              "args": {
+                "question": "The word 'discount' does not appear in the captions. Which word would you like to color yellow, or do you mean the closest equivalent 'offer' in the captions?",
+                "options": [
+                  "Color the word 'offer' yellow",
+                  "Color a specific line/word if you specify",
+                  "Cancel"
+                ]
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "two-edits",
+          "command": "dono free yellow karo aur last line angry",
+          "pass": false,
+          "reason": "missing set_word_style {\"tool\":\"set_word_style\",\"word_ids\":[\"w5\",\"w21\"],\"color\":\"yellow\"}; got set_word_style({\"color\":\"#FFD400\",\"word_ids\":[\"w6\",\"w21\"]}), set_line_emotion({\"emotion\":\"angry\",\"line_ids\":[\"l5\"]})",
+          "ms": 1841,
+          "calls": [
+            {
+              "name": "set_word_style",
+              "args": {
+                "word_ids": [
+                  "w6",
+                  "w21"
+                ],
+                "color": "#FFD400"
+              }
+            },
+            {
+              "name": "set_line_emotion",
+              "args": {
+                "line_ids": [
+                  "l5"
+                ],
+                "emotion": "angry"
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "english-bigger",
+          "command": "make bhai bigger",
+          "pass": true,
+          "ms": 1508,
+          "calls": [
+            {
+              "name": "set_word_style",
+              "args": {
+                "word_ids": [
+                  "w0"
+                ],
+                "scale": 1.3
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "english-line-excited",
+          "command": "make the second line excited",
+          "pass": true,
+          "ms": 1299,
+          "calls": [
+            {
+              "name": "set_line_emotion",
+              "args": {
+                "line_ids": [
+                  "l1"
+                ],
+                "emotion": "excited"
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "third-line-scene",
+          "command": "teesri line mein scene ko yellow kar do",
+          "pass": true,
+          "ms": 1922,
+          "calls": [
+            {
+              "name": "set_word_style",
+              "args": {
+                "word_ids": [
+                  "w14"
+                ],
+                "color": "#FFD400"
+              }
+            }
+          ],
+          "text": ""
+        }
+      ]
+    ],
+    "emotionRuns": [
+      {
+        "correct": 8,
+        "wrong": [],
+        "ms": 2849,
+        "calls": [
+          {
+            "name": "label_emotions",
+            "args": {
+              "labels": [
+                {
+                  "line_id": "e0",
+                  "emotion": "angry"
+                },
+                {
+                  "line_id": "e1",
+                  "emotion": "excited"
+                },
+                {
+                  "line_id": "e2",
+                  "emotion": "sad"
+                },
+                {
+                  "line_id": "e3",
+                  "emotion": "calm"
+                },
+                {
+                  "line_id": "e4",
+                  "emotion": "sarcastic"
+                },
+                {
+                  "line_id": "e5",
+                  "emotion": "surprised"
+                },
+                {
+                  "line_id": "e6",
+                  "emotion": "calm"
+                },
+                {
+                  "line_id": "e7",
+                  "emotion": "angry"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "latencies": [
+      4130,
+      1830,
+      2215,
+      2145,
+      1688,
+      2177,
+      1849,
+      1548,
+      2322,
+      2633,
+      1778,
+      1895,
+      2417,
+      1841,
+      1508,
+      1299,
+      1922,
+      2849
+    ],
+    "tokens": 17850,
+    "errors": 0,
+    "rateLimited": 0
+  },
+  {
+    "model": "gpt-6-luna",
+    "editRuns": [
+      [
+        {
+          "id": "free-ambiguous",
+          "command": "free ko yellow karo",
+          "pass": false,
+          "reason": "error: HTTP 400 { \"error\": { \"message\": \"Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no",
+          "calls": []
+        },
+        {
+          "id": "free-both",
+          "command": "dono free ko yellow karo",
+          "pass": false,
+          "reason": "error: HTTP 400 { \"error\": { \"message\": \"Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no",
+          "calls": []
+        },
+        {
+          "id": "free-second",
+          "command": "doosre wale free ko yellow karo",
+          "pass": false,
+          "reason": "error: HTTP 400 { \"error\": { \"message\": \"Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no",
+          "calls": []
+        },
+        {
+          "id": "free-first-line",
+          "command": "pehli line mein free ko yellow karo",
+          "pass": false,
+          "reason": "error: HTTP 400 { \"error\": { \"message\": \"Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no",
+          "calls": []
+        },
+        {
+          "id": "last-line-angry",
+          "command": "last line ko angry bana do",
+          "pass": false,
+          "reason": "error: HTTP 400 { \"error\": { \"message\": \"Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no",
+          "calls": []
+        },
+        {
+          "id": "position-top",
+          "command": "captions upar le jao",
+          "pass": false,
+          "reason": "error: HTTP 400 { \"error\": { \"message\": \"Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no",
+          "calls": []
+        },
+        {
+          "id": "position-middle",
+          "command": "captions beech mein rakho",
+          "pass": false,
+          "reason": "error: HTTP 400 { \"error\": { \"message\": \"Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no",
+          "calls": []
+        },
+        {
+          "id": "paisa-red",
+          "command": "paisa ko red karo",
+          "pass": false,
+          "reason": "error: HTTP 400 { \"error\": { \"message\": \"Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no",
+          "calls": []
+        },
+        {
+          "id": "scene-bold",
+          "command": "scene word ko bold kar do",
+          "pass": false,
+          "reason": "error: HTTP 400 { \"error\": { \"message\": \"Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no",
+          "calls": []
+        },
+        {
+          "id": "all-calm",
+          "command": "saari lines calm kar do",
+          "pass": false,
+          "reason": "error: HTTP 400 { \"error\": { \"message\": \"Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no",
+          "calls": []
+        },
+        {
+          "id": "offer-ambiguous",
+          "command": "offer ko green karo",
+          "pass": false,
+          "reason": "error: HTTP 400 { \"error\": { \"message\": \"Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no",
+          "calls": []
+        },
+        {
+          "id": "this-line",
+          "command": "is line ko sad karo",
+          "pass": false,
+          "reason": "error: HTTP 400 { \"error\": { \"message\": \"Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no",
+          "calls": []
+        },
+        {
+          "id": "missing-word",
+          "command": "discount ko yellow karo",
+          "pass": false,
+          "reason": "error: HTTP 400 { \"error\": { \"message\": \"Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no",
+          "calls": []
+        },
+        {
+          "id": "two-edits",
+          "command": "dono free yellow karo aur last line angry",
+          "pass": false,
+          "reason": "error: HTTP 400 { \"error\": { \"message\": \"Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no",
+          "calls": []
+        },
+        {
+          "id": "english-bigger",
+          "command": "make bhai bigger",
+          "pass": false,
+          "reason": "error: HTTP 400 { \"error\": { \"message\": \"Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no",
+          "calls": []
+        },
+        {
+          "id": "english-line-excited",
+          "command": "make the second line excited",
+          "pass": false,
+          "reason": "error: HTTP 400 { \"error\": { \"message\": \"Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no",
+          "calls": []
+        },
+        {
+          "id": "third-line-scene",
+          "command": "teesri line mein scene ko yellow kar do",
+          "pass": false,
+          "reason": "error: HTTP 400 { \"error\": { \"message\": \"Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no",
+          "calls": []
+        }
+      ]
+    ],
+    "emotionRuns": [
+      {
+        "correct": 0,
+        "wrong": [
+          "error: HTTP 400 { \"error\": { \"message\": \"Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'no"
+        ],
+        "calls": []
+      }
+    ],
+    "latencies": [],
+    "tokens": 0,
+    "errors": 18,
+    "rateLimited": 0
+  },
+  {
+    "model": "gpt-5-mini",
+    "editRuns": [
+      [
+        {
+          "id": "free-ambiguous",
+          "command": "free ko yellow karo",
+          "pass": true,
+          "ms": 3673,
+          "calls": [
+            {
+              "name": "ask_clarification",
+              "args": {
+                "question": "The word \"free\" appears multiple times. Which occurrence should I make yellow?\nOptions:\n- l0: free [w6]\n- l3: free [w21]\n- dono (both)",
+                "options": [
+                  "l0",
+                  "l3",
+                  "dono"
+                ]
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "free-both",
+          "command": "dono free ko yellow karo",
+          "pass": false,
+          "reason": "missing set_word_style {\"tool\":\"set_word_style\",\"word_ids\":[\"w5\",\"w21\"],\"color\":\"yellow\"}; got set_word_style({\"color\":\"#FFD400\",\"word_ids\":[\"w6\",\"w21\"]})",
+          "ms": 2520,
+          "calls": [
+            {
+              "name": "set_word_style",
+              "args": {
+                "word_ids": [
+                  "w6",
+                  "w21"
+                ],
+                "color": "#FFD400"
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "free-second",
+          "command": "doosre wale free ko yellow karo",
+          "pass": true,
+          "ms": 2688,
+          "calls": [
+            {
+              "name": "set_word_style",
+              "args": {
+                "word_ids": [
+                  "w21"
+                ],
+                "color": "#FFD400"
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "free-first-line",
+          "command": "pehli line mein free ko yellow karo",
+          "pass": true,
+          "ms": 2062,
+          "calls": [
+            {
+              "name": "set_word_style",
+              "args": {
+                "word_ids": [
+                  "w5"
+                ],
+                "color": "#FFD400"
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "last-line-angry",
+          "command": "last line ko angry bana do",
+          "pass": true,
+          "ms": 2042,
+          "calls": [
+            {
+              "name": "set_line_emotion",
+              "args": {
+                "line_ids": [
+                  "l5"
+                ],
+                "emotion": "angry"
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "position-top",
+          "command": "captions upar le jao",
+          "pass": true,
+          "ms": 2059,
+          "calls": [
+            {
+              "name": "set_position",
+              "args": {
+                "position": "top"
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "position-middle",
+          "command": "captions beech mein rakho",
+          "pass": true,
+          "ms": 2329,
+          "calls": [
+            {
+              "name": "set_position",
+              "args": {
+                "position": "middle"
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "paisa-red",
+          "command": "paisa ko red karo",
+          "pass": true,
+          "ms": 3279,
+          "calls": [
+            {
+              "name": "set_word_style",
+              "args": {
+                "word_ids": [
+                  "w11"
+                ],
+                "color": "#FF3B30"
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "scene-bold",
+          "command": "scene word ko bold kar do",
+          "pass": true,
+          "ms": 2425,
+          "calls": [
+            {
+              "name": "set_word_style",
+              "args": {
+                "word_ids": [
+                  "w14"
+                ],
+                "bold": true
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "all-calm",
+          "command": "saari lines calm kar do",
+          "pass": true,
+          "ms": 2312,
+          "calls": [
+            {
+              "name": "set_line_emotion",
+              "args": {
+                "line_ids": [
+                  "l0",
+                  "l1",
+                  "l2",
+                  "l3",
+                  "l4",
+                  "l5"
+                ],
+                "emotion": "calm"
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "offer-ambiguous",
+          "command": "offer ko green karo",
+          "pass": true,
+          "ms": 3399,
+          "calls": [
+            {
+              "name": "ask_clarification",
+              "args": {
+                "question": "“offer” caption mein do jagah hai. Kaunsi occurrence ko green karun? Options:\n1) l0: offer (w3)\n2) l4: offer (w25)\n3) dono (both)",
+                "options": [
+                  "l0: offer (w3)",
+                  "l4: offer (w25)",
+                  "dono (both)"
+                ]
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "this-line",
+          "command": "is line ko sad karo",
+          "pass": true,
+          "ms": 3568,
+          "calls": [
+            {
+              "name": "ask_clarification",
+              "args": {
+                "question": "Which line do you mean by “is line”? Please specify the line ID from the list below:\n- l0: bhai sun ye offer bilkul free hai\n- l1: koi hidden charge nahi\n- l2: paisa bachao aur scene set karo\n- l3: aur haan delivery bhi free\n- l4: jaldi karo warna offer khatam\n- l5: log abhi tak soch rahe hain yaar",
+                "options": [
+                  "l0",
+                  "l1",
+                  "l2",
+                  "l3",
+                  "l4",
+                  "l5"
+                ]
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "missing-word",
+          "command": "discount ko yellow karo",
+          "pass": true,
+          "ms": 2853,
+          "calls": [
+            {
+              "name": "ask_clarification",
+              "args": {
+                "question": "I can't find the word \"discount\" in the captions. Which word do you want colored yellow? Please provide the exact word from the captions (for example: offer, free, paisa) or confirm a different spelling."
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "two-edits",
+          "command": "dono free yellow karo aur last line angry",
+          "pass": true,
+          "ms": 3720,
+          "calls": [
+            {
+              "name": "set_word_style",
+              "args": {
+                "word_ids": [
+                  "w5",
+                  "w21"
+                ],
+                "color": "#FFD400"
+              }
+            },
+            {
+              "name": "set_line_emotion",
+              "args": {
+                "line_ids": [
+                  "l5"
+                ],
+                "emotion": "angry"
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "english-bigger",
+          "command": "make bhai bigger",
+          "pass": true,
+          "ms": 2325,
+          "calls": [
+            {
+              "name": "set_word_style",
+              "args": {
+                "word_ids": [
+                  "w0"
+                ],
+                "scale": 1.3
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "english-line-excited",
+          "command": "make the second line excited",
+          "pass": true,
+          "ms": 2218,
+          "calls": [
+            {
+              "name": "set_line_emotion",
+              "args": {
+                "line_ids": [
+                  "l1"
+                ],
+                "emotion": "excited"
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "id": "third-line-scene",
+          "command": "teesri line mein scene ko yellow kar do",
+          "pass": true,
+          "ms": 2144,
+          "calls": [
+            {
+              "name": "set_word_style",
+              "args": {
+                "word_ids": [
+                  "w14"
+                ],
+                "color": "#FFD400"
+              }
+            }
+          ],
+          "text": ""
+        }
+      ]
+    ],
+    "emotionRuns": [
+      {
+        "correct": 8,
+        "wrong": [],
+        "ms": 4480,
+        "calls": [
+          {
+            "name": "label_emotions",
+            "args": {
+              "labels": [
+                {
+                  "line_id": "e0",
+                  "emotion": "angry"
+                },
+                {
+                  "line_id": "e1",
+                  "emotion": "excited"
+                },
+                {
+                  "line_id": "e2",
+                  "emotion": "sad"
+                },
+                {
+                  "line_id": "e3",
+                  "emotion": "calm"
+                },
+                {
+                  "line_id": "e4",
+                  "emotion": "sarcastic"
+                },
+                {
+                  "line_id": "e5",
+                  "emotion": "surprised"
+                },
+                {
+                  "line_id": "e6",
+                  "emotion": "calm"
+                },
+                {
+                  "line_id": "e7",
+                  "emotion": "angry"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "latencies": [
+      3673,
+      2520,
+      2688,
+      2062,
+      2042,
+      2059,
+      2329,
+      3279,
+      2425,
+      2312,
+      3399,
+      3568,
+      2853,
+      3720,
+      2325,
+      2218,
+      2144,
+      4480
+    ],
+    "tokens": 16012,
+    "errors": 0,
+    "rateLimited": 0
+  }
+]

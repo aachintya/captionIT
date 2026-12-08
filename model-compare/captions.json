@@ -1,0 +1,11 @@
+{
+  "note": "Sample reel captions. 'free', 'offer', 'aur' and 'karo' each appear twice on purpose.",
+  "lines": [
+    { "id": "l0", "words": [["w0", "bhai"], ["w1", "sun"], ["w2", "ye"], ["w3", "offer"], ["w4", "bilkul"], ["w5", "free"], ["w6", "hai"]] },
+    { "id": "l1", "words": [["w7", "koi"], ["w8", "hidden"], ["w9", "charge"], ["w10", "nahi"]] },
+    { "id": "l2", "words": [["w11", "paisa"], ["w12", "bachao"], ["w13", "aur"], ["w14", "scene"], ["w15", "set"], ["w16", "karo"]] },
+    { "id": "l3", "words": [["w17", "aur"], ["w18", "haan"], ["w19", "delivery"], ["w20", "bhi"], ["w21", "free"]] },
+    { "id": "l4", "words": [["w22", "jaldi"], ["w23", "karo"], ["w24", "warna"], ["w25", "offer"], ["w26", "khatam"]] },
+    { "id": "l5", "words": [["w27", "log"], ["w28", "abhi"], ["w29", "tak"], ["w30", "soch"], ["w31", "rahe"], ["w32", "hain"], ["w33", "yaar"]] }
+  ]
+}

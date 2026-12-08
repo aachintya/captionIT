@@ -1,0 +1,141 @@
+[
+  {
+    "model": "gpt-6.2-sol",
+    "editRuns": [
+      [
+        {
+          "id": "free-ambiguous",
+          "command": "free ko yellow karo",
+          "pass": false,
+          "reason": "error: HTTP 400 { \"error\": { \"message\": \"Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n",
+          "calls": []
+        },
+        {
+          "id": "free-both",
+          "command": "dono free ko yellow karo",
+          "pass": false,
+          "reason": "error: HTTP 400 { \"error\": { \"message\": \"Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n",
+          "calls": []
+        },
+        {
+          "id": "free-second",
+          "command": "doosre wale free ko yellow karo",
+          "pass": false,
+          "reason": "error: HTTP 400 { \"error\": { \"message\": \"Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n",
+          "calls": []
+        },
+        {
+          "id": "free-first-line",
+          "command": "pehli line mein free ko yellow karo",
+          "pass": false,
+          "reason": "error: HTTP 400 { \"error\": { \"message\": \"Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n",
+          "calls": []
+        },
+        {
+          "id": "last-line-angry",
+          "command": "last line ko angry bana do",
+          "pass": false,
+          "reason": "error: HTTP 400 { \"error\": { \"message\": \"Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n",
+          "calls": []
+        },
+        {
+          "id": "position-top",
+          "command": "captions upar le jao",
+          "pass": false,
+          "reason": "error: HTTP 400 { \"error\": { \"message\": \"Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n",
+          "calls": []
+        },
+        {
+          "id": "position-middle",
+          "command": "captions beech mein rakho",
+          "pass": false,
+          "reason": "error: HTTP 400 { \"error\": { \"message\": \"Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n",
+          "calls": []
+        },
+        {
+          "id": "paisa-red",
+          "command": "paisa ko red karo",
+          "pass": false,
+          "reason": "error: HTTP 400 { \"error\": { \"message\": \"Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n",
+          "calls": []
+        },
+        {
+          "id": "scene-bold",
+          "command": "scene word ko bold kar do",
+          "pass": false,
+          "reason": "error: HTTP 400 { \"error\": { \"message\": \"Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n",
+          "calls": []
+        },
+        {
+          "id": "all-calm",
+          "command": "saari lines calm kar do",
+          "pass": false,
+          "reason": "error: HTTP 400 { \"error\": { \"message\": \"Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n",
+          "calls": []
+        },
+        {
+          "id": "offer-ambiguous",
+          "command": "offer ko green karo",
+          "pass": false,
+          "reason": "error: HTTP 400 { \"error\": { \"message\": \"Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n",
+          "calls": []
+        },
+        {
+          "id": "this-line",
+          "command": "is line ko sad karo",
+          "pass": false,
+          "reason": "error: HTTP 400 { \"error\": { \"message\": \"Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n",
+          "calls": []
+        },
+        {
+          "id": "missing-word",
+          "command": "discount ko yellow karo",
+          "pass": false,
+          "reason": "error: HTTP 400 { \"error\": { \"message\": \"Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n",
+          "calls": []
+        },
+        {
+          "id": "two-edits",
+          "command": "dono free yellow karo aur last line angry",
+          "pass": false,
+          "reason": "error: HTTP 400 { \"error\": { \"message\": \"Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n",
+          "calls": []
+        },
+        {
+          "id": "english-bigger",
+          "command": "make bhai bigger",
+          "pass": false,
+          "reason": "error: HTTP 400 { \"error\": { \"message\": \"Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n",
+          "calls": []
+        },
+        {
+          "id": "english-line-excited",
+          "command": "make the second line excited",
+          "pass": false,
+          "reason": "error: HTTP 400 { \"error\": { \"message\": \"Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n",
+          "calls": []
+        },
+        {
+          "id": "third-line-scene",
+          "command": "teesri line mein scene ko yellow kar do",
+          "pass": false,
+          "reason": "error: HTTP 400 { \"error\": { \"message\": \"Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n",
+          "calls": []
+        }
+      ]
+    ],
+    "emotionRuns": [
+      {
+        "correct": 0,
+        "wrong": [
+          "error: HTTP 400 { \"error\": { \"message\": \"Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'n"
+        ],
+        "calls": []
+      }
+    ],
+    "latencies": [],
+    "tokens": 0,
+    "errors": 18,
+    "rateLimited": 0
+  }
+]

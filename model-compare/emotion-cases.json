@@ -1,0 +1,13 @@
+{
+  "note": "Each line has prosody numbers like prosody.py would give: loudness and pitch as z-scores vs the speaker's average. 'accept' lists every label we count as right.",
+  "lines": [
+    { "id": "e0", "text": "yaar ye kya bakwas hai, main thak gaya hoon", "loudness": 1.8, "pitch": 1.2, "accept": ["angry"] },
+    { "id": "e1", "text": "guys humne 1 lakh followers cross kar liye!!", "loudness": 1.5, "pitch": 1.6, "accept": ["excited", "happy"] },
+    { "id": "e2", "text": "pata nahi kyun aaj mann hi nahi lag raha", "loudness": -1.2, "pitch": -0.9, "accept": ["sad"] },
+    { "id": "e3", "text": "toh pehle oven ko 180 pe preheat karo", "loudness": 0.0, "pitch": -0.1, "accept": ["neutral", "calm"] },
+    { "id": "e4", "text": "haan haan bilkul, tumse better koi nahi jaanta", "loudness": 0.3, "pitch": 0.8, "accept": ["sarcastic"] },
+    { "id": "e5", "text": "kya?! itna sasta? seriously?", "loudness": 1.2, "pitch": 1.9, "accept": ["surprised", "excited"] },
+    { "id": "e6", "text": "chill karo, sab theek ho jayega", "loudness": -0.6, "pitch": -0.4, "accept": ["calm"] },
+    { "id": "e7", "text": "ye galti dobara mat karna, samjhe?", "loudness": 1.6, "pitch": 0.4, "accept": ["angry"] }
+  ]
+}
