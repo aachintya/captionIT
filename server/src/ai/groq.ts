@@ -1,10 +1,44 @@
 // gpt-oss-120b on Groq (OpenAI-compatible chat completions with tools).
 // Picked in model-compare/: 16/17 edit commands, 4/4 clarifications, ~0.8 s, ~₹0.62 per reel.
+import { AsyncLocalStorage } from "node:async_hooks";
 import { GROQ_MODEL, requireKey } from "../env";
 
 const URL = "https://api.groq.com/openai/v1/chat/completions";
 const RETRY_STATUSES = [429, 500, 503]; // rate limited or overloaded: usually clears after a short wait
 const MAX_RETRIES = 3;
+
+// ---------- Whose key ----------
+
+/**
+ * A creator's own Groq key, if they gave one at upload. Code that works on a project runs inside
+ * `withGroqKey(project.groq_key, ...)`; chat() uses that key, or the server's shared one in .env.
+ */
+const userKey = new AsyncLocalStorage<string | null>();
+
+export function withGroqKey<T>(key: string | null | undefined, work: () => T): T {
+  return userKey.run(key || null, work);
+}
+
+function currentKey(): { key: string; shared: boolean } {
+  const own = userKey.getStore();
+  return own ? { key: own, shared: false } : { key: requireKey("GROQ_API_KEY"), shared: true };
+}
+
+/** Checks a key with a free call (listing models). Returns an error message, or null if it works. */
+export async function checkGroqKey(key: string): Promise<string | null> {
+  let resp: Response;
+  try {
+    resp = await fetch("https://api.groq.com/openai/v1/models", {
+      headers: { authorization: `Bearer ${key}` },
+      signal: AbortSignal.timeout(10_000),
+    });
+  } catch {
+    return "Couldn't reach Groq to check the key. Try again.";
+  }
+  if (resp.ok) return null;
+  if (resp.status === 401 || resp.status === 403) return "Groq didn't accept that key. Copy it again from console.groq.com/keys.";
+  return `Groq answered HTTP ${resp.status} while checking the key. Try again.`;
+}
 
 // ---------- Types ----------
 
@@ -69,12 +103,14 @@ export async function chat(
     temperature: 0.2,
   });
 
+  const { key, shared } = currentKey();
+
   for (let attempt = 1; ; attempt++) {
     let resp: Response;
     try {
       resp = await fetch(URL, {
         method: "POST",
-        headers: { "content-type": "application/json", authorization: `Bearer ${requireKey("GROQ_API_KEY")}` },
+        headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
         signal: AbortSignal.timeout(30_000),
         body,
       });
@@ -87,12 +123,15 @@ export async function chat(
     }
 
     if (RETRY_STATUSES.includes(resp.status) && attempt <= MAX_RETRIES) {
-      await waitBeforeRetry(resp, attempt);
+      await waitBeforeRetry(resp, attempt, shared);
       continue;
     }
     if (resp.status === 429) {
       // Still rate limited after the retries.
-      throw new RateLimitError(Number(resp.headers.get("retry-after")) || undefined, await errorMessage(resp));
+      throw new RateLimitError(Number(resp.headers.get("retry-after")) || undefined, await errorMessage(resp), shared);
+    }
+    if (resp.status === 401 && !shared) {
+      throw Object.assign(new Error("Groq rejected your API key. Upload again with a working key, or use the default one."), { status: 401 });
     }
     if (!resp.ok) {
       throw new Error(`Groq HTTP ${resp.status}: ${(await resp.text()).slice(0, 300)}`);
@@ -115,8 +154,11 @@ export async function chat(
  */
 export class RateLimitError extends Error {
   status = 429;
-  constructor(retryAfterSeconds: number | undefined, detail: string) {
-    super(retryAfterSeconds ? `API rate limit reached. Try again in ${retryAfterSeconds}s.` : "API rate limit reached. Try again in a minute.");
+  constructor(retryAfterSeconds: number | undefined, detail: string, shared: boolean) {
+    const wait = retryAfterSeconds ? `Try again in ${retryAfterSeconds}s.` : "Try again in a minute.";
+    // On the shared key, everyone's edits count against one limit: point at the way round it.
+    const tip = shared ? " The default key is shared; upload with your own free Groq key to skip this." : "";
+    super(`API rate limit reached. ${wait}${tip}`);
     console.warn(`groq rate limited (retry after ${retryAfterSeconds ?? "?"}s): ${detail}`);
   }
 }
@@ -124,11 +166,11 @@ export class RateLimitError extends Error {
 /** Longest wait worth retrying for. Longer ones (e.g. the free plan's daily token limit) fail now. */
 const MAX_WAIT_SECONDS = 20;
 
-async function waitBeforeRetry(resp: Response, attempt: number) {
+async function waitBeforeRetry(resp: Response, attempt: number, shared: boolean) {
   const seconds = Number(resp.headers.get("retry-after")) || 2 * attempt;
   const reason = await errorMessage(resp);
   if (seconds > MAX_WAIT_SECONDS) {
-    if (resp.status === 429) throw new RateLimitError(seconds, reason);
+    if (resp.status === 429) throw new RateLimitError(seconds, reason, shared);
     throw new Error(`Groq HTTP ${resp.status}, busy for ${seconds}s: ${reason}`);
   }
   console.warn(`groq HTTP ${resp.status}, retrying in ${seconds}s: ${reason}`);

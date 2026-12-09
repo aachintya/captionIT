@@ -2,6 +2,15 @@
 
 Upload a Hinglish reel and get captions that sound like you: stressed and stretched words pop, and each line moves with its emotion. Change anything by typing or saying it ("free ko yellow karo", "last line cross", "captions upar"), then export an MP4. No timeline.
 
+| | |
+|---|---|
+| Live demo | https://captionit-production.up.railway.app/ |
+| Problem statement | [Google Doc](https://docs.google.com/document/d/1SnyiTiZSbIS1v3fPHVJoaDpq84xsjh5xuw90bM1t4Z4/edit?usp=sharing) |
+| Design document | [Google Doc](https://docs.google.com/document/d/1k2U7dYsXuHlRGPG2WkiB-g1K8AQkIjI5wVTQ5qg5KgY/edit?usp=sharing) (architecture, data model, pipeline, edit agent, model choices) |
+| Model benchmarks | [docs/benchmark-report.md](docs/benchmark-report.md) |
+
+![System architecture](docs/diagrams/architecture.png)
+
 ## Run it locally
 
 Needs Node 22+, ffmpeg, and Python 3.
@@ -55,15 +64,24 @@ shared/   CaptionDoc types, applyPatch(), line splitting, and the <CaptionedVide
 python/   prosody.py: per-word loudness, pitch, emphasis and elongation (numpy + Praat)
 data/     SQLite database and media files (not committed)
 model-compare/  The tests used to pick the models (see below)
+docs/     Benchmark report; diagrams/ holds the design-doc diagrams (src/*.svg → *.png)
 ```
 
+![Data model](docs/diagrams/data-model.png)
+
 **One document, changed only by patches.** Each reel is a `CaptionDoc` with words, timings, styles and line emotions. The worker, the edit agent and the UI all send small patches, which the server applies to the latest version in one SQLite transaction. Every style records who set it (`by: "ai" | "user"`), and the AI never overwrites a user's choice. That is what lets captions appear first while emphasis and emotion arrive a few seconds later, even if the creator has already started editing.
+
+![Upload pipeline](docs/diagrams/pipeline.png)
 
 **Pipeline for an upload:**
 1. ffmpeg extracts 16 kHz audio. Video conversion (only if the browser can't play the file) runs in parallel.
 2. Sarvam `saaras:v4` transcribes in translit mode (Roman Hinglish) with word timestamps. Audio is cut into ≤29 s chunks at quiet moments and sent in parallel. Captions show at this point.
 3. `prosody.py` scores each word against the speaker's own baseline. A word counts as emphasised when it is loud or high compared with the whole video and with its own line. A word counts as elongated when its duration per syllable is much longer than usual.
 4. gpt-oss-120b (Groq) labels each line's emotion from its words plus the loudness and pitch numbers. Each emotion maps to an animation.
+
+![Edit command flow](docs/diagrams/edit-flow.png)
+
+![Multi-part commands](docs/diagrams/multi-edit.png)
 
 **Edit commands:** gpt-oss-120b with tools (`set_word_style`, `set_line_emotion`, `set_position`, `set_highlight_color`, `ask_clarification`):
 - It asks "which one?" when a word appears more than once or doesn't exist.

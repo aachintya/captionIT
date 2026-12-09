@@ -1,7 +1,8 @@
 // Background worker: takes jobs from the SQLite queue and runs them, a few at a time.
 //   analyze (jobs/analyze.ts): video -> transcript -> emphasis -> emotion
 //   render  (jobs/render.ts):  CaptionDoc -> MP4
-import { claimJob, finishJob, requeueStuckJobs, type Job } from "./db";
+import { withGroqKey } from "./ai/groq";
+import { claimJob, finishJob, getProject, requeueStuckJobs, type Job } from "./db";
 import { analyze, markAnalyzeFailed } from "./jobs/analyze";
 import { log } from "./jobs/log";
 import { markRenderFailed, render } from "./jobs/render";
@@ -22,7 +23,8 @@ async function runJob(job: Job) {
   running++;
   log(job, "started");
   try {
-    await handler.run(job);
+    // The emotion stage calls Groq with the creator's own key, if they gave one.
+    await withGroqKey(getProject(job.project_id)?.groq_key, () => handler.run(job));
     finishJob(job.id);
   } catch (e) {
     const message = (e as Error).message;

@@ -57,7 +57,12 @@ function postJson<T>(url: string, body: unknown, method = "POST"): Promise<T> {
 // ---------- Endpoints ----------
 
 /** Uploads with XMLHttpRequest rather than fetch, because fetch can't report upload progress. */
-export function uploadVideo(file: File, onProgress: (fraction: number) => void): Promise<{ id: string }> {
+/** groqKey: the creator's own key, or null for the server's shared one. */
+export function uploadVideo(
+  file: File,
+  groqKey: string | null,
+  onProgress: (fraction: number) => void,
+): Promise<{ id: string }> {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.open("POST", "/api/projects");
@@ -73,9 +78,15 @@ export function uploadVideo(file: File, onProgress: (fraction: number) => void):
     xhr.onerror = () => reject(new Error("Upload failed"));
 
     const form = new FormData();
+    if (groqKey) form.append("groqKey", groqKey); // before the file, so the server has it when the file arrives
     form.append("video", file);
     xhr.send(form);
   });
+}
+
+/** Checks a Groq key works (a free call on the server). Throws with the reason if it doesn't. */
+export function checkGroqKey(key: string) {
+  return postJson<{ ok: true }>("/api/projects/groq-key/check", { key });
 }
 
 export function getProject(id: string): Promise<Project> {

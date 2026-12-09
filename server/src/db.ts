@@ -46,6 +46,10 @@ db.exec(`
   );
 `);
 
+// Added later: the creator's own Groq key (null = the server's shared key). Never sent to the browser.
+const projectColumns = db.prepare(`PRAGMA table_info(projects)`).all() as { name: string }[];
+if (!projectColumns.some((c) => c.name === "groq_key")) db.exec(`ALTER TABLE projects ADD COLUMN groq_key TEXT`);
+
 export interface ProjectRow {
   id: string;
   created_at: number;
@@ -59,12 +63,13 @@ export interface ProjectRow {
   export_file: string | null;
   export_version: number | null;
   export_error: string | null;
+  groq_key: string | null;
 }
 
-export function createProject(id: string, originalFile: string, doc: CaptionDoc) {
+export function createProject(id: string, originalFile: string, doc: CaptionDoc, groqKey: string | null) {
   db.prepare(
-    `INSERT INTO projects (id, created_at, status, original_file, doc) VALUES (?, ?, 'analyzing', ?, ?)`,
-  ).run(id, Date.now(), originalFile, JSON.stringify(doc));
+    `INSERT INTO projects (id, created_at, status, original_file, doc, groq_key) VALUES (?, ?, 'analyzing', ?, ?, ?)`,
+  ).run(id, Date.now(), originalFile, JSON.stringify(doc), groqKey);
 }
 
 export function getProject(id: string): ProjectRow | undefined {

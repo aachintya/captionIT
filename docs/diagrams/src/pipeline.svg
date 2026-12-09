@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="560" viewBox="0 0 1600 560">
+  <style>
+    text { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; fill: #1d2330; }
+    .h { font-size: 23px; font-weight: 800; }
+    .s { font-size: 18px; fill: #4a5263; }
+    .t { font-size: 14px; font-weight: 700; letter-spacing: 1.5px; fill: #8a92a3; }
+    .arrow { stroke: #4a5263; stroke-width: 2.5; fill: none; marker-end: url(#a); }
+    .patch { stroke: #00B8FF; stroke-width: 2.5; fill: none; stroke-dasharray: 6 5; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5263"/></marker>
+  </defs>
+  <rect width="1600" height="560" fill="#f6f7fb"/>
+  <text x="40" y="56" style="font-size:32px;font-weight:800">Upload pipeline</text>
+  <text x="40" y="92" class="s">Each step saves as soon as it finishes. Measured on a 68 s reel.</text>
+
+  <rect x="40" y="140" width="260" height="130" rx="14" fill="#fff" stroke="#d6dae3" stroke-width="2"/>
+  <text x="62" y="186" class="h">ffmpeg</text>
+  <text x="62" y="224" class="s">Extract audio</text>
+  <rect x="350" y="140" width="260" height="130" rx="14" fill="#fff" stroke="#8A5CFF" stroke-width="3"/>
+  <text x="372" y="186" class="h">Sarvam</text>
+  <text x="372" y="224" class="s">Words + timings</text>
+  <text x="372" y="250" class="s">(parallel chunks)</text>
+  <rect x="660" y="140" width="260" height="130" rx="14" fill="#fff" stroke="#d6dae3" stroke-width="2"/>
+  <text x="682" y="186" class="h">prosody.py</text>
+  <text x="682" y="224" class="s">Stressed and</text>
+  <text x="682" y="250" class="s">stretched words</text>
+  <rect x="970" y="140" width="260" height="130" rx="14" fill="#fff" stroke="#8A5CFF" stroke-width="3"/>
+  <text x="992" y="186" class="h">gpt-oss-120b</text>
+  <text x="992" y="224" class="s">Emotion per line</text>
+  <rect x="1280" y="140" width="280" height="130" rx="14" fill="#1d2330"/>
+  <text x="1302" y="186" class="h" style="fill:#fff">Ready</text>
+  <text x="1302" y="224" class="s" style="fill:#c8cede">Export any time</text>
+
+  <path d="M300 205 L346 205" class="arrow"/>
+  <path d="M610 205 L656 205" class="arrow"/>
+  <path d="M920 205 L966 205" class="arrow"/>
+  <path d="M1230 205 L1276 205" class="arrow"/>
+
+  <path d="M480 270 L480 380" class="patch"/>
+  <path d="M790 270 L790 380" class="patch"/>
+  <path d="M1100 270 L1100 380" class="patch"/>
+
+  <text x="40" y="350" class="t">CREATOR SEES</text>
+  <line x1="40" y1="390" x2="1560" y2="390" stroke="#c8cede" stroke-width="4"/>
+  <circle cx="480" cy="390" r="14" fill="#FF2E63"/>
+  <circle cx="790" cy="390" r="11" fill="#FFD400"/>
+  <circle cx="1100" cy="390" r="14" fill="#8A5CFF"/>
+
+  <text x="400" y="450" class="h" style="fill:#FF2E63">1.5 s</text>
+  <text x="400" y="482" class="s">Captions, editable</text>
+  <text x="710" y="450" class="h">then</text>
+  <text x="710" y="482" class="s">Key words pop</text>
+  <text x="1020" y="450" class="h" style="fill:#8A5CFF">4.3 s</text>
+  <text x="1020" y="482" class="s">Lines move with emotion</text>
+</svg>

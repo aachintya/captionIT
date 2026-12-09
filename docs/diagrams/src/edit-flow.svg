@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="700" viewBox="0 0 1600 700">
+  <style>
+    text { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; fill: #1d2330; }
+    .h { font-size: 23px; font-weight: 800; }
+    .s { font-size: 18px; fill: #4a5263; }
+    .q { font-size: 18px; font-style: italic; fill: #8A5CFF; }
+    .box { fill: #fff; stroke: #d6dae3; stroke-width: 2; }
+    .arrow { stroke: #4a5263; stroke-width: 2.5; fill: none; marker-end: url(#a); }
+    .err { stroke: #E0201B; stroke-width: 2.5; fill: none; marker-end: url(#ar); stroke-dasharray: 7 5; }
+    .lab { font-size: 16px; font-weight: 700; fill: #4a5263; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5263"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E0201B"/></marker>
+  </defs>
+  <rect width="1600" height="700" fill="#f6f7fb"/>
+  <text x="40" y="56" style="font-size:32px;font-weight:800">Edit command flow</text>
+
+  <rect x="40" y="110" width="270" height="110" rx="14" class="box" style="stroke:#FF2E63;stroke-width:3"/>
+  <text x="62" y="154" class="h">Typed</text>
+  <text x="62" y="190" class="q">"free ko yellow karo"</text>
+  <rect x="40" y="250" width="270" height="110" rx="14" class="box" style="stroke:#FF2E63;stroke-width:3"/>
+  <text x="62" y="294" class="h">Spoken</text>
+  <text x="62" y="330" class="s">Sarvam → text</text>
+
+  <path d="M310 165 L396 215" class="arrow"/>
+  <path d="M310 305 L396 255" class="arrow"/>
+  <rect x="400" y="170" width="220" height="130" rx="14" class="box" style="stroke-width:3"/>
+  <text x="422" y="226" class="h">Router</text>
+  <text x="422" y="262" class="s">Pick a path</text>
+
+  <path d="M620 200 L746 140" class="arrow"/>
+  <text x="640" y="150" class="lab">multi-part</text>
+  <path d="M620 270 L746 370" class="arrow"/>
+  <text x="640" y="350" class="lab">single</text>
+
+  <rect x="750" y="90" width="330" height="110" rx="14" class="box" style="stroke:#8A5CFF;stroke-width:3"/>
+  <text x="772" y="136" class="h">Multi-edit graph</text>
+  <text x="772" y="172" class="s">Holds clear edits, asks</text>
+
+  <rect x="750" y="290" width="330" height="200" rx="14" class="box" style="stroke:#8A5CFF;stroke-width:3"/>
+  <text x="772" y="336" class="h">LLM + tools</text>
+  <text x="772" y="372" class="s">gpt-oss-120b</text>
+  <rect x="772" y="396" width="286" height="72" rx="10" fill="#f1f3f8"/>
+  <text x="792" y="440" class="s">Schema + word checks</text>
+
+  <path d="M1080 440 C1160 440 1160 550 1080 550 L915 550 L915 494" class="err"/>
+  <text x="940" y="580" class="s" style="fill:#E0201B">error → retry</text>
+
+  <path d="M1080 145 L1246 225" class="arrow"/>
+  <path d="M1080 350 L1246 270" class="arrow"/>
+  <path d="M1080 420 L1246 440" class="arrow"/>
+
+  <rect x="1250" y="170" width="310" height="130" rx="14" fill="#fff" stroke="#00B8FF" stroke-width="3"/>
+  <text x="1272" y="216" class="h">Save patch</text>
+  <text x="1272" y="252" class="s">User choices win</text>
+  <rect x="1250" y="390" width="310" height="110" rx="14" fill="#fff" stroke="#FFD400" stroke-width="3"/>
+  <text x="1272" y="436" class="h">Ask</text>
+  <text x="1272" y="472" class="q">"Kaunsa free?"</text>
+
+  <path d="M1560 235 L1586 235 L1586 650 L564 650" class="arrow"/>
+  <path d="M1560 445 L1586 445" stroke="#4a5263" stroke-width="2.5"/>
+  <rect x="40" y="600" width="520" height="80" rx="14" fill="#1d2330"/>
+  <text x="62" y="650" class="h" style="fill:#fff">Preview updates</text>
+</svg>
