@@ -68,5 +68,8 @@ export function useProject(id: string) {
     takeDoc,
     applyOps: saveQueue.add,
     saved: saveQueue.allSaved,
+    saveFailed: saveQueue.failed,
+    retrySave: saveQueue.retry,
+    discardUnsaved: saveQueue.discard,
   };
 }

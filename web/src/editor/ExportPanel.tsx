@@ -12,9 +12,11 @@ interface ExportPanelProps {
   onStarted: () => void;
   /** false while edits are still on their way to the server; the export would miss them. */
   saved: boolean;
+  /** A save failed: the export waits until the edits are retried or discarded. */
+  saveFailed: boolean;
 }
 
-export function ExportPanel({ id, project, doc, onStarted, saved }: ExportPanelProps) {
+export function ExportPanel({ id, project, doc, onStarted, saved, saveFailed }: ExportPanelProps) {
   const [startError, setStartError] = useState<string | null>(null);
 
   const exp = project.export;
@@ -39,6 +41,7 @@ export function ExportPanel({ id, project, doc, onStarted, saved }: ExportPanelP
   let buttonLabel = "Export MP4";
   if (finished && !exportIsCurrent) buttonLabel = "Export again (captions changed)";
   if (!saved) buttonLabel = "Saving changes…";
+  if (saveFailed) buttonLabel = "Retry or discard unsaved changes first";
 
   let progressLabel = `Rendering ${Math.round(progress * 100)}%`;
   if (exp.status === "queued") progressLabel = "Starting export…";
