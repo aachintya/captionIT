@@ -15,7 +15,7 @@ const MAX_ROUNDS = 3;
 const HISTORY_TURNS = 4;
 
 /** Words that usually join two edits in one command: "free ko yellow karo aur last line angry". */
-const MULTI_PART = /\b(aur|and|phir|then|also|plus)\b|,/i;
+export const MULTI_PART = /\b(aur|and|phir|then|also|plus)\b|,/i;
 
 export type HistoryTurn = { role: "user" | "assistant"; content: string };
 
@@ -24,7 +24,14 @@ export interface AgentResult {
   ops: Op[];
   question?: string;
   options?: string[];
+  /** With a question: the part of the command it is about (keepClearEdits only). */
+  about?: string;
   tokens: number;
+}
+
+export interface RunOptions {
+  /** On a question, return the edits for the clear parts too, instead of dropping them. */
+  keepClearEdits?: boolean;
 }
 
 /**
@@ -36,10 +43,11 @@ export async function runCommand(
   command: string,
   history: HistoryTurn[] = [],
   currentLineId?: string,
+  { keepClearEdits = false }: RunOptions = {},
 ): Promise<AgentResult> {
   const lineOnScreen = doc.lines.some((line) => line.id === currentLineId) ? currentLineId : undefined;
   const messages: ChatMessage[] = [
-    { role: "system", content: systemPrompt(doc, lineOnScreen) },
+    { role: "system", content: systemPrompt(doc, lineOnScreen, keepClearEdits) },
     ...history.slice(-HISTORY_TURNS),
     { role: "user", content: command },
   ];
@@ -63,9 +71,17 @@ export async function runCommand(
 
     const clarification = checked.find((result) => result.call?.name === "ask_clarification")?.call;
     if (clarification?.name === "ask_clarification") {
+      const { question, options, about } = toClarification(clarification.input);
       // A question replaces any edits from this command: the creator hasn't decided yet.
-      const { question, options } = toClarification(clarification.input);
-      return { reply: question, question, options, ops: [], tokens };
+      if (!keepClearEdits) return { reply: question, question, options, ops: [], tokens };
+
+      // Multi-edit flow: keep the edits that were clear, to be saved together after the answer.
+      for (const result of checked) {
+        if (result.call?.name === "ask_clarification") continue;
+        const outcome = outcomeOf(doc, result);
+        if (outcome.op) ops.push(outcome.op);
+      }
+      return { reply: question, question, options, about, ops, tokens };
     }
 
     let anyFailed = false;

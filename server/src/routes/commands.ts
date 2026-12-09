@@ -1,10 +1,11 @@
 // Editing: typed commands, spoken commands, and direct edits from the editor's buttons.
 import { Router, type Request } from "express";
 import multer from "multer";
-import type { Op } from "@captionit/shared";
-import { runCommand, type HistoryTurn } from "../agent";
+import type { CaptionDoc, Op } from "@captionit/shared";
+import { MULTI_PART, runCommand, type HistoryTurn } from "../agent";
+import { answerQuestion, openQuestion, startMultiEdit } from "../agent/multiEdit";
 import { transcribe } from "../ai/sarvam";
-import { addEdit, patchDoc } from "../db";
+import { addEdit, getProject, patchDoc } from "../db";
 import { SAMPLE_RATE } from "../media/audio";
 import { decodeToPcm } from "../media/ffmpeg";
 import { HttpError, requireCaptions, requireProject } from "./http";
@@ -55,29 +56,51 @@ commandRoutes.post("/:id/voice", recording.single("audio"), async (req, res) => 
   res.json({ heard, sttMs, ...result });
 });
 
-/** Runs a command through the agent, applies its ops, and records it in the edit history. */
+/**
+ * Runs a command, applies its ops, and records it in the edit history. Three paths:
+ *  - a multi-edit command is waiting on a question: this command is the answer (agent/multiEdit.ts)
+ *  - a command with several parts ("... aur ..."): the multi-edit graph, which can ask and wait
+ *  - anything else, including the answer to a simple command's question: one agent run, saved here
+ */
 async function runAndSave(req: Request, command: string, source: "typed" | "voice", history: HistoryTurn[]) {
   const project = requireProject(req);
   requireCaptions(project);
   const currentLineId = typeof req.body?.currentLineId === "string" ? req.body.currentLineId : undefined;
 
   const started = performance.now();
-  const result = await runCommand(project.doc, command, history, currentLineId);
-  const applied = result.ops.length > 0 ? patchDoc(project.id, result.ops) : undefined;
+  const result = await route(project.id, project.doc, command, history, currentLineId);
   const ms = Math.round(performance.now() - started);
 
-  const { reply, question, options, ops } = result;
+  const { reply, question, options, ops, waiting } = result;
   addEdit(project.id, command, source, { reply, question, options, ops }, ms);
 
-  return {
-    reply,
-    question,
-    options,
-    skipped: applied?.skipped ?? [],
-    ms,
-    doc: applied?.doc ?? project.doc,
-  };
+  return { reply, question, options, waiting, skipped: result.skipped, ms, doc: getProject(project.id)!.doc };
 }
+
+async function route(projectId: string, doc: CaptionDoc, command: string, history: HistoryTurn[], currentLineId?: string) {
+  if (await openQuestion(projectId)) return answerQuestion(projectId, command);
+
+  // History means this answers a simple command's question, which that command's path handles.
+  if (history.length === 0 && MULTI_PART.test(command)) return startMultiEdit(projectId, command, currentLineId);
+
+  const result = await runCommand(doc, command, history, currentLineId);
+  const applied = result.ops.length > 0 ? patchDoc(projectId, result.ops) : undefined;
+  return { ...result, skipped: applied?.skipped ?? [], waiting: undefined };
+}
+
+// ---------- A multi-edit command's open question ----------
+
+/** Shown again when the editor loads, so a question survives a page reload. */
+commandRoutes.get("/:id/question", async (req, res) => {
+  res.json((await openQuestion(requireProject(req).id)) ?? {});
+});
+
+/** Drops the question and the edits waiting with it. */
+commandRoutes.delete("/:id/question", async (req, res) => {
+  const project = requireProject(req);
+  if (!(await openQuestion(project.id))) throw new HttpError(404, "No open question");
+  res.json(await answerQuestion(project.id, null));
+});
 
 // ---------- Direct edits (buttons, fixing a word's spelling) ----------
 
