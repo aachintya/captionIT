@@ -1,0 +1,14 @@
+.git
+.env
+.env.*
+!.env.example
+.claude
+node_modules
+*/node_modules
+web/dist
+data
+python/.venv
+model-compare/clips
+model-compare/clips-real
+model-compare/results
+**/.DS_Store
