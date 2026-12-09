@@ -4,6 +4,7 @@ import multer from "multer";
 import type { CaptionDoc, Op } from "@captionit/shared";
 import { MULTI_PART, runCommand, type HistoryTurn } from "../agent";
 import { answerQuestion, openQuestion, startMultiEdit } from "../agent/multiEdit";
+import { withGroqKey } from "../ai/groq";
 import { transcribe } from "../ai/sarvam";
 import { addEdit, getProject, patchDoc } from "../db";
 import { SAMPLE_RATE } from "../media/audio";
@@ -68,7 +69,7 @@ async function runAndSave(req: Request, command: string, source: "typed" | "voic
   const currentLineId = typeof req.body?.currentLineId === "string" ? req.body.currentLineId : undefined;
 
   const started = performance.now();
-  const result = await route(project.id, project.doc, command, history, currentLineId);
+  const result = await withGroqKey(project.groq_key, () => route(project.id, project.doc, command, history, currentLineId));
   const ms = Math.round(performance.now() - started);
 
   const { reply, question, options, ops, waiting } = result;
@@ -99,7 +100,7 @@ commandRoutes.get("/:id/question", async (req, res) => {
 commandRoutes.delete("/:id/question", async (req, res) => {
   const project = requireProject(req);
   if (!(await openQuestion(project.id))) throw new HttpError(404, "No open question");
-  res.json(await answerQuestion(project.id, null));
+  res.json(await withGroqKey(project.groq_key, () => answerQuestion(project.id, null)));
 });
 
 // ---------- Direct edits (buttons, fixing a word's spelling) ----------

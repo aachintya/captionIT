@@ -28,6 +28,7 @@ export function Landing({ onUploaded }: { onUploaded: (id: string) => void }) {
   return (
     <div className="landing">
       {upload.input}
+      {upload.dialog}
       <LandingNav onUpload={upload.open} uploading={upload.uploading} />
 
       <section className="hero">

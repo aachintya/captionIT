@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="860" viewBox="0 0 1600 860">
+  <style>
+    text { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; fill: #1d2330; }
+    .h { font-size: 24px; font-weight: 800; }
+    .s { font-size: 18px; fill: #4a5263; }
+    .t { font-size: 14px; font-weight: 700; letter-spacing: 1.5px; fill: #8a92a3; }
+    .lbl { font-size: 16px; fill: #4a5263; }
+    .box { fill: #ffffff; stroke: #d6dae3; stroke-width: 2; }
+    .arrow { stroke: #4a5263; stroke-width: 2.5; fill: none; marker-end: url(#a); }
+    .ext { stroke: #8A5CFF; stroke-width: 2.5; fill: none; marker-end: url(#ap); stroke-dasharray: 7 5; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5263"/></marker>
+    <marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8A5CFF"/></marker>
+  </defs>
+  <rect width="1600" height="860" fill="#f6f7fb"/>
+  <text x="40" y="56" style="font-size:32px;font-weight:800">System architecture</text>
+
+  <!-- Browser -->
+  <rect x="40" y="110" width="340" height="250" rx="16" class="box" style="stroke:#FF2E63;stroke-width:3"/>
+  <text x="64" y="150" class="t">BROWSER</text>
+  <text x="64" y="184" class="h">Editor</text>
+  <text x="64" y="226" class="s">Live preview</text>
+  <text x="64" y="258" class="s">Type or speak edits</text>
+  <text x="64" y="290" class="s">Style controls</text>
+  <text x="64" y="322" class="s">Export MP4</text>
+
+  <!-- shared -->
+  <rect x="40" y="460" width="340" height="250" rx="16" class="box" style="stroke:#FFD400;stroke-width:3"/>
+  <text x="64" y="500" class="t">SHARED CODE</text>
+  <text x="64" y="534" class="h">&lt;CaptionedVideo&gt;</text>
+  <text x="64" y="576" class="s">Caption types + patches</text>
+  <text x="64" y="608" class="s">One renderer for preview</text>
+  <text x="64" y="632" class="s">and export: they match</text>
+
+  <!-- Container -->
+  <rect x="460" y="90" width="760" height="720" rx="20" fill="none" stroke="#9aa3b5" stroke-width="2" stroke-dasharray="10 7"/>
+  <text x="484" y="126" class="t">RAILWAY · ONE CONTAINER</text>
+
+  <rect x="484" y="150" width="330" height="190" rx="14" class="box"/>
+  <text x="506" y="192" class="h">API</text>
+  <text x="506" y="232" class="s">Upload, commands,</text>
+  <text x="506" y="258" class="s">edits, export</text>
+
+  <rect x="864" y="150" width="330" height="190" rx="14" class="box" style="stroke:#8A5CFF;stroke-width:3"/>
+  <text x="886" y="192" class="h">Edit agent</text>
+  <text x="886" y="232" class="s">LLM tool calls,</text>
+  <text x="886" y="258" class="s">checked in code;</text>
+  <text x="886" y="284" class="s">asks when unsure</text>
+
+  <rect x="484" y="400" width="710" height="120" rx="14" class="box" style="stroke:#00B8FF;stroke-width:3"/>
+  <text x="506" y="444" class="h">SQLite</text>
+  <text x="506" y="482" class="s">Caption docs · job queue · edit history</text>
+
+  <rect x="484" y="580" width="710" height="200" rx="14" class="box"/>
+  <text x="506" y="622" class="h">Worker</text>
+  <rect x="506" y="648" width="210" height="104" rx="10" fill="#f1f3f8"/>
+  <text x="526" y="694" style="font-size:19px;font-weight:700">ffmpeg</text>
+  <text x="526" y="722" class="lbl">audio, video</text>
+  <rect x="736" y="648" width="210" height="104" rx="10" fill="#f1f3f8"/>
+  <text x="756" y="694" style="font-size:19px;font-weight:700">prosody.py</text>
+  <text x="756" y="722" class="lbl">loudness, pitch</text>
+  <rect x="966" y="648" width="210" height="104" rx="10" fill="#f1f3f8"/>
+  <text x="986" y="694" style="font-size:19px;font-weight:700">Remotion</text>
+  <text x="986" y="722" class="lbl">MP4 render</text>
+
+  <!-- External -->
+  <text x="1280" y="170" class="t">EXTERNAL APIS</text>
+  <rect x="1280" y="190" width="280" height="150" rx="14" class="box" style="stroke:#8A5CFF;stroke-width:3"/>
+  <text x="1302" y="232" class="h">Sarvam</text>
+  <text x="1302" y="272" class="s">Hinglish speech → text</text>
+  <text x="1302" y="298" class="s">with word timings</text>
+  <rect x="1280" y="400" width="280" height="150" rx="14" class="box" style="stroke:#8A5CFF;stroke-width:3"/>
+  <text x="1302" y="442" class="h">Groq</text>
+  <text x="1302" y="482" class="s">gpt-oss-120b:</text>
+  <text x="1302" y="508" class="s">edits + emotions</text>
+
+  <!-- arrows -->
+  <path d="M380 220 L480 220" class="arrow"/>
+  <path d="M480 270 L384 270" class="arrow"/>
+  <path d="M814 245 L860 245" class="arrow"/>
+  <path d="M649 340 L649 396" class="arrow"/>
+  <path d="M1029 340 L1029 396" class="arrow"/>
+  <path d="M839 576 L839 524" class="arrow"/>
+  <path d="M839 524 L839 576" class="arrow"/>
+  <path d="M1194 245 C1240 245 1240 460 1276 470" class="ext"/>
+  <path d="M1194 640 C1250 600 1240 300 1276 270" class="ext"/>
+  <path d="M1194 680 C1260 650 1250 520 1276 500" class="ext"/>
+  <path d="M210 456 L210 364" class="arrow" style="stroke:#c9a800"/>
+  <path d="M210 710 L210 836 L1071 836 L1071 756" class="arrow" style="stroke:#c9a800"/>
+  <text x="250" y="826" class="lbl" style="fill:#8a7400">same renderer</text>
+</svg>

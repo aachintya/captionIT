@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="640" viewBox="0 0 1600 640">
+  <style>
+    text { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; fill: #1d2330; }
+    .h { font-size: 25px; font-weight: 800; }
+    .m { font-size: 18px; font-family: Menlo, monospace; fill: #1d2330; }
+    .s { font-size: 18px; fill: #4a5263; }
+    .t { font-size: 14px; font-weight: 700; letter-spacing: 1.5px; fill: #8A5CFF; }
+    .box { fill: #fff; stroke: #d6dae3; stroke-width: 2; }
+    .arrow { stroke: #4a5263; stroke-width: 2.5; fill: none; marker-end: url(#a); }
+    .own { fill: #8A5CFF; font-weight: 700; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5263"/></marker>
+  </defs>
+  <rect width="1600" height="640" fill="#f6f7fb"/>
+  <text x="40" y="56" style="font-size:32px;font-weight:800">Data model: one CaptionDoc per reel</text>
+
+  <rect x="40" y="100" width="420" height="250" rx="14" class="box" style="stroke:#00B8FF;stroke-width:3"/>
+  <text x="64" y="144" class="h">CaptionDoc</text>
+  <text x="64" y="188" class="m">version</text>
+  <text x="64" y="222" class="m">video</text>
+  <text x="64" y="256" class="m">lines[]</text>
+  <text x="64" y="290" class="m">style</text>
+  <text x="64" y="324" class="m">stages</text>
+
+  <path d="M460 225 L556 225" class="arrow"/>
+  <rect x="560" y="100" width="440" height="250" rx="14" class="box"/>
+  <text x="584" y="144" class="h">Line</text>
+  <text x="584" y="188" class="m">words[]</text>
+  <text x="584" y="222" class="m">emotion</text><text x="770" y="222" class="m own">Owned</text>
+  <text x="584" y="256" class="m">position</text><text x="770" y="256" class="m own">Owned</text>
+
+  <path d="M1000 225 L1096 225" class="arrow"/>
+  <rect x="1100" y="100" width="460" height="250" rx="14" class="box"/>
+  <text x="1124" y="144" class="h">Word</text>
+  <text x="1124" y="188" class="m">text, start, end</text>
+  <text x="1124" y="222" class="m">prosody</text><text x="1290" y="222" class="s">(measured)</text>
+  <text x="1124" y="256" class="m">style</text><text x="1290" y="256" class="m own">Owned</text>
+
+  <rect x="40" y="400" width="1520" height="210" rx="14" fill="#fff" stroke="#8A5CFF" stroke-width="3"/>
+  <text x="64" y="440" class="t">OWNERSHIP RULE</text>
+  <text x="64" y="482" class="m" style="font-size:21px">Owned = { value, by: "ai" | "user" }</text>
+  <rect x="64" y="510" width="440" height="72" rx="10" fill="#f1f3f8"/>
+  <text x="84" y="554" class="s">Creator sets line 3 → angry</text>
+  <path d="M504 546 L556 546" class="arrow"/>
+  <rect x="560" y="510" width="440" height="72" rx="10" fill="#f1f3f8"/>
+  <text x="580" y="554" class="s">AI later tries calm → <tspan style="fill:#E0201B;font-weight:700">skipped</tspan></text>
+  <path d="M1000 546 L1052 546" class="arrow"/>
+  <rect x="1056" y="510" width="480" height="72" rx="10" fill="#1d2330"/>
+  <text x="1076" y="554" class="s" style="fill:#fff">The creator's choice always wins</text>
+</svg>
