@@ -16,7 +16,7 @@ const MIN_RECORDING_SECONDS = 0.3;
 const MAX_RECORDING_BYTES = 10 * 1024 * 1024;
 
 /** Ops the editor may send directly. Everything else (lines, prosody, stages) comes from the worker. */
-const UI_OPS = new Set<Op["op"]>(["setWordStyle", "setWordText", "setLineEmotion", "setPosition", "setLinePosition", "setAccent"]);
+const UI_OPS = new Set<Op["op"]>(["setWordStyle", "setWordText", "setLineEmotion", "setPosition", "setLinePosition", "setAccent", "setLook"]);
 
 // ---------- Typed command ----------
 

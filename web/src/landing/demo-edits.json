@@ -1,0 +1,57 @@
+{
+ "about": "Hand edits that turn the app's first pass into the landing page's edited version. Each group is what a creator would do in the editor; export-demo.ts applies them with the same ops the editor sends and fails if any doesn't apply.",
+ "look": "punchy",
+ "edits": [
+  {
+   "why": "Intro: the three things that matter (captions, reels, shorts) pop, and the line has energy",
+   "ops": [
+    { "op": "setLineEmotion", "lineIds": ["l0", "l1", "l2"], "emotion": "happy", "by": "user" },
+    { "op": "setWordStyle", "wordIds": ["w6", "w11", "w13"], "style": { "emphasis": true }, "by": "user" },
+    { "op": "setWordStyle", "wordIds": ["w18"], "style": { "emphasis": true }, "by": "user" }
+   ]
+  },
+  {
+   "why": "\"ye caption neeche hai\" sits at the bottom, \"ab ye ho jayega upar\" jumps to the top, as said",
+   "ops": [
+    { "op": "setLinePosition", "lineIds": ["l6"], "position": "bottom", "by": "user" },
+    { "op": "setLinePosition", "lineIds": ["l7"], "position": "top", "by": "user" },
+    { "op": "setWordStyle", "wordIds": ["w32", "w38"], "style": { "emphasis": true }, "by": "user" }
+   ]
+  },
+  {
+   "why": "\"font size bada hoga, one two three\": bada gets bigger, then one, two, three land on their own, each bigger than the last",
+   "ops": [
+    { "op": "setWordStyle", "wordIds": ["w43"], "style": { "emphasis": true, "scale": 1.5 }, "by": "user" },
+    { "op": "setWordStyle", "wordIds": ["w45"], "style": { "solo": true, "scale": 0.8 }, "by": "user" },
+    { "op": "setWordStyle", "wordIds": ["w46"], "style": { "solo": true, "scale": 1.15 }, "by": "user" },
+    { "op": "setWordStyle", "wordIds": ["w47"], "style": { "solo": true, "scale": 1.6 }, "by": "user" }
+   ]
+  },
+  {
+   "why": "\"mere emotions ko bhi handle karta hai\": stress emotions",
+   "ops": [
+    { "op": "setWordStyle", "wordIds": ["w51"], "style": { "emphasis": true }, "by": "user" }
+   ]
+  },
+  {
+   "why": "\"kyon nahi chal raha ye, ekdam bekar hai\" is acted angry (frowning in the clip): angry lines, bekar shown on its own",
+   "ops": [
+    { "op": "setLineEmotion", "lineIds": ["l12", "l13"], "emotion": "angry", "by": "user" },
+    { "op": "setWordStyle", "wordIds": ["w65"], "style": { "solo": true }, "by": "user" }
+   ]
+  },
+  {
+   "why": "\"AI is a bubble\" is a throwaway joke: sarcastic",
+   "ops": [
+    { "op": "setLineEmotion", "lineIds": ["l14"], "emotion": "sarcastic", "by": "user" }
+   ]
+  },
+  {
+   "why": "Close: \"achhe se handle karta hai\" lands warm, achhe stressed",
+   "ops": [
+    { "op": "setLineEmotion", "lineIds": ["l16", "l17", "l18", "l19"], "emotion": "happy", "by": "user" },
+    { "op": "setWordStyle", "wordIds": ["w83"], "style": { "emphasis": true, "stretch": true }, "by": "user" }
+   ]
+  }
+ ]
+}

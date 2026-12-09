@@ -90,6 +90,10 @@ export async function chat(
       await waitBeforeRetry(resp, attempt);
       continue;
     }
+    if (resp.status === 429) {
+      // Still rate limited after the retries.
+      throw new RateLimitError(Number(resp.headers.get("retry-after")) || undefined, await errorMessage(resp));
+    }
     if (!resp.ok) {
       throw new Error(`Groq HTTP ${resp.status}: ${(await resp.text()).slice(0, 300)}`);
     }
@@ -104,6 +108,19 @@ export async function chat(
   }
 }
 
+/**
+ * Groq's rate limit was hit and waiting it out isn't worth it. The message is what the creator
+ * sees (the error handler sends it with status 429); Groq's own text, which names the
+ * organisation and token counts, only goes to the server log.
+ */
+export class RateLimitError extends Error {
+  status = 429;
+  constructor(retryAfterSeconds: number | undefined, detail: string) {
+    super(retryAfterSeconds ? `API rate limit reached. Try again in ${retryAfterSeconds}s.` : "API rate limit reached. Try again in a minute.");
+    console.warn(`groq rate limited (retry after ${retryAfterSeconds ?? "?"}s): ${detail}`);
+  }
+}
+
 /** Longest wait worth retrying for. Longer ones (e.g. the free plan's daily token limit) fail now. */
 const MAX_WAIT_SECONDS = 20;
 
@@ -111,6 +128,7 @@ async function waitBeforeRetry(resp: Response, attempt: number) {
   const seconds = Number(resp.headers.get("retry-after")) || 2 * attempt;
   const reason = await errorMessage(resp);
   if (seconds > MAX_WAIT_SECONDS) {
+    if (resp.status === 429) throw new RateLimitError(seconds, reason);
     throw new Error(`Groq HTTP ${resp.status}, busy for ${seconds}s: ${reason}`);
   }
   console.warn(`groq HTTP ${resp.status}, retrying in ${seconds}s: ${reason}`);

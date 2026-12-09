@@ -1,4 +1,6 @@
 // The CaptionDoc is the single source of truth for a reel's captions.
+import type { CaptionLook } from "./look";
+
 // The worker, the edit agent and the editor all change it only through patches (see patch.ts).
 
 /** Who set a value. A value set by the user is never overwritten by the AI. */
@@ -25,6 +27,8 @@ export const POSITIONS = ["top", "middle", "bottom"] as const;
 export type Position = (typeof POSITIONS)[number];
 
 export interface WordStyle {
+  /** Overrides the emphasis heard in the audio: true = accent colour, bold, bigger; false = plain. */
+  emphasis?: Owned<boolean>;
   color?: Owned<string>; // hex, e.g. "#FFD400"
   bold?: Owned<boolean>;
   scale?: Owned<number>; // 1 = normal size
@@ -69,6 +73,8 @@ export interface GlobalStyle {
   size: number;
   /** Colour used for emphasised words when the user hasn't picked one. */
   accent: string;
+  /** Fonts, sizes, upcoming words, shake and stretch. Unset = DEFAULT_LOOK (see look.ts). */
+  look?: CaptionLook;
 }
 
 export type StageStatus = "pending" | "running" | "done" | "failed" | "skipped";

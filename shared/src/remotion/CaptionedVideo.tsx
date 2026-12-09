@@ -1,14 +1,12 @@
 import React from "react";
 import { AbsoluteFill, OffthreadVideo, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { loadFont } from "@remotion/google-fonts/Poppins";
 import type { CaptionDoc, Line, Position, Word } from "../types";
+import { DEFAULT_LOOK, DIM_OPACITY, type CaptionLook } from "../look";
 import { lineAppears, lineOnScreen } from "../lines";
 import { lineMotion } from "./animations";
 import { EMOTION_LOOKS, type EmotionLook } from "./emotionLook";
+import { FONT_FAMILY } from "./fonts";
 import { soloWordAt, stretchedText } from "./performance";
-
-const { fontFamily } = loadFont("normal", { weights: ["600", "800", "900"], subsets: ["latin"] });
-loadFont("italic", { weights: ["800"], subsets: ["latin"] }); // sarcastic lines are italic
 
 export interface CaptionedVideoProps {
   doc: CaptionDoc;
@@ -17,6 +15,11 @@ export interface CaptionedVideoProps {
 
 /** A word counts as emphasised (and gets the accent styling) above this score. */
 export const EMPHASIS_THRESHOLD = 0.55;
+
+/** The creator's emphasis choice if they made one, otherwise what the audio says. */
+export function isEmphasised(word: Word): boolean {
+  return word.style.emphasis?.value ?? (word.prosody?.emphasis ?? 0) >= EMPHASIS_THRESHOLD;
+}
 
 const PLACEMENT: Record<Position, React.CSSProperties> = {
   top: { justifyContent: "flex-start", paddingTop: "14%" },
@@ -50,11 +53,21 @@ const Captions: React.FC<CaptionsProps> = ({ doc, t, frame, fps }) => {
   const line = lineOnScreen(doc.lines, t);
   if (!line) return null;
 
-  const fontSize = Math.round(width * doc.style.size);
+  const caption = doc.style.look ?? DEFAULT_LOOK;
+  const fontSize = Math.round(width * doc.style.size * caption.normal.size);
   const appearedAt = Math.round(lineAppears(line) * fps);
   const emotion = line.emotion?.value ?? "neutral";
   const look = EMOTION_LOOKS[emotion];
-  const motion = lineMotion(emotion, frame - appearedAt, fps, fontSize);
+  // The shake setting scales the entrance: 0 = the line just fades in, 2 = twice the motion.
+  const entrance = lineMotion(emotion, frame - appearedAt, fps, fontSize);
+  const motion = {
+    opacity: entrance.opacity,
+    translateX: entrance.translateX * caption.shake,
+    translateY: entrance.translateY * caption.shake,
+    scale: 1 + (entrance.scale - 1) * caption.shake,
+    rotate: entrance.rotate * caption.shake,
+  };
+  const wordProps = { t, fps, look, caption, accent: doc.style.accent, fontSize };
   // A line can sit somewhere other than the rest ("is line ko upar karo").
   const placement = PLACEMENT[line.position?.value ?? doc.style.position.value];
 
@@ -63,7 +76,7 @@ const Captions: React.FC<CaptionsProps> = ({ doc, t, frame, fps }) => {
   if (solo) {
     return (
       <AbsoluteFill style={{ alignItems: "center", ...placement }}>
-        <SoloWord word={solo} t={t} fps={fps} look={look} accent={doc.style.accent} fontSize={fontSize} />
+        <SoloWord word={solo} {...wordProps} />
       </AbsoluteFill>
     );
   }
@@ -86,7 +99,7 @@ const Captions: React.FC<CaptionsProps> = ({ doc, t, frame, fps }) => {
           alignItems: "center",
           columnGap: "0.32em",
           rowGap: "0.08em",
-          fontFamily,
+          fontFamily: FONT_FAMILY[caption.normal.font],
           fontSize,
           lineHeight: 1.2,
           textTransform: look.uppercase ? "uppercase" : undefined,
@@ -96,7 +109,7 @@ const Captions: React.FC<CaptionsProps> = ({ doc, t, frame, fps }) => {
         }}
       >
         {line.words.map((w) => (
-          <CaptionWord key={w.id} word={w} t={t} fps={fps} look={look} accent={doc.style.accent} fontSize={fontSize} />
+          <CaptionWord key={w.id} word={w} {...wordProps} />
         ))}
       </div>
     </AbsoluteFill>
@@ -108,28 +121,35 @@ interface CaptionWordProps {
   t: number;
   fps: number;
   look: EmotionLook;
+  caption: CaptionLook;
   accent: string;
   fontSize: number;
 }
 
-const CaptionWord: React.FC<CaptionWordProps> = ({ word, t, fps, look, accent, fontSize }) => {
-  const emphasised = (word.prosody?.emphasis ?? 0) >= EMPHASIS_THRESHOLD;
+const CaptionWord: React.FC<CaptionWordProps> = ({ word, t, fps, look, caption, accent, fontSize }) => {
+  const emphasised = isEmphasised(word);
+  const text = emphasised ? caption.stressed : caption.normal;
   const elongated = word.prosody?.elongated ?? false;
   const spoken = t >= word.start;
   const active = spoken && t < word.end;
 
-  // A colour the creator (or the AI) set wins; the highlight is skipped so that colour stays readable.
+  // A colour set on the word wins; the highlight is skipped so that colour stays readable.
+  // Then the look's colour for this kind of word, then the emotion's.
   const chosenColor = word.style.color?.value;
   const onHighlight = active && look.highlight && !chosenColor;
-  const color = chosenColor ?? (onHighlight ? look.onColor : active ? look.color : emphasised ? accent : look.textColor);
-  const bold = word.style.bold?.value ?? emphasised;
-  const size = word.style.scale?.value ?? (emphasised ? 1.22 : 1);
+  const restColor = emphasised ? (caption.stressed.color ?? accent) : (caption.normal.color ?? look.textColor);
+  const color = chosenColor ?? (onHighlight ? look.onColor : active ? look.color : restColor);
+  const weight = word.style.bold?.value === true ? 900 : word.style.bold?.value === false ? caption.normal.weight : text.weight;
+  // Sizes are relative to the line's font size, which already includes the normal-word size.
+  const size = word.style.scale?.value ?? (emphasised ? caption.stressed.size : 1);
 
-  // The word being said moves the emotion's way; elongated words stretch sideways while said.
-  const move = active ? look.activeWord(Math.round((t - word.start) * fps), fps) : NO_MOTION;
+  // The word being said moves the emotion's way (× shake); elongated words stretch sideways while said (× stretch).
+  const move = active ? scaleMotion(look.activeWord(Math.round((t - word.start) * fps), fps), caption.shake) : NO_MOTION;
   const stretch = elongated
-    ? interpolate(t, [word.start, word.end], [1, 1.1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })
+    ? interpolate(t, [word.start, word.end], [1, 1 + 0.1 * caption.stretch], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })
     : 1;
+  // Upcoming words: shown, dimmed, or hidden (still taking their space, so the line never jumps).
+  const upcomingOpacity = caption.upcoming === "show" ? 1 : caption.upcoming === "dim" ? DIM_OPACITY : 0;
 
   const px = fontSize * size;
   const shadows = [`0 ${px * 0.05}px ${px * 0.12}px rgba(0,0,0,0.55)`];
@@ -144,9 +164,10 @@ const CaptionWord: React.FC<CaptionWordProps> = ({ word, t, fps, look, accent, f
         borderRadius: "0.22em",
         backgroundColor: onHighlight ? look.color : "transparent",
         boxShadow: onHighlight ? `0 ${px * 0.06}px ${px * 0.2}px rgba(0,0,0,0.45)` : undefined,
+        fontFamily: FONT_FAMILY[text.font],
         fontSize: `${size}em`,
         color,
-        fontWeight: bold ? 900 : look.weight,
+        fontWeight: weight,
         letterSpacing: elongated ? "0.04em" : undefined,
         transform: [
           `translate(${move.translateX}em, ${move.translateY}em)`,
@@ -154,15 +175,14 @@ const CaptionWord: React.FC<CaptionWordProps> = ({ word, t, fps, look, accent, f
           `rotate(${move.rotate}deg)`,
         ].join(" "),
         transformOrigin: "center 70%",
-        // Words not said yet are a little dimmer, so the eye follows along.
-        opacity: spoken ? 1 : 0.78,
+        opacity: spoken ? 1 : upcomingOpacity,
         // On the highlight the outline isn't needed; everywhere else it keeps text readable on any background.
         WebkitTextStroke: onHighlight ? undefined : `${Math.max(1.5, px * 0.09)}px ${look.stroke}`,
         paintOrder: "stroke fill",
         textShadow: onHighlight ? undefined : shadows.join(", "),
       }}
     >
-      {word.style.stretch?.value ? stretchedText(word, t) : word.text}
+      {word.style.stretch?.value ? stretchedText(word, t, caption.stretch) : word.text}
     </span>
   );
 };
@@ -173,9 +193,9 @@ const CaptionWord: React.FC<CaptionWordProps> = ({ word, t, fps, look, accent, f
 const SOLO_SIZE = 2.6;
 
 /** A word shown alone, big, punching in as it's said. Uses the emotion's case and glow. */
-const SoloWord: React.FC<CaptionWordProps> = ({ word, t, fps, look, accent, fontSize }) => {
+const SoloWord: React.FC<CaptionWordProps> = ({ word, t, fps, look, caption, accent, fontSize }) => {
   const { width } = useVideoConfig();
-  const text = word.style.stretch?.value ? stretchedText(word, t) : word.text;
+  const text = word.style.stretch?.value ? stretchedText(word, t, caption.stretch) : word.text;
 
   // As big as asked, but never wider than the frame (Poppins Black caps are about 0.7em per letter).
   const wanted = fontSize * SOLO_SIZE * (word.style.scale?.value ?? 1);
@@ -184,15 +204,15 @@ const SoloWord: React.FC<CaptionWordProps> = ({ word, t, fps, look, accent, font
 
   const sinceStart = Math.max(0, Math.round((t - word.start) * fps));
   const punch = spring({ frame: sinceStart, fps, config: { damping: 11, stiffness: 240 } });
-  const color = word.style.color?.value ?? accent;
+  const color = word.style.color?.value ?? caption.stressed.color ?? accent;
   const glow = look.glow > 0 ? `, 0 0 ${size * 0.35}px ${look.color}` : "";
 
   return (
     <span
       style={{
-        fontFamily,
+        fontFamily: FONT_FAMILY[caption.stressed.font],
         fontSize: size,
-        fontWeight: 900,
+        fontWeight: caption.stressed.weight,
         lineHeight: 1.1,
         color,
         textTransform: look.uppercase ? "uppercase" : undefined,
@@ -210,3 +230,13 @@ const SoloWord: React.FC<CaptionWordProps> = ({ word, t, fps, look, accent, font
 };
 
 const NO_MOTION = { scale: 1, translateY: 0, translateX: 0, rotate: 0 };
+
+/** The emotion's word motion, stronger or weaker: 0 = still, 1 = as designed, 2 = double. */
+function scaleMotion(move: typeof NO_MOTION, amount: number): typeof NO_MOTION {
+  return {
+    scale: 1 + (move.scale - 1) * amount,
+    translateX: move.translateX * amount,
+    translateY: move.translateY * amount,
+    rotate: move.rotate * amount,
+  };
+}

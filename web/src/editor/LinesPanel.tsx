@@ -1,9 +1,10 @@
-// The transcript, one row per caption line: see what the AI decided, jump to a line,
-// fix a word's spelling, or override a line's emotion.
-import type { CSSProperties } from "react";
-import { EMPHASIS_THRESHOLD } from "@captionit/shared/composition";
+// The transcript, one row per caption line: search it, see when each caption starts and ends,
+// jump to a line, pick a word to edit it, or override a line's emotion.
+import { useState, type CSSProperties } from "react";
+import { isEmphasised } from "@captionit/shared/composition";
 import {
   EMOTIONS,
+  lineEnd,
   lineStart,
   type CaptionDoc,
   type Emotion,
@@ -12,17 +13,27 @@ import {
   type ThisLine,
   type Word,
 } from "@captionit/shared";
+import { formatTime } from "./time";
 
 interface LinesPanelProps {
   doc: CaptionDoc;
   /** The line "is line" refers to; highlighted, and dimmer when it's only the last one shown. */
   thisLine?: ThisLine;
+  /** The word being edited on its own, if any. */
+  selectedWordId?: string;
   onSeek: (seconds: number) => void;
+  onSelectWord: (word: Word) => void;
   onOps: (ops: Op[]) => void;
 }
 
-export function LinesPanel({ doc, thisLine, onSeek, onOps }: LinesPanelProps) {
+export function LinesPanel({ doc, thisLine, selectedWordId, onSeek, onSelectWord, onOps }: LinesPanelProps) {
+  const [query, setQuery] = useState("");
   if (!doc.lines.length) return null;
+
+  const search = normalize(query);
+  const matches = (word: Word) => search !== "" && normalize(word.text).includes(search);
+  const shownLines = search ? doc.lines.filter((line) => line.words.some(matches)) : doc.lines;
+  const matchCount = shownLines.reduce((n, line) => n + line.words.filter(matches).length, 0);
 
   function highlightFor(line: Line): LineHighlight {
     if (line.id !== thisLine?.line.id) return "none";
@@ -32,15 +43,57 @@ export function LinesPanel({ doc, thisLine, onSeek, onOps }: LinesPanelProps) {
   return (
     <div className="panel lines">
       <h2>
-        Lines <small>click to jump · double-click a word to fix spelling</small>
+        Transcript <small>click a caption to jump · click a word to edit just that word</small>
       </h2>
+
+      <div className="search">
+        <input
+          type="search"
+          value={query}
+          placeholder="Find a word…"
+          onChange={(e) => setQuery(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") setQuery("");
+            // Enter picks the first match, so "type, Enter" lands on the word.
+            if (e.key === "Enter") {
+              const first = shownLines.flatMap((line) => line.words).find(matches);
+              if (first) onSelectWord(first);
+            }
+          }}
+        />
+        {search && (
+          <small>
+            {matchCount === 0 ? "No matches" : `${matchCount} ${matchCount === 1 ? "match" : "matches"} in ${shownLines.length} ${shownLines.length === 1 ? "caption" : "captions"}`}
+          </small>
+        )}
+      </div>
+
       <ul>
-        {doc.lines.map((line) => (
-          <LineRow key={line.id} line={line} highlight={highlightFor(line)} onSeek={onSeek} onOps={onOps} />
+        {shownLines.map((line) => (
+          <LineRow
+            key={line.id}
+            number={doc.lines.indexOf(line) + 1}
+            line={line}
+            highlight={highlightFor(line)}
+            selectedWordId={selectedWordId}
+            isMatch={matches}
+            onSeek={onSeek}
+            onSelectWord={onSelectWord}
+            onOps={onOps}
+          />
         ))}
       </ul>
     </div>
   );
+}
+
+/** Case- and accent-insensitive, so "khana" finds "Khāna". */
+function normalize(text: string): string {
+  return text
+    .normalize("NFKD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .trim();
 }
 
 // ---------- One line ----------
@@ -48,14 +101,48 @@ export function LinesPanel({ doc, thisLine, onSeek, onOps }: LinesPanelProps) {
 type LineHighlight = "none" | "on-screen" | "last-shown";
 
 interface LineRowProps {
+  number: number;
   line: Line;
   highlight: LineHighlight;
+  selectedWordId?: string;
+  isMatch: (word: Word) => boolean;
   onSeek: (seconds: number) => void;
+  onSelectWord: (word: Word) => void;
   onOps: (ops: Op[]) => void;
 }
 
-function LineRow({ line, highlight, onSeek, onOps }: LineRowProps) {
+function LineRow({ number, line, highlight, selectedWordId, isMatch, onSeek, onSelectWord, onOps }: LineRowProps) {
   const start = lineStart(line);
+  const end = lineEnd(line);
+
+  return (
+    <li className={highlight} onClick={() => onSeek(start)}>
+      <span className="time" title={`Caption ${number}`}>
+        {formatTime(start)}
+        <br />
+        {formatTime(end)}
+      </span>
+
+      <span className="words">
+        {line.words.map((word) => (
+          <LineWord
+            key={word.id}
+            word={word}
+            selected={word.id === selectedWordId}
+            match={isMatch(word)}
+            onSelect={() => onSelectWord(word)}
+          />
+        ))}
+      </span>
+
+      <EmotionSelect line={line} onOps={onOps} />
+    </li>
+  );
+}
+
+// ---------- Emotion (also used by the word controls) ----------
+
+export function EmotionSelect({ line, onOps }: { line: Line; onOps: (ops: Op[]) => void }) {
   const emotion = line.emotion?.value ?? "neutral";
   const setByUser = line.emotion?.by === "user";
 
@@ -63,70 +150,60 @@ function LineRow({ line, highlight, onSeek, onOps }: LineRowProps) {
     onOps([{ op: "setLineEmotion", lineIds: [line.id], emotion, by: "user" }]);
   }
 
-  function fixSpelling(word: Word) {
-    const text = prompt("Fix this word", word.text)?.trim();
-    if (text && text !== word.text) {
-      onOps([{ op: "setWordText", wordId: word.id, text, by: "user" }]);
-    }
-  }
-
   return (
-    <li className={highlight} onClick={() => onSeek(start)}>
-      <span className="time">{start.toFixed(1)}s</span>
-
-      <span className="words">
-        {line.words.map((word) => (
-          <LineWord key={word.id} word={word} onFixSpelling={() => fixSpelling(word)} />
-        ))}
-      </span>
-
-      <select
-        value={emotion}
-        className={setByUser ? "user" : ""}
-        title={setByUser ? "Set by you" : "Picked by AI"}
-        onClick={(e) => e.stopPropagation()} // don't also seek
-        onChange={(e) => setEmotion(e.target.value as Emotion)}
-      >
-        {EMOTIONS.map((option) => (
-          <option key={option} value={option}>
-            {option}
-          </option>
-        ))}
-      </select>
-    </li>
+    <select
+      value={emotion}
+      className={setByUser ? "user" : ""}
+      title={setByUser ? "Set by you" : "Picked by AI"}
+      onClick={(e) => e.stopPropagation()} // don't also seek
+      onChange={(e) => setEmotion(e.target.value as Emotion)}
+    >
+      {EMOTIONS.map((option) => (
+        <option key={option} value={option}>
+          {option}
+        </option>
+      ))}
+    </select>
   );
 }
 
 // ---------- One word ----------
 
-/** Underlined = emphasised, italic = stretched; colour/bold show the word's style. */
-function LineWord({ word, onFixSpelling }: { word: Word; onFixSpelling: () => void }) {
+interface LineWordProps {
+  word: Word;
+  selected: boolean;
+  match: boolean;
+  onSelect: () => void;
+}
+
+/** Underlined = emphasised, italic = stretched, boxed = shown on its own; colour/bold show the word's style. */
+function LineWord({ word, selected, match, onSelect }: LineWordProps) {
   const { prosody, style } = word;
 
   const classes = ["w"];
-  if ((prosody?.emphasis ?? 0) >= EMPHASIS_THRESHOLD) classes.push("emph");
-  if (prosody?.elongated) classes.push("long");
+  if (isEmphasised(word)) classes.push("emph");
+  if (prosody?.elongated || style.stretch?.value) classes.push("long");
+  if (style.solo?.value) classes.push("solo");
+  if (match) classes.push("match");
+  if (selected) classes.push("selected");
 
   const wordStyle: CSSProperties = {
     color: style.color?.value,
     fontWeight: style.bold?.value ? 800 : undefined,
   };
 
-  const tooltip = prosody
-    ? `loudness ${prosody.loudZ}, pitch ${prosody.pitchZ}, emphasis ${prosody.emphasis}`
-    : undefined;
-
   return (
-    <span
+    <button
+      type="button"
       className={classes.join(" ")}
       style={wordStyle}
-      title={tooltip}
-      onDoubleClick={(e) => {
-        e.stopPropagation(); // don't also seek
-        onFixSpelling();
+      title={`${formatTime(word.start)} – ${formatTime(word.end)} · click to edit this word`}
+      onClick={(e) => {
+        e.stopPropagation(); // the word's own seek, not the line's
+        onSelect();
       }}
     >
       {word.text}
-    </span>
+    </button>
   );
 }

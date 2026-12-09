@@ -1,0 +1,1605 @@
+{
+ "source": {
+  "projectId": "551c37446471",
+  "exportedAt": "2026-12-09T10:55:37.427Z"
+ },
+ "doc": {
+  "version": 6,
+  "video": {
+   "src": "/demo/reel.mp4",
+   "width": 478,
+   "height": 850,
+   "fps": 30,
+   "duration": 29.783244
+  },
+  "lines": [
+   {
+    "id": "l0",
+    "words": [
+     {
+      "id": "w0",
+      "text": "Is",
+      "start": 0.067,
+      "end": 0.321,
+      "style": {},
+      "prosody": {
+       "loudZ": 0.51,
+       "pitchZ": 1.35,
+       "emphasis": 0.263,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w1",
+      "text": "tool",
+      "start": 0.333,
+      "end": 0.512,
+      "style": {},
+      "prosody": {
+       "loudZ": 0.2,
+       "pitchZ": 0.53,
+       "emphasis": 0.214,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w2",
+      "text": "ki",
+      "start": 0.565,
+      "end": 0.627,
+      "style": {},
+      "prosody": {
+       "loudZ": -0.61,
+       "pitchZ": 0.17,
+       "emphasis": 0.023,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w3",
+      "text": "madad",
+      "start": 0.627,
+      "end": 0.923,
+      "style": {},
+      "prosody": {
+       "loudZ": -1.48,
+       "pitchZ": -0.67,
+       "emphasis": 0.005,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w4",
+      "text": "se",
+      "start": 0.923,
+      "end": 1.122,
+      "style": {},
+      "prosody": {
+       "loudZ": -1.11,
+       "pitchZ": -0.36,
+       "emphasis": 0.006,
+       "elongated": false
+      }
+     }
+    ],
+    "loudZ": -0.5,
+    "pitchZ": 0.2,
+    "emotion": {
+     "value": "neutral",
+     "by": "ai"
+    }
+   },
+   {
+    "id": "l1",
+    "words": [
+     {
+      "id": "w5",
+      "text": "hum",
+      "start": 1.122,
+      "end": 1.495,
+      "style": {},
+      "prosody": {
+       "loudZ": -1.62,
+       "pitchZ": -0.67,
+       "emphasis": 0.004,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w6",
+      "text": "captions",
+      "start": 1.51,
+      "end": 2.205,
+      "style": {},
+      "prosody": {
+       "loudZ": 0.63,
+       "pitchZ": 0.76,
+       "emphasis": 0.424,
+       "elongated": true
+      }
+     },
+     {
+      "id": "w7",
+      "text": "daal",
+      "start": 2.425,
+      "end": 2.729,
+      "style": {},
+      "prosody": {
+       "loudZ": 0.85,
+       "pitchZ": 0.1,
+       "emphasis": 0.341,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w8",
+      "text": "sakte",
+      "start": 2.729,
+      "end": 2.996,
+      "style": {},
+      "prosody": {
+       "loudZ": -0.98,
+       "pitchZ": 0.2,
+       "emphasis": 0.027,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w9",
+      "text": "hain",
+      "start": 3.003,
+      "end": 3.179,
+      "style": {},
+      "prosody": {
+       "loudZ": -0.81,
+       "pitchZ": -0.63,
+       "emphasis": 0.007,
+       "elongated": false
+      }
+     }
+    ],
+    "loudZ": -0.39,
+    "pitchZ": -0.05,
+    "emotion": {
+     "value": "neutral",
+     "by": "ai"
+    }
+   },
+   {
+    "id": "l2",
+    "words": [
+     {
+      "id": "w10",
+      "text": "apni",
+      "start": 3.179,
+      "end": 3.459,
+      "style": {},
+      "prosody": {
+       "loudZ": -0.94,
+       "pitchZ": -0.75,
+       "emphasis": 0.014,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w11",
+      "text": "reels",
+      "start": 3.459,
+      "end": 3.792,
+      "style": {},
+      "prosody": {
+       "loudZ": -0.2,
+       "pitchZ": -0.12,
+       "emphasis": 0.088,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w12",
+      "text": "aur",
+      "start": 3.794,
+      "end": 3.945,
+      "style": {},
+      "prosody": {
+       "loudZ": -0.58,
+       "pitchZ": -0.65,
+       "emphasis": 0.014,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w13",
+      "text": "shorts",
+      "start": 3.946,
+      "end": 4.323,
+      "style": {},
+      "prosody": {
+       "loudZ": -0.85,
+       "pitchZ": -1.01,
+       "emphasis": 0.012,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w14",
+      "text": "pe",
+      "start": 4.357,
+      "end": 4.626,
+      "style": {},
+      "prosody": {
+       "loudZ": -0.35,
+       "pitchZ": 0.75,
+       "emphasis": 0.082,
+       "elongated": false
+      }
+     }
+    ],
+    "loudZ": -0.58,
+    "pitchZ": -0.36,
+    "emotion": {
+     "value": "neutral",
+     "by": "ai"
+    }
+   },
+   {
+    "id": "l3",
+    "words": [
+     {
+      "id": "w15",
+      "text": "aur",
+      "start": 4.845,
+      "end": 5.054,
+      "style": {},
+      "prosody": {
+       "loudZ": 0.56,
+       "pitchZ": 0.22,
+       "emphasis": 0.12,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w16",
+      "text": "wo",
+      "start": 5.054,
+      "end": 5.178,
+      "style": {},
+      "prosody": {
+       "loudZ": 0.78,
+       "pitchZ": 0.79,
+       "emphasis": 0.23,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w17",
+      "text": "unko",
+      "start": 5.227,
+      "end": 5.456,
+      "style": {},
+      "prosody": {
+       "loudZ": -0.21,
+       "pitchZ": -0.25,
+       "emphasis": 0.05,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w18",
+      "text": "edit",
+      "start": 5.471,
+      "end": 5.73,
+      "style": {},
+      "prosody": {
+       "loudZ": -0.34,
+       "pitchZ": -0.68,
+       "emphasis": 0.026,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w19",
+      "text": "karega",
+      "start": 5.742,
+      "end": 6.234,
+      "style": {},
+      "prosody": {
+       "loudZ": -1.31,
+       "pitchZ": -1.11,
+       "emphasis": 0.003,
+       "elongated": false
+      }
+     }
+    ],
+    "loudZ": -0.11,
+    "pitchZ": -0.21,
+    "emotion": {
+     "value": "neutral",
+     "by": "ai"
+    }
+   },
+   {
+    "id": "l4",
+    "words": [
+     {
+      "id": "w20",
+      "text": "Jaise",
+      "start": 6.58,
+      "end": 6.857,
+      "style": {},
+      "prosody": {
+       "loudZ": 0.39,
+       "pitchZ": -0.34,
+       "emphasis": 0.099,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w21",
+      "text": "ki",
+      "start": 6.882,
+      "end": 7.021,
+      "style": {},
+      "prosody": {
+       "loudZ": 0.53,
+       "pitchZ": -0.24,
+       "emphasis": 0.067,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w22",
+      "text": "abhi",
+      "start": 7.021,
+      "end": 7.439,
+      "style": {},
+      "prosody": {
+       "loudZ": 0.41,
+       "pitchZ": 0.57,
+       "emphasis": 0.239,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w23",
+      "text": "yahan",
+      "start": 7.439,
+      "end": 7.743,
+      "style": {},
+      "prosody": {
+       "loudZ": -0.95,
+       "pitchZ": -0.64,
+       "emphasis": 0.008,
+       "elongated": false
+      }
+     }
+    ],
+    "loudZ": 0.09,
+    "pitchZ": -0.16,
+    "emotion": {
+     "value": "neutral",
+     "by": "ai"
+    }
+   },
+   {
+    "id": "l5",
+    "words": [
+     {
+      "id": "w24",
+      "text": "par",
+      "start": 7.78,
+      "end": 7.97,
+      "style": {},
+      "prosody": {
+       "loudZ": -0.52,
+       "pitchZ": -0.68,
+       "emphasis": 0.063,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w25",
+      "text": "ho",
+      "start": 7.97,
+      "end": 8.084,
+      "style": {},
+      "prosody": {
+       "loudZ": -1.33,
+       "pitchZ": -0.88,
+       "emphasis": 0.007,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w26",
+      "text": "raha",
+      "start": 8.169,
+      "end": 8.283,
+      "style": {},
+      "prosody": {
+       "loudZ": -1.22,
+       "pitchZ": -1.16,
+       "emphasis": 0.012,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w27",
+      "text": "hai",
+      "start": 8.327,
+      "end": 8.449,
+      "style": {},
+      "prosody": {
+       "loudZ": -1.47,
+       "pitchZ": -1.33,
+       "emphasis": 0.003,
+       "elongated": false
+      }
+     }
+    ],
+    "loudZ": -1.14,
+    "pitchZ": -1.01,
+    "emotion": {
+     "value": "neutral",
+     "by": "ai"
+    }
+   },
+   {
+    "id": "l6",
+    "words": [
+     {
+      "id": "w28",
+      "text": "jaise",
+      "start": 8.449,
+      "end": 8.707,
+      "style": {},
+      "prosody": {
+       "loudZ": -0.52,
+       "pitchZ": -0.62,
+       "emphasis": 0.015,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w29",
+      "text": "abhi",
+      "start": 8.707,
+      "end": 9.03,
+      "style": {},
+      "prosody": {
+       "loudZ": 0.36,
+       "pitchZ": 0.75,
+       "emphasis": 0.222,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w30",
+      "text": "ye",
+      "start": 9.034,
+      "end": 9.27,
+      "style": {},
+      "prosody": {
+       "loudZ": 0.69,
+       "pitchZ": 0.16,
+       "emphasis": 0.102,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w31",
+      "text": "caption",
+      "start": 9.27,
+      "end": 9.653,
+      "style": {},
+      "prosody": {
+       "loudZ": -0.51,
+       "pitchZ": -0.77,
+       "emphasis": 0.013,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w32",
+      "text": "neeche",
+      "start": 9.653,
+      "end": 9.997,
+      "style": {},
+      "prosody": {
+       "loudZ": 0.19,
+       "pitchZ": 0.45,
+       "emphasis": 0.135,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w33",
+      "text": "hai",
+      "start": 9.997,
+      "end": 10.326,
+      "style": {},
+      "prosody": {
+       "loudZ": 0.55,
+       "pitchZ": 0.72,
+       "emphasis": 0.137,
+       "elongated": false
+      }
+     }
+    ],
+    "loudZ": 0.13,
+    "pitchZ": 0.12,
+    "emotion": {
+     "value": "neutral",
+     "by": "ai"
+    }
+   },
+   {
+    "id": "l7",
+    "words": [
+     {
+      "id": "w34",
+      "text": "ab",
+      "start": 10.386,
+      "end": 10.668,
+      "style": {},
+      "prosody": {
+       "loudZ": -0.33,
+       "pitchZ": 0.03,
+       "emphasis": 0.032,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w35",
+      "text": "ye",
+      "start": 10.668,
+      "end": 10.801,
+      "style": {},
+      "prosody": {
+       "loudZ": 0.73,
+       "pitchZ": -0.48,
+       "emphasis": 0.092,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w36",
+      "text": "ho",
+      "start": 10.807,
+      "end": 10.876,
+      "style": {},
+      "prosody": {
+       "loudZ": -0.16,
+       "pitchZ": -1.15,
+       "emphasis": 0.012,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w37",
+      "text": "jayega",
+      "start": 10.876,
+      "end": 11.193,
+      "style": {},
+      "prosody": {
+       "loudZ": -0.02,
+       "pitchZ": -0.35,
+       "emphasis": 0.07,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w38",
+      "text": "upar",
+      "start": 11.193,
+      "end": 11.711,
+      "style": {},
+      "prosody": {
+       "loudZ": -1.01,
+       "pitchZ": -0.25,
+       "emphasis": 0.016,
+       "elongated": false
+      }
+     }
+    ],
+    "loudZ": -0.16,
+    "pitchZ": -0.44,
+    "emotion": {
+     "value": "neutral",
+     "by": "ai"
+    }
+   },
+   {
+    "id": "l8",
+    "words": [
+     {
+      "id": "w39",
+      "text": "Abhi",
+      "start": 11.948,
+      "end": 12.21,
+      "style": {},
+      "prosody": {
+       "loudZ": -0.04,
+       "pitchZ": 0.46,
+       "emphasis": 0.086,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w40",
+      "text": "iska",
+      "start": 12.212,
+      "end": 12.54,
+      "style": {},
+      "prosody": {
+       "loudZ": 1.13,
+       "pitchZ": 0.14,
+       "emphasis": 0.313,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w41",
+      "text": "font",
+      "start": 12.54,
+      "end": 12.877,
+      "style": {},
+      "prosody": {
+       "loudZ": 0.18,
+       "pitchZ": -0.09,
+       "emphasis": 0.069,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w42",
+      "text": "size",
+      "start": 12.891,
+      "end": 13.278,
+      "style": {},
+      "prosody": {
+       "loudZ": 0.25,
+       "pitchZ": -0.2,
+       "emphasis": 0.069,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w43",
+      "text": "bada",
+      "start": 13.3,
+      "end": 13.558,
+      "style": {},
+      "prosody": {
+       "loudZ": 0.47,
+       "pitchZ": -0.41,
+       "emphasis": 0.078,
+       "elongated": false
+      }
+     }
+    ],
+    "loudZ": 0.4,
+    "pitchZ": -0.02,
+    "emotion": {
+     "value": "excited",
+     "by": "ai"
+    }
+   },
+   {
+    "id": "l9",
+    "words": [
+     {
+      "id": "w44",
+      "text": "hoga",
+      "start": 13.558,
+      "end": 13.985,
+      "style": {},
+      "prosody": {
+       "loudZ": 0.56,
+       "pitchZ": -0.17,
+       "emphasis": 0.111,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w45",
+      "text": "one",
+      "start": 14.314,
+      "end": 14.637,
+      "style": {},
+      "prosody": {
+       "loudZ": 0.18,
+       "pitchZ": 0.05,
+       "emphasis": 0.077,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w46",
+      "text": "two",
+      "start": 14.664,
+      "end": 14.917,
+      "style": {},
+      "prosody": {
+       "loudZ": 0.32,
+       "pitchZ": -0.03,
+       "emphasis": 0.089,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w47",
+      "text": "three",
+      "start": 14.978,
+      "end": 15.36,
+      "style": {},
+      "prosody": {
+       "loudZ": 0.76,
+       "pitchZ": -0.12,
+       "emphasis": 0.157,
+       "elongated": true
+      }
+     }
+    ],
+    "loudZ": 0.46,
+    "pitchZ": -0.07,
+    "emotion": {
+     "value": "excited",
+     "by": "ai"
+    }
+   },
+   {
+    "id": "l10",
+    "words": [
+     {
+      "id": "w48",
+      "text": "Aur",
+      "start": 15.98,
+      "end": 16.522,
+      "style": {},
+      "prosody": {
+       "loudZ": -0.48,
+       "pitchZ": -0.8,
+       "emphasis": 0.005,
+       "elongated": true
+      }
+     },
+     {
+      "id": "w49",
+      "text": "ye",
+      "start": 16.716,
+      "end": 16.966,
+      "style": {},
+      "prosody": {
+       "loudZ": 0.94,
+       "pitchZ": 1.31,
+       "emphasis": 0.26,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w50",
+      "text": "mere",
+      "start": 16.972,
+      "end": 17.212,
+      "style": {},
+      "prosody": {
+       "loudZ": 0.71,
+       "pitchZ": 0.76,
+       "emphasis": 0.292,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w51",
+      "text": "emotions",
+      "start": 17.221,
+      "end": 17.638,
+      "style": {},
+      "prosody": {
+       "loudZ": 0.35,
+       "pitchZ": 0.9,
+       "emphasis": 0.207,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w52",
+      "text": "ko",
+      "start": 17.656,
+      "end": 17.724,
+      "style": {},
+      "prosody": {
+       "loudZ": -0.6,
+       "pitchZ": 0.57,
+       "emphasis": 0.018,
+       "elongated": false
+      }
+     }
+    ],
+    "loudZ": 0.18,
+    "pitchZ": 0.55,
+    "emotion": {
+     "value": "happy",
+     "by": "ai"
+    }
+   },
+   {
+    "id": "l11",
+    "words": [
+     {
+      "id": "w53",
+      "text": "bhi",
+      "start": 17.724,
+      "end": 17.893,
+      "style": {},
+      "prosody": {
+       "loudZ": 0,
+       "pitchZ": -0.12,
+       "emphasis": 0.108,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w54",
+      "text": "handle",
+      "start": 17.893,
+      "end": 18.276,
+      "style": {},
+      "prosody": {
+       "loudZ": -1.08,
+       "pitchZ": -0.77,
+       "emphasis": 0.021,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w55",
+      "text": "karta",
+      "start": 18.286,
+      "end": 18.603,
+      "style": {},
+      "prosody": {
+       "loudZ": -1.02,
+       "pitchZ": -1.04,
+       "emphasis": 0.017,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w56",
+      "text": "hai",
+      "start": 18.648,
+      "end": 18.799,
+      "style": {},
+      "prosody": {
+       "loudZ": -2.35,
+       "pitchZ": -1.4,
+       "emphasis": 0.001,
+       "elongated": false
+      }
+     }
+    ],
+    "loudZ": -1.11,
+    "pitchZ": -0.83,
+    "emotion": {
+     "value": "neutral",
+     "by": "ai"
+    }
+   },
+   {
+    "id": "l12",
+    "words": [
+     {
+      "id": "w57",
+      "text": "jaise",
+      "start": 18.799,
+      "end": 19.076,
+      "style": {},
+      "prosody": {
+       "loudZ": -1.46,
+       "pitchZ": -0.87,
+       "emphasis": 0.001,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w58",
+      "text": "ki",
+      "start": 19.09,
+      "end": 19.36,
+      "style": {},
+      "prosody": {
+       "loudZ": -1.52,
+       "pitchZ": -0.63,
+       "emphasis": 0.001,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w59",
+      "text": "kyon",
+      "start": 19.51,
+      "end": 19.7,
+      "style": {},
+      "prosody": {
+       "loudZ": 2.63,
+       "pitchZ": 2.58,
+       "emphasis": 0.978,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w60",
+      "text": "nahi",
+      "start": 19.7,
+      "end": 19.891,
+      "style": {},
+      "prosody": {
+       "loudZ": 2.16,
+       "pitchZ": 2.27,
+       "emphasis": 0.935,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w61",
+      "text": "chal",
+      "start": 19.908,
+      "end": 20.081,
+      "style": {},
+      "prosody": {
+       "loudZ": 0.86,
+       "pitchZ": 1.69,
+       "emphasis": 0.471,
+       "elongated": false
+      }
+     }
+    ],
+    "loudZ": 0.53,
+    "pitchZ": 1.01,
+    "emotion": {
+     "value": "neutral",
+     "by": "ai"
+    }
+   },
+   {
+    "id": "l13",
+    "words": [
+     {
+      "id": "w62",
+      "text": "raha",
+      "start": 20.111,
+      "end": 20.259,
+      "style": {},
+      "prosody": {
+       "loudZ": 0.56,
+       "pitchZ": 0.83,
+       "emphasis": 0.177,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w63",
+      "text": "ye",
+      "start": 20.259,
+      "end": 20.415,
+      "style": {},
+      "prosody": {
+       "loudZ": 1.03,
+       "pitchZ": 0.59,
+       "emphasis": 0.131,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w64",
+      "text": "ekdam",
+      "start": 20.423,
+      "end": 20.738,
+      "style": {},
+      "prosody": {
+       "loudZ": 0.86,
+       "pitchZ": 1.85,
+       "emphasis": 0.518,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w65",
+      "text": "bekar",
+      "start": 20.756,
+      "end": 21.225,
+      "style": {},
+      "prosody": {
+       "loudZ": 0.58,
+       "pitchZ": 0.99,
+       "emphasis": 0.21,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w66",
+      "text": "hai",
+      "start": 21.225,
+      "end": 21.446,
+      "style": {},
+      "prosody": {
+       "loudZ": -0.08,
+       "pitchZ": 0.16,
+       "emphasis": 0.017,
+       "elongated": false
+      }
+     }
+    ],
+    "loudZ": 0.59,
+    "pitchZ": 0.88,
+    "emotion": {
+     "value": "neutral",
+     "by": "ai"
+    }
+   },
+   {
+    "id": "l14",
+    "words": [
+     {
+      "id": "w67",
+      "text": "AI",
+      "start": 21.446,
+      "end": 21.758,
+      "style": {},
+      "prosody": {
+       "loudZ": 0.79,
+       "pitchZ": 1.13,
+       "emphasis": 0.207,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w68",
+      "text": "is",
+      "start": 21.758,
+      "end": 21.897,
+      "style": {},
+      "prosody": {
+       "loudZ": 0.67,
+       "pitchZ": 0.98,
+       "emphasis": 0.165,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w69",
+      "text": "a",
+      "start": 21.952,
+      "end": 22.002000000000002,
+      "style": {},
+      "prosody": {
+       "loudZ": -1.11,
+       "pitchZ": -0.06,
+       "emphasis": 0.004,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w70",
+      "text": "bubble",
+      "start": 21.972,
+      "end": 22.48,
+      "style": {},
+      "prosody": {
+       "loudZ": 0.33,
+       "pitchZ": 0.56,
+       "emphasis": 0.145,
+       "elongated": false
+      }
+     }
+    ],
+    "loudZ": 0.17,
+    "pitchZ": 0.65,
+    "emotion": {
+     "value": "neutral",
+     "by": "ai"
+    }
+   },
+   {
+    "id": "l15",
+    "words": [
+     {
+      "id": "w71",
+      "text": "Aur",
+      "start": 23.123,
+      "end": 23.513,
+      "style": {},
+      "prosody": {
+       "loudZ": 0.22,
+       "pitchZ": -0.62,
+       "emphasis": 0.032,
+       "elongated": true
+      }
+     }
+    ],
+    "loudZ": 0.22,
+    "pitchZ": -0.62,
+    "emotion": {
+     "value": "neutral",
+     "by": "ai"
+    }
+   },
+   {
+    "id": "l16",
+    "words": [
+     {
+      "id": "w72",
+      "text": "jo",
+      "start": 24.318,
+      "end": 24.579,
+      "style": {},
+      "prosody": {
+       "loudZ": -0.08,
+       "pitchZ": 0.79,
+       "emphasis": 0.015,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w73",
+      "text": "kuch",
+      "start": 24.596,
+      "end": 24.891,
+      "style": {},
+      "prosody": {
+       "loudZ": 2.59,
+       "pitchZ": 2.29,
+       "emphasis": 0.93,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w74",
+      "text": "kuch",
+      "start": 24.892,
+      "end": 25.089,
+      "style": {},
+      "prosody": {
+       "loudZ": 2.03,
+       "pitchZ": 2.18,
+       "emphasis": 0.823,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w75",
+      "text": "bhi",
+      "start": 25.089,
+      "end": 25.236,
+      "style": {},
+      "prosody": {
+       "loudZ": 1.82,
+       "pitchZ": 2.09,
+       "emphasis": 0.374,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w76",
+      "text": "tareeke",
+      "start": 25.247,
+      "end": 25.657,
+      "style": {},
+      "prosody": {
+       "loudZ": -0.57,
+       "pitchZ": 1.23,
+       "emphasis": 0.022,
+       "elongated": false
+      }
+     }
+    ],
+    "loudZ": 1.16,
+    "pitchZ": 1.71,
+    "emotion": {
+     "value": "excited",
+     "by": "ai"
+    }
+   },
+   {
+    "id": "l17",
+    "words": [
+     {
+      "id": "w77",
+      "text": "kuch",
+      "start": 25.677,
+      "end": 25.833,
+      "style": {},
+      "prosody": {
+       "loudZ": 0.26,
+       "pitchZ": 1.54,
+       "emphasis": 0.267,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w78",
+      "text": "bhi",
+      "start": 25.833,
+      "end": 25.975,
+      "style": {},
+      "prosody": {
+       "loudZ": 1.69,
+       "pitchZ": 1.81,
+       "emphasis": 0.426,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w79",
+      "text": "cheezein",
+      "start": 25.986,
+      "end": 26.281,
+      "style": {},
+      "prosody": {
+       "loudZ": 0.04,
+       "pitchZ": 1.65,
+       "emphasis": 0.22,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w80",
+      "text": "hon",
+      "start": 26.292,
+      "end": 26.537,
+      "style": {},
+      "prosody": {
+       "loudZ": -1.5,
+       "pitchZ": -0.33,
+       "emphasis": 0.002,
+       "elongated": false
+      }
+     }
+    ],
+    "loudZ": 0.12,
+    "pitchZ": 1.17,
+    "emotion": {
+     "value": "neutral",
+     "by": "ai"
+    }
+   },
+   {
+    "id": "l18",
+    "words": [
+     {
+      "id": "w81",
+      "text": "wo",
+      "start": 26.653,
+      "end": 26.948,
+      "style": {},
+      "prosody": {
+       "loudZ": 1.03,
+       "pitchZ": 1.45,
+       "emphasis": 0.317,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w82",
+      "text": "usko",
+      "start": 26.948,
+      "end": 27.201,
+      "style": {},
+      "prosody": {
+       "loudZ": 0.6,
+       "pitchZ": 0.95,
+       "emphasis": 0.322,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w83",
+      "text": "achhe",
+      "start": 27.221,
+      "end": 27.423,
+      "style": {},
+      "prosody": {
+       "loudZ": -0.59,
+       "pitchZ": 0.14,
+       "emphasis": 0.024,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w84",
+      "text": "se",
+      "start": 27.474,
+      "end": 27.524,
+      "style": {},
+      "prosody": {
+       "loudZ": -0.87,
+       "pitchZ": -0.1,
+       "emphasis": 0.006,
+       "elongated": false
+      }
+     }
+    ],
+    "loudZ": 0.04,
+    "pitchZ": 0.61,
+    "emotion": {
+     "value": "neutral",
+     "by": "ai"
+    }
+   },
+   {
+    "id": "l19",
+    "words": [
+     {
+      "id": "w85",
+      "text": "handle",
+      "start": 27.494,
+      "end": 27.836,
+      "style": {},
+      "prosody": {
+       "loudZ": -1.04,
+       "pitchZ": -0.45,
+       "emphasis": 0.139,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w86",
+      "text": "karta",
+      "start": 27.847,
+      "end": 28.117,
+      "style": {},
+      "prosody": {
+       "loudZ": -2.7,
+       "pitchZ": -1.07,
+       "emphasis": 0.004,
+       "elongated": false
+      }
+     },
+     {
+      "id": "w87",
+      "text": "hai",
+      "start": 28.138,
+      "end": 28.42,
+      "style": {},
+      "prosody": {
+       "loudZ": -4.49,
+       "pitchZ": -1.23,
+       "emphasis": 0,
+       "elongated": false
+      }
+     }
+    ],
+    "loudZ": -2.74,
+    "pitchZ": -0.92,
+    "emotion": {
+     "value": "calm",
+     "by": "ai"
+    }
+   },
+   {
+    "id": "l20",
+    "words": [
+     {
+      "id": "w88",
+      "text": "Aur",
+      "start": 28.929000000000002,
+      "end": 29.132,
+      "style": {},
+      "prosody": {
+       "loudZ": -9.14,
+       "pitchZ": 0,
+       "emphasis": 0,
+       "elongated": false
+      }
+     }
+    ],
+    "loudZ": -9.14,
+    "pitchZ": 0,
+    "emotion": {
+     "value": "neutral",
+     "by": "ai"
+    }
+   }
+  ],
+  "style": {
+   "position": {
+    "value": "bottom",
+    "by": "ai"
+   },
+   "font": "Poppins",
+   "size": 0.068,
+   "accent": "#FFD400"
+  },
+  "stages": {
+   "transcript": "done",
+   "prosody": "done",
+   "emotion": "done"
+  }
+ },
+ "edited": {
+  "preset": "punchy",
+  "ops": [
+   {
+    "op": "setLineEmotion",
+    "lineIds": [
+     "l0",
+     "l1",
+     "l2"
+    ],
+    "emotion": "happy",
+    "by": "user"
+   },
+   {
+    "op": "setWordStyle",
+    "wordIds": [
+     "w6",
+     "w11",
+     "w13"
+    ],
+    "style": {
+     "emphasis": true
+    },
+    "by": "user"
+   },
+   {
+    "op": "setWordStyle",
+    "wordIds": [
+     "w18"
+    ],
+    "style": {
+     "emphasis": true
+    },
+    "by": "user"
+   },
+   {
+    "op": "setLinePosition",
+    "lineIds": [
+     "l6"
+    ],
+    "position": "bottom",
+    "by": "user"
+   },
+   {
+    "op": "setLinePosition",
+    "lineIds": [
+     "l7"
+    ],
+    "position": "top",
+    "by": "user"
+   },
+   {
+    "op": "setWordStyle",
+    "wordIds": [
+     "w32",
+     "w38"
+    ],
+    "style": {
+     "emphasis": true
+    },
+    "by": "user"
+   },
+   {
+    "op": "setWordStyle",
+    "wordIds": [
+     "w43"
+    ],
+    "style": {
+     "emphasis": true,
+     "scale": 1.5
+    },
+    "by": "user"
+   },
+   {
+    "op": "setWordStyle",
+    "wordIds": [
+     "w45"
+    ],
+    "style": {
+     "solo": true,
+     "scale": 0.8
+    },
+    "by": "user"
+   },
+   {
+    "op": "setWordStyle",
+    "wordIds": [
+     "w46"
+    ],
+    "style": {
+     "solo": true,
+     "scale": 1.15
+    },
+    "by": "user"
+   },
+   {
+    "op": "setWordStyle",
+    "wordIds": [
+     "w47"
+    ],
+    "style": {
+     "solo": true,
+     "scale": 1.6
+    },
+    "by": "user"
+   },
+   {
+    "op": "setWordStyle",
+    "wordIds": [
+     "w51"
+    ],
+    "style": {
+     "emphasis": true
+    },
+    "by": "user"
+   },
+   {
+    "op": "setLineEmotion",
+    "lineIds": [
+     "l12",
+     "l13"
+    ],
+    "emotion": "angry",
+    "by": "user"
+   },
+   {
+    "op": "setWordStyle",
+    "wordIds": [
+     "w65"
+    ],
+    "style": {
+     "solo": true
+    },
+    "by": "user"
+   },
+   {
+    "op": "setLineEmotion",
+    "lineIds": [
+     "l14"
+    ],
+    "emotion": "sarcastic",
+    "by": "user"
+   },
+   {
+    "op": "setLineEmotion",
+    "lineIds": [
+     "l16",
+     "l17",
+     "l18",
+     "l19"
+    ],
+    "emotion": "happy",
+    "by": "user"
+   },
+   {
+    "op": "setWordStyle",
+    "wordIds": [
+     "w83"
+    ],
+    "style": {
+     "emphasis": true,
+     "stretch": true
+    },
+    "by": "user"
+   }
+  ]
+ },
+ "voiceEdit": {
+  "command": "bekar ko akela bada dikhao",
+  "reply": "Done: \"bekar\" → bigger, on its own, big",
+  "ops": [
+   {
+    "op": "setWordStyle",
+    "wordIds": [
+     "w65"
+    ],
+    "style": {
+     "scale": 1.3,
+     "solo": true
+    },
+    "by": "user"
+   }
+  ],
+  "wordId": "w65"
+ }
+}
