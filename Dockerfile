@@ -38,7 +38,8 @@ ENV NODE_ENV=production \
     REMOTION_BUNDLE=/app/remotion-bundle \
     # Render one frame at a time: each extra one is another browser tab's worth of memory.
     RENDER_CONCURRENCY=1 \
-    RENDER_CACHE_MB=100
+    RENDER_CACHE_MB=100 \
+    RENDER_ENCODER_THREADS=2
 EXPOSE 8080
 
 CMD ["sh", "deploy/start.sh"]

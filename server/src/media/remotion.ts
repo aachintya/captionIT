@@ -57,6 +57,9 @@ export async function renderDoc(doc: CaptionDoc, outFile: string, onProgress: (f
     // host set RENDER_CACHE_MB (the Dockerfile does).
     offthreadVideoCacheSizeInBytes: Number(process.env.RENDER_CACHE_MB) * 1024 * 1024 || null,
     offthreadVideoThreads: process.env.RENDER_CACHE_MB ? 1 : undefined,
+    // x264 starts one thread per core it can see. On a shared host that's every host core (48 on
+    // Railway), each with its own frame buffers, which runs a small container out of memory.
+    ffmpegOverride: ({ args }) => withEncoderThreads(args, Number(process.env.RENDER_ENCODER_THREADS)),
     onProgress: throttle(onProgress),
   });
 }
@@ -70,6 +73,12 @@ const TARGET_SHORT_SIDE = 1080;
 export function renderScale(video: CaptionDoc["video"]): number {
   const shortSide = Math.min(video.width, video.height);
   return Math.max(1, Math.round(TARGET_SHORT_SIDE / shortSide));
+}
+
+/** Adds "-threads n" just before the output file (the last argument), when n is set. */
+function withEncoderThreads(args: string[], threads: number): string[] {
+  if (!threads) return args;
+  return [...args.slice(0, -1), "-threads", String(threads), args[args.length - 1]];
 }
 
 /** Reports progress only every 2% (and at 100%), so we don't write to the database every frame. */
