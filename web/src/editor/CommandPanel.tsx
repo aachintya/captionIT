@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { allWords, type CaptionDoc, type ThisLine } from "@captionit/shared";
 import { sendCommand, sendVoice, type CommandResult, type History } from "../api";
 import { formatSeconds } from "./time";
+import { useMicrophone } from "./useMicrophone";
 
 interface ChatItem {
   who: "you" | "ai";
@@ -25,7 +26,7 @@ export function CommandPanel({ id, doc, onDoc, thisLine }: CommandPanelProps) {
   const [text, setText] = useState("");
   const [pending, setPending] = useState(false);
   const chat = useChat();
-  const recorder = useVoiceRecorder();
+  const mic = useMicrophone();
   // When the AI asked a question, the next command is sent along with that exchange so it has context.
   const [clarification, setClarification] = useState<History>([]);
 
@@ -85,14 +86,16 @@ export function CommandPanel({ id, doc, onDoc, thisLine }: CommandPanelProps) {
     }
   }
 
-  async function toggleMic() {
-    if (recorder.recording) {
-      const audio = await recorder.stop();
-      submitSpoken(audio);
-      return;
-    }
-    const started = await recorder.start();
-    if (!started) chat.add({ who: "ai", text: "Microphone access was blocked. Type the command instead." });
+  // ----- Speaking commands: tap the mic to start, tap again to stop and send -----
+
+  async function startListening() {
+    const result = await mic.start();
+    if (result === "refused") chat.add({ who: "ai", text: "Microphone access was blocked. Type the command instead." });
+  }
+
+  async function stopAndSend() {
+    const audio = await mic.stop();
+    if (audio) submitSpoken(audio); // null: the editor closed while stopping, so nothing is sent
   }
 
   function handleSubmit(e: FormEvent) {
@@ -104,9 +107,10 @@ export function CommandPanel({ id, doc, onDoc, thisLine }: CommandPanelProps) {
 
   let placeholder = 'e.g. "free ko yellow karo"';
   if (!captionsReady) placeholder = "Waiting for captions…";
-  else if (recorder.recording) placeholder = "Listening… tap ■ to stop";
+  else if (mic.recording) placeholder = "Listening… tap ■ to stop";
 
-  const micDisabled = !captionsReady || (pending && !recorder.recording);
+  // While a command is working, the mic can still stop a recording but not start a new one.
+  const micDisabled = !captionsReady || mic.busy || (pending && !mic.recording);
   const sendDisabled = !captionsReady || pending || !text.trim();
   const showSuggestions = chat.items.length === 0;
 
@@ -148,18 +152,18 @@ export function CommandPanel({ id, doc, onDoc, thisLine }: CommandPanelProps) {
       <form className="input" onSubmit={handleSubmit}>
         <button
           type="button"
-          className={recorder.recording ? "mic on" : "mic"}
-          onClick={toggleMic}
+          className={mic.recording ? "mic on" : "mic"}
+          onClick={mic.recording ? stopAndSend : startListening}
           disabled={micDisabled}
           title="Speak a command"
         >
-          {recorder.recording ? "■" : "🎙"}
+          {mic.recording ? "■" : "🎙"}
         </button>
         <input
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder={placeholder}
-          disabled={!captionsReady || recorder.recording}
+          disabled={!captionsReady || mic.recording}
         />
         <button className="primary" disabled={sendDisabled}>
           Send
@@ -228,46 +232,6 @@ function useChat() {
   }
 
   return { items, logRef, add, addError };
-}
-
-// ---------- Microphone ----------
-
-/** Records from the microphone. start() resolves false if access was refused; stop() resolves with the audio. */
-function useVoiceRecorder() {
-  const [recording, setRecording] = useState(false);
-  const recorder = useRef<MediaRecorder | null>(null);
-  const chunks = useRef<Blob[]>([]);
-
-  async function start(): Promise<boolean> {
-    let stream: MediaStream;
-    try {
-      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    } catch {
-      return false;
-    }
-
-    const rec = new MediaRecorder(stream);
-    chunks.current = [];
-    rec.ondataavailable = (e) => chunks.current.push(e.data);
-    recorder.current = rec;
-    rec.start();
-    setRecording(true);
-    return true;
-  }
-
-  function stop(): Promise<Blob> {
-    return new Promise((resolve) => {
-      const rec = recorder.current!;
-      rec.onstop = () => {
-        rec.stream.getTracks().forEach((track) => track.stop()); // releases the mic
-        setRecording(false);
-        resolve(new Blob(chunks.current, { type: rec.mimeType }));
-      };
-      rec.stop();
-    });
-  }
-
-  return { recording, start, stop };
 }
 
 // ---------- Text helpers ----------

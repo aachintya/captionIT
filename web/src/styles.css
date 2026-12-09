@@ -134,3 +134,7 @@ small { color: var(--muted); font-weight: 400; }
 .slider input { width: 150px; accent-color: var(--accent); }
 .slider output { font-variant-numeric: tabular-nums; font-size: 0.85rem; min-width: 3.2em; }
 .save-state { color: var(--muted); font-size: 0.78rem; }
+
+/* Shown when a save failed; stays in view while scrolling the side column */
+.save-failed { position: sticky; top: 8px; z-index: 5; display: flex; align-items: center; gap: 10px; border-color: var(--error); }
+.save-failed span { flex: 1; color: var(--error); font-weight: 600; }

@@ -99,6 +99,16 @@ export function patchDoc(id: string, ops: Op[]) {
   return postJson<{ doc: CaptionDoc; skipped: string[] }>(`/api/projects/${id}/doc`, { ops }, "PATCH");
 }
 
+/** Saves ops while the page is closing: the browser finishes the request after the page is gone. */
+export function patchDocOnLeave(id: string, ops: Op[]) {
+  void fetch(`/api/projects/${id}/doc`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ops }),
+    keepalive: true,
+  });
+}
+
 export function startExport(id: string) {
   return fetch(`/api/projects/${id}/export`, { method: "POST" }).then((resp) => readJson<{ ok: true }>(resp));
 }

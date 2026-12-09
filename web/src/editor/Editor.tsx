@@ -21,7 +21,8 @@ import { StylePanel } from "./StylePanel";
 import { useProject } from "./useProject";
 
 export function Editor({ id }: { id: string }) {
-  const { project, doc, loadError, refresh, takeDoc, applyOps, saved } = useProject(id);
+  const { project, doc, loadError, refresh, takeDoc, applyOps, saved, saveFailed, retrySave, discardUnsaved } =
+    useProject(id);
   const player = useRef<PlayerRef>(null);
   const currentTime = usePlayerTime(player, doc?.video);
   // The word picked in the transcript. Remembered when switching back to "All captions",
@@ -84,6 +85,13 @@ export function Editor({ id }: { id: string }) {
 
       <section className="side">
         {project.status === "failed" && <p className="error">{project.error}</p>}
+        {saveFailed && (
+          <div className="panel save-failed" role="alert">
+            <span>Couldn’t save changes.</span>
+            <button onClick={retrySave}>Retry</button>
+            <button onClick={discardUnsaved}>Discard</button>
+          </div>
+        )}
         <CommandPanel id={id} doc={doc} onDoc={takeDoc} thisLine={target} />
         <StylePanel
           doc={doc}
@@ -102,7 +110,14 @@ export function Editor({ id }: { id: string }) {
           onSelectWord={selectWord}
           onOps={applyOps}
         />
-        <ExportPanel id={id} project={project} doc={doc} onStarted={refresh} saved={saved} />
+        <ExportPanel
+          id={id}
+          project={project}
+          doc={doc}
+          onStarted={refresh}
+          saved={saved}
+          saveFailed={saveFailed}
+        />
       </section>
     </main>
   );
