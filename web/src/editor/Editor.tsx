@@ -21,7 +21,7 @@ import { QuickControls } from "./QuickControls";
 import { useProject } from "./useProject";
 
 export function Editor({ id }: { id: string }) {
-  const { project, doc, loadError, refresh, takeDoc, applyOps } = useProject(id);
+  const { project, doc, loadError, refresh, takeDoc, applyOps, saved } = useProject(id);
   const player = useRef<PlayerRef>(null);
   const currentTime = usePlayerTime(player, doc?.video);
 
@@ -60,7 +60,7 @@ export function Editor({ id }: { id: string }) {
         <CommandPanel id={id} doc={doc} onDoc={takeDoc} thisLine={target} />
         <QuickControls doc={doc} onOps={applyOps} />
         <LinesPanel doc={doc} thisLine={target} onSeek={seekTo} onOps={applyOps} />
-        <ExportPanel id={id} project={project} doc={doc} onStarted={refresh} />
+        <ExportPanel id={id} project={project} doc={doc} onStarted={refresh} saved={saved} />
       </section>
     </main>
   );

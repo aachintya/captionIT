@@ -10,9 +10,11 @@ interface ExportPanelProps {
   doc: CaptionDoc;
   /** Called once the export is queued, so the editor starts polling for progress. */
   onStarted: () => void;
+  /** false while edits are still on their way to the server; the export would miss them. */
+  saved: boolean;
 }
 
-export function ExportPanel({ id, project, doc, onStarted }: ExportPanelProps) {
+export function ExportPanel({ id, project, doc, onStarted, saved }: ExportPanelProps) {
   const [startError, setStartError] = useState<string | null>(null);
 
   const exp = project.export;
@@ -36,6 +38,7 @@ export function ExportPanel({ id, project, doc, onStarted }: ExportPanelProps) {
 
   let buttonLabel = "Export MP4";
   if (finished && !exportIsCurrent) buttonLabel = "Export again (captions changed)";
+  if (!saved) buttonLabel = "Saving changes…";
 
   let progressLabel = `Rendering ${Math.round(progress * 100)}%`;
   if (exp.status === "queued") progressLabel = "Starting export…";
@@ -55,7 +58,7 @@ export function ExportPanel({ id, project, doc, onStarted }: ExportPanelProps) {
           </div>
         </>
       ) : (
-        <button className="primary big" disabled={!captionsReady} onClick={handleExport}>
+        <button className="primary big" disabled={!captionsReady || !saved} onClick={handleExport}>
           {buttonLabel}
         </button>
       )}
