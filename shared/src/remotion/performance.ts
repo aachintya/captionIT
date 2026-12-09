@@ -19,7 +19,7 @@ export function soloWordAt(line: Line, t: number): Word | undefined {
   });
 }
 
-/** Most extra vowels a stretched word gets: "sirf" → "siiiirf". */
+/** Most extra vowels a stretched word gets at stretch 1: "sirf" → "siiiirf". */
 const MAX_EXTRA_VOWELS = 3;
 /** A stretched word reaches its full length over at least this long, even if it was said faster. */
 const MIN_STRETCH_SECONDS = 0.3;
@@ -29,13 +29,15 @@ const MIN_STRETCH_SECONDS = 0.3;
  * stretched after. The last vowel group is the one creators hold ("bhai" → "bhaaai",
  * "nahi" → "nahiii", "yaar" → "yaaaar"); a word with no vowel is left as it is.
  */
-export function stretchedText(word: Word, t: number): string {
+export function stretchedText(word: Word, t: number, amount = 1): string {
   const groups = [...word.text.matchAll(/[aeiou]+/gi)];
   const last = groups[groups.length - 1];
-  if (!last || t < word.start) return word.text;
+  // amount is the look's stretch setting: 0 = none, 1 = up to 3 extra vowels, 2 = up to 6.
+  const most = Math.round(MAX_EXTRA_VOWELS * amount);
+  if (!last || t < word.start || most < 1) return word.text;
 
   const fullAt = Math.max(word.end, word.start + MIN_STRETCH_SECONDS);
-  const extra = Math.round(interpolate(t, [word.start, fullAt], [1, MAX_EXTRA_VOWELS], CLAMP));
+  const extra = Math.round(interpolate(t, [word.start, fullAt], [1, most], CLAMP));
   const at = last.index! + 1; // repeat the group's first vowel, right after it
   const vowel = word.text[last.index!];
   return word.text.slice(0, at) + vowel.repeat(extra) + word.text.slice(at);
