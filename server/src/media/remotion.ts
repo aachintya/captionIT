@@ -72,7 +72,11 @@ export async function renderDoc(doc: CaptionDoc, outFile: string, onProgress: (f
 const TARGET_SHORT_SIDE = 1080;
 export function renderScale(video: CaptionDoc["video"]): number {
   const shortSide = Math.min(video.width, video.height);
-  return Math.max(1, Math.round(TARGET_SHORT_SIDE / shortSide));
+  const scale = Math.max(1, Math.round(TARGET_SHORT_SIDE / shortSide));
+  // Each extra step of scale is 4x the pixels per frame for the headless browser to hold; a small
+  // host (512 MB) crashes at 2x, so it caps this with RENDER_MAX_SCALE=1.
+  const max = Number(process.env.RENDER_MAX_SCALE) || Infinity;
+  return Math.min(scale, max);
 }
 
 /** Adds "-threads n" just before the output file (the last argument), when n is set. */
