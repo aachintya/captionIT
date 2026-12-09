@@ -89,13 +89,13 @@ export function CommandPanel({ id, doc, onDoc, thisLine }: CommandPanelProps) {
   // ----- Speaking commands: tap the mic to start, tap again to stop and send -----
 
   async function startListening() {
-    const started = await mic.start();
-    if (!started) chat.add({ who: "ai", text: "Microphone access was blocked. Type the command instead." });
+    const result = await mic.start();
+    if (result === "refused") chat.add({ who: "ai", text: "Microphone access was blocked. Type the command instead." });
   }
 
   async function stopAndSend() {
     const audio = await mic.stop();
-    submitSpoken(audio);
+    if (audio) submitSpoken(audio); // null: the editor closed while stopping, so nothing is sent
   }
 
   function handleSubmit(e: FormEvent) {
@@ -110,7 +110,7 @@ export function CommandPanel({ id, doc, onDoc, thisLine }: CommandPanelProps) {
   else if (mic.recording) placeholder = "Listening… tap ■ to stop";
 
   // While a command is working, the mic can still stop a recording but not start a new one.
-  const micDisabled = !captionsReady || (pending && !mic.recording);
+  const micDisabled = !captionsReady || mic.busy || (pending && !mic.recording);
   const sendDisabled = !captionsReady || pending || !text.trim();
   const showSuggestions = chat.items.length === 0;
 
