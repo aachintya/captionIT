@@ -70,12 +70,21 @@ export async function chat(
   });
 
   for (let attempt = 1; ; attempt++) {
-    const resp = await fetch(URL, {
-      method: "POST",
-      headers: { "content-type": "application/json", authorization: `Bearer ${requireKey("GROQ_API_KEY")}` },
-      signal: AbortSignal.timeout(30_000),
-      body,
-    });
+    let resp: Response;
+    try {
+      resp = await fetch(URL, {
+        method: "POST",
+        headers: { "content-type": "application/json", authorization: `Bearer ${requireKey("GROQ_API_KEY")}` },
+        signal: AbortSignal.timeout(30_000),
+        body,
+      });
+    } catch (e) {
+      // Connection dropped or timed out before a reply: try again like an overloaded server.
+      if (attempt > MAX_RETRIES) throw new Error(`Groq unreachable: ${(e as Error).message}`);
+      console.warn(`groq request failed (${(e as Error).message}), retrying in ${2 * attempt}s`);
+      await sleep(2 * attempt);
+      continue;
+    }
 
     if (RETRY_STATUSES.includes(resp.status) && attempt <= MAX_RETRIES) {
       await waitBeforeRetry(resp, attempt);
@@ -95,9 +104,28 @@ export async function chat(
   }
 }
 
+/** Longest wait worth retrying for. Longer ones (e.g. the free plan's daily token limit) fail now. */
+const MAX_WAIT_SECONDS = 20;
+
 async function waitBeforeRetry(resp: Response, attempt: number) {
   const seconds = Number(resp.headers.get("retry-after")) || 2 * attempt;
-  const tokensLeft = resp.headers.get("x-ratelimit-remaining-tokens") ?? "?";
-  console.warn(`groq HTTP ${resp.status}, retrying in ${seconds}s (${tokensLeft} tokens left this minute)`);
-  await new Promise((resolve) => setTimeout(resolve, seconds * 1000));
+  const reason = await errorMessage(resp);
+  if (seconds > MAX_WAIT_SECONDS) {
+    throw new Error(`Groq HTTP ${resp.status}, busy for ${seconds}s: ${reason}`);
+  }
+  console.warn(`groq HTTP ${resp.status}, retrying in ${seconds}s: ${reason}`);
+  await sleep(seconds);
+}
+
+async function errorMessage(resp: Response): Promise<string> {
+  const text = await resp.text().catch(() => "");
+  try {
+    return String(JSON.parse(text).error?.message ?? text).slice(0, 200);
+  } catch {
+    return text.slice(0, 200);
+  }
+}
+
+function sleep(seconds: number) {
+  return new Promise((resolve) => setTimeout(resolve, seconds * 1000));
 }
