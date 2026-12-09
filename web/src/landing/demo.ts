@@ -5,13 +5,24 @@ import type { PlayerRef } from "@remotion/player";
 import { applyPatch, lineAppears, PRESETS, type CaptionDoc, type Op } from "@captionit/shared";
 import demo from "./demo.json";
 
+/** The app's first pass: the captions exactly as analysis made them. */
 export const DEMO_DOC = demo.doc as unknown as CaptionDoc;
+/** The same reel after hand edits in the editor (see demo-edits.json), and the preset it was edited with. */
+export const EDITED = demo.edited as unknown as { preset: string; ops: Op[] };
+export const EDITED_BASE = applyPatch(DEMO_DOC, EDITED.ops).doc;
+
+export const VERSIONS = [
+  { id: "first-pass", label: "App's first pass", base: DEMO_DOC, preset: PRESETS[0].id },
+  { id: "edited", label: "Edited", base: EDITED_BASE, preset: EDITED.preset },
+] as const;
+export type VersionId = (typeof VERSIONS)[number]["id"];
+
 export const VOICE_EDIT = demo.voiceEdit as { command: string; reply: string; ops: Op[]; wordId: string };
 
 export const FPS = DEMO_DOC.video.fps;
 export const DURATION_FRAMES = Math.round(DEMO_DOC.video.duration * FPS);
 
-/** The demo doc drawn with a preset, and with each line's emotion or every line neutral. */
+/** A version of the demo drawn with a preset, and with each line's emotion or every line neutral. */
 export function demoDoc(presetId: string, emotion: boolean, base: CaptionDoc = DEMO_DOC): CaptionDoc {
   const preset = PRESETS.find((p) => p.id === presetId) ?? PRESETS[0];
   let doc = applyPatch(base, [

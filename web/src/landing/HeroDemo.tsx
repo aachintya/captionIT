@@ -1,11 +1,11 @@
-// The hero's interactive reel: play/pause, three caption presets and an emotion toggle, all
-// drawn by the same renderer the editor and the MP4 export use. Switching presets or emotion
-// only changes the captions, so playback keeps its place.
+// The hero's interactive reel: the app's first pass or the hand-edited version, play/pause,
+// three caption presets and an emotion toggle, all drawn by the same renderer the editor and the
+// MP4 export use. Switching any of them only changes the captions, so playback keeps its place.
 import { forwardRef, useImperativeHandle, useMemo, useRef, useState } from "react";
 import { Player, type PlayerRef } from "@remotion/player";
 import { CaptionedVideo } from "@captionit/shared/composition";
 import { lineOnScreen, lineStart, PRESETS } from "@captionit/shared";
-import { DEMO_DOC, DURATION_FRAMES, FPS, demoDoc, usePlayerState } from "./demo";
+import { DEMO_DOC, DURATION_FRAMES, FPS, VERSIONS, demoDoc, usePlayerState, type VersionId } from "./demo";
 
 export interface HeroDemoHandle {
   /** "Try the demo": from the top, with sound. */
@@ -15,9 +15,17 @@ export interface HeroDemoHandle {
 export const HeroDemo = forwardRef<HeroDemoHandle>(function HeroDemo(_props, handle) {
   const player = useRef<PlayerRef>(null);
   const { playing, frame, muted } = usePlayerState(player);
-  const [presetId, setPresetId] = useState(PRESETS[0].id);
+  // Opens on the edited version; the app's first pass is one tap away.
+  const [versionId, setVersionId] = useState<VersionId>("edited");
+  const version = VERSIONS.find((v) => v.id === versionId)!;
+  const [presetId, setPresetId] = useState<string>(version.preset);
   const [emotion, setEmotion] = useState(true);
-  const doc = useMemo(() => demoDoc(presetId, emotion), [presetId, emotion]);
+  const doc = useMemo(() => demoDoc(presetId, emotion, version.base), [presetId, emotion, version]);
+
+  function pickVersion(id: VersionId) {
+    setVersionId(id);
+    setPresetId(VERSIONS.find((v) => v.id === id)!.preset); // each version with the look it was made with
+  }
   const inputProps = useMemo(() => ({ doc }), [doc]);
 
   useImperativeHandle(handle, () => ({
@@ -79,6 +87,23 @@ export const HeroDemo = forwardRef<HeroDemoHandle>(function HeroDemo(_props, han
             <div style={{ width: `${(frame / DURATION_FRAMES) * 100}%` }} />
           </div>
           <span className="clock">{t.toFixed(1)}s</span>
+        </div>
+
+        <div className="ctl-group" role="radiogroup" aria-label="Version">
+          <span className="ctl-label">Version</span>
+          <div className="pills">
+            {VERSIONS.map((v) => (
+              <button
+                key={v.id}
+                role="radio"
+                aria-checked={versionId === v.id}
+                className={versionId === v.id ? "pill on" : "pill"}
+                onClick={() => pickVersion(v.id)}
+              >
+                {v.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="ctl-group" role="radiogroup" aria-label="Caption preset">

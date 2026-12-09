@@ -55,7 +55,6 @@ export function VoiceEditReplay() {
         <li className="said">
           <span className="who">You say</span>
           <q>{VOICE_EDIT.command}</q>
-          <small>“make free big, on its own”</small>
         </li>
         <li className="did">
           <span className="who">captionIT</span>

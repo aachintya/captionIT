@@ -130,8 +130,8 @@
   .l-links { display: none; position: absolute; top: calc(var(--nav-h) + 6px); right: 16px; margin: 0; flex-direction: column; gap: 2px; min-width: 190px; padding: 6px; background: var(--ink-2); border: 1px solid var(--ink-3); border-radius: 16px; box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.6); }
   .l-nav.open .l-links { display: flex; }
   .l-links a { padding: 11px 14px; font-size: 1rem; color: var(--paper); }
-  /* Narrow enough that the reel and its controls fit on one screen under the bar (controls ≈ 190px). */
-  .demo-card { width: min(100%, 380px, calc((100svh - var(--nav-h) - 40px - 190px) * 0.5625)); margin: 0 auto; }
+  /* Narrow enough that the reel and its controls fit on one screen under the bar (controls ≈ 270px). */
+  .demo-card { width: min(100%, 380px, calc((100svh - var(--nav-h) - 40px - 270px) * 0.5625)); margin: 0 auto; }
   .hero h1 { font-size: 2.3rem; }
   .lede { font-size: 1.02rem; margin: 16px 0 20px; }
   .cta .btn.big { flex: 1 1 auto; }
