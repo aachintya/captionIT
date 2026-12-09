@@ -3,7 +3,7 @@
 // Left column:   Preview         video with captions, as it will export
 //                AnalysisStages  Captions → Emphasis → Emotion progress
 // Right column:  CommandPanel    type or speak an edit ("free ko yellow karo")
-//                StylePanel      no-AI controls: position and highlight for all captions, or one word
+//                StylePanel      no-AI controls: the caption look (presets, fonts, motion) or one word
 //                LinesPanel      transcript: search, jump to a caption, pick a word, set emotions
 //                ExportPanel     render and download the MP4
 //

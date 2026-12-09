@@ -1,11 +1,11 @@
-// Style controls, with the scope always in view: either every caption (position and
-// highlight colour: see QuickControls) or the one word picked in the transcript (emphasis, on its own, spelling, its
+// Style controls, with the scope always in view: either every caption (preset, fonts, sizes,
+// upcoming words, shake, stretch: see LookControls) or the one word picked in the transcript (emphasis, on its own, spelling, its
 // caption's emotion). No AI involved: each control is one op.
 import { useEffect, useState } from "react";
 import { isEmphasised } from "@captionit/shared/composition";
 import type { CaptionDoc, Line, Op, StyleChange, Word } from "@captionit/shared";
 import { EmotionSelect } from "./LinesPanel";
-import { QuickControls } from "./QuickControls";
+import { LookControls } from "./LookControls";
 import { formatTime } from "./time";
 
 interface StylePanelProps {
@@ -47,7 +47,7 @@ export function StylePanel({ doc, selected, canPickWord, pickedText, onSelectAll
       {selected ? (
         <WordControls key={selected.word.id} doc={doc} word={selected.word} line={selected.line} onOps={onOps} />
       ) : (
-        <QuickControls doc={doc} onOps={onOps} />
+        <LookControls doc={doc} onOps={onOps} />
       )}
     </div>
   );

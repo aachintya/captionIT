@@ -71,14 +71,11 @@ small { color: var(--muted); font-weight: 400; }
 .mic.on { background: var(--error); border-color: var(--error); color: #fff; animation: pulse 1s infinite; }
 @keyframes pulse { 50% { opacity: 0.6; } }
 
-.quick { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.quick > span { color: var(--muted); font-size: 0.85rem; }
 .seg { display: flex; }
 .seg button { border-radius: 0; text-transform: capitalize; }
 .seg button:first-child { border-radius: 8px 0 0 8px; }
 .seg button:last-child { border-radius: 0 8px 8px 0; }
 .seg button.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-.quick input[type="color"] { width: 36px; height: 30px; border: none; background: none; padding: 0; }
 
 .lines ul { list-style: none; margin: 0; padding: 0; max-height: 360px; overflow-y: auto; }
 .lines li { display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; align-items: center; padding: 6px 8px; border-radius: 8px; cursor: pointer; }
@@ -129,3 +126,20 @@ small { color: var(--muted); font-weight: 400; }
 .toggle { display: flex; gap: 8px; align-items: center; font-size: 0.9rem; cursor: pointer; }
 .reset { align-self: flex-start; font-size: 0.85rem; }
 
+/* Caption look */
+.presets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 520px) { .presets { grid-template-columns: 1fr; } }
+.preset { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left; padding: 10px; border-radius: 10px; }
+.preset .sample { font-size: 1.35rem; line-height: 1.1; color: #fff; }
+.preset small { font-size: 0.72rem; line-height: 1.3; }
+.preset.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.style fieldset { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px 12px; margin: 0; min-width: 0; }
+.style legend { color: var(--text); font-size: 0.85rem; font-weight: 600; padding: 0 4px; }
+.controls .seg button:disabled { opacity: 1; }
+.controls input[type="color"].auto { opacity: 0.35; }
+.chip { font-size: 0.8rem; border-radius: 99px; padding: 3px 10px; }
+.chip.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.slider { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.slider input { width: 150px; accent-color: var(--accent); }
+.slider output { font-variant-numeric: tabular-nums; font-size: 0.85rem; min-width: 3.2em; }
+.save-state { color: var(--muted); font-size: 0.78rem; }
