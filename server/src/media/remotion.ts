@@ -1,7 +1,6 @@
 // MP4 export with Remotion, using the same <CaptionedVideo> component as the editor preview.
 import os from "node:os";
 import path from "node:path";
-import { bundle } from "@remotion/bundler";
 import { renderMedia, selectComposition } from "@remotion/renderer";
 import type { CaptionDoc } from "@captionit/shared";
 import { ROOT } from "../env";
@@ -12,13 +11,24 @@ const COMPOSITION_ID = "Captioned";
 
 let bundlePromise: Promise<string> | null = null;
 
-/** Bundling the composition takes a while, so it is done once per worker start and reused. */
+/**
+ * Bundling the composition takes a while and about 700 MB of memory, so it is done once and reused.
+ * In the container image it is done at build time (scripts/bundle-remotion.ts) and REMOTION_BUNDLE
+ * points at the result, so the worker never loads webpack. Locally it is done once per worker start.
+ */
 export function getBundle(): Promise<string> {
-  bundlePromise ??= bundle({ entryPoint: ENTRY_POINT }).catch((e) => {
+  const prebuilt = process.env.REMOTION_BUNDLE;
+  if (prebuilt) return Promise.resolve(path.resolve(prebuilt));
+  bundlePromise ??= makeBundle().catch((e) => {
     bundlePromise = null; // try again next time
     throw e;
   });
   return bundlePromise;
+}
+
+export async function makeBundle(outDir?: string): Promise<string> {
+  const { bundle } = await import("@remotion/bundler");
+  return bundle({ entryPoint: ENTRY_POINT, outDir });
 }
 
 export async function renderDoc(doc: CaptionDoc, outFile: string, onProgress: (fraction: number) => void) {
@@ -42,6 +52,11 @@ export async function renderDoc(doc: CaptionDoc, outFile: string, onProgress: (f
     // x264 preset (slightly bigger file, same visual quality at this CRF).
     x264Preset: "veryfast",
     concurrency: Number(process.env.RENDER_CONCURRENCY) || os.cpus().length,
+    // Remotion sizes its video frame cache from the machine's memory. In a container that can be
+    // the host's memory, not the container's limit, and the compositor gets killed; so on a small
+    // host set RENDER_CACHE_MB (the Dockerfile does).
+    offthreadVideoCacheSizeInBytes: Number(process.env.RENDER_CACHE_MB) * 1024 * 1024 || null,
+    offthreadVideoThreads: process.env.RENDER_CACHE_MB ? 1 : undefined,
     onProgress: throttle(onProgress),
   });
 }
