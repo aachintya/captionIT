@@ -4,12 +4,14 @@
 // Rule: an op with by:"ai" never replaces a value the user set (by:"user").
 // That is what lets the AI's emphasis/emotion pass arrive after the user has already edited.
 
+import { changeLook, type LookChange } from "./look";
 import type { By, CaptionDoc, Emotion, Line, Position, StageStatus, Word, WordProsody } from "./types";
 
 // ---------- Ops ----------
 
 /** Style fields to change on a word. null removes the field (back to the default look). */
 export interface StyleChange {
+  emphasis?: boolean | null;
   color?: string | null;
   bold?: boolean | null;
   scale?: number | null;
@@ -32,6 +34,8 @@ export type Op =
   /** Moves only these lines. null = back to the global position. */
   | { op: "setLinePosition"; lineIds: string[]; position: Position | null; by: By }
   | { op: "setAccent"; color: string; by: By }
+  /** Fonts, sizes, upcoming words, shake and stretch; only the fields given change. Only the editor sends it. */
+  | { op: "setLook"; look: LookChange }
   | { op: "setStage"; stage: keyof CaptionDoc["stages"]; status: StageStatus };
 
 type OpOf<Name extends Op["op"]> = Extract<Op, { op: Name }>;
@@ -92,6 +96,8 @@ function applyOp(patch: Patch, op: Op) {
       return setLinePosition(patch, op);
     case "setAccent":
       return setAccent(patch, op);
+    case "setLook":
+      return setLook(patch, op);
     case "setStage":
       return setStage(patch, op);
   }
@@ -135,7 +141,7 @@ function setProsody(patch: Patch, op: OpOf<"setProsody">) {
   }
 }
 
-const STYLE_FIELDS = ["color", "bold", "scale", "solo", "stretch"] as const;
+const STYLE_FIELDS = ["emphasis", "color", "bold", "scale", "solo", "stretch"] as const;
 
 function setWordStyle(patch: Patch, op: OpOf<"setWordStyle">) {
   for (const id of op.wordIds) {
@@ -226,6 +232,11 @@ function setLinePosition(patch: Patch, op: OpOf<"setLinePosition">) {
 
 function setAccent(patch: Patch, op: OpOf<"setAccent">) {
   patch.doc.style.accent = op.color;
+  patch.changed = true;
+}
+
+function setLook(patch: Patch, op: OpOf<"setLook">) {
+  patch.doc.style.look = changeLook(patch.doc.style.look, op.look ?? {});
   patch.changed = true;
 }
 

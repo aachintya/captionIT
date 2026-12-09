@@ -169,7 +169,7 @@ function wordStyleOp(doc: CaptionDoc, input: z.infer<typeof WordStyleInput>): To
 
   const style: StyleChange = {};
   if (input.reset) {
-    Object.assign(style, { color: null, bold: null, scale: null, solo: null, stretch: null });
+    Object.assign(style, { emphasis: null, color: null, bold: null, scale: null, solo: null, stretch: null });
   }
   if (input.color !== undefined) {
     const color = normalizeColor(input.color);
