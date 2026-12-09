@@ -209,8 +209,8 @@ interface WordColorInputs {
  * A word's text colour. The first rule that applies wins:
  *   1. a colour the creator set on the word
  *   2. being said, on the highlight: the emotion's colour for text on its highlight
- *   3. being said: the emotion's colour
- *   4. a stressed word: the look's stressed colour, or the accent
+ *   3. a stressed word, said or not: the look's stressed colour, or the accent
+ *   4. being said: the emotion's colour
  *   5. any other word: the look's normal colour, or the emotion's text colour
  */
 function wordColor(inputs: WordColorInputs): string {
@@ -218,8 +218,8 @@ function wordColor(inputs: WordColorInputs): string {
   const setOnWord = word.style.color?.value;
   if (setOnWord !== undefined) return setOnWord;
   if (onHighlight) return emotionLook.onColor;
-  if (active) return emotionLook.color;
   if (emphasised) return captionLook.stressed.color ?? accent;
+  if (active) return emotionLook.color;
   return captionLook.normal.color ?? emotionLook.textColor;
 }
 
