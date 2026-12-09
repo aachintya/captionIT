@@ -3,27 +3,41 @@
 // Left column:   Preview         video with captions, as it will export
 //                AnalysisStages  Captions → Emphasis → Emotion progress
 // Right column:  CommandPanel    type or speak an edit ("free ko yellow karo")
-//                QuickControls   position and highlight colour, no AI
-//                LinesPanel      transcript: jump to a line, fix words, set emotions
+//                StylePanel      no-AI controls: position and highlight for all captions, or one word
+//                LinesPanel      transcript: search, jump to a caption, pick a word, set emotions
 //                ExportPanel     render and download the MP4
 //
 // This file only wires the panels together. Loading and polling the project
 // lives in useProject; each panel lives in its own file.
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { PlayerRef } from "@remotion/player";
-import { thisLine } from "@captionit/shared";
+import { thisLine, type Word } from "@captionit/shared";
 import { AnalysisStages } from "./AnalysisStages";
 import { CommandPanel } from "./CommandPanel";
 import { ExportPanel } from "./ExportPanel";
 import { LinesPanel } from "./LinesPanel";
 import { Preview, usePlayerTime } from "./Preview";
-import { QuickControls } from "./QuickControls";
+import { StylePanel } from "./StylePanel";
 import { useProject } from "./useProject";
 
 export function Editor({ id }: { id: string }) {
   const { project, doc, loadError, refresh, takeDoc, applyOps, saved } = useProject(id);
   const player = useRef<PlayerRef>(null);
   const currentTime = usePlayerTime(player, doc?.video);
+  // The word picked in the transcript. Remembered when switching back to "All captions",
+  // so the "This word" tab can return to it.
+  const [pickedWordId, setPickedWordId] = useState<string>();
+  const [editingWord, setEditingWord] = useState(false);
+
+  // Escape leaves word editing (unless typing in a field, where Escape means "undo my typing").
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      const typing = e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement;
+      if (e.key === "Escape" && !typing) setEditingWord(false);
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   if (loadError) {
     return (
@@ -44,8 +58,21 @@ export function Editor({ id }: { id: string }) {
   // What "is line" means right now: the line on screen, or in a silent gap the last one shown.
   const target = thisLine(doc.lines, currentTime);
 
+  // Look the picked word up in the latest doc, so its controls show the current style.
+  const pickedLine = doc.lines.find((line) => line.words.some((w) => w.id === pickedWordId));
+  const picked = pickedLine && { line: pickedLine, word: pickedLine.words.find((w) => w.id === pickedWordId)! };
+  const selected = editingWord ? picked : undefined;
+
   function seekTo(seconds: number) {
-    player.current?.seekTo(Math.round(seconds * fps));
+    player.current?.pause();
+    // Round up: the frame must be at or after the start, or the word isn't on screen yet.
+    player.current?.seekTo(Math.ceil(seconds * fps));
+  }
+
+  function selectWord(word: Word) {
+    setPickedWordId(word.id);
+    setEditingWord(true);
+    seekTo(word.start);
   }
 
   return (
@@ -58,8 +85,23 @@ export function Editor({ id }: { id: string }) {
       <section className="side">
         {project.status === "failed" && <p className="error">{project.error}</p>}
         <CommandPanel id={id} doc={doc} onDoc={takeDoc} thisLine={target} />
-        <QuickControls doc={doc} onOps={applyOps} />
-        <LinesPanel doc={doc} thisLine={target} onSeek={seekTo} onOps={applyOps} />
+        <StylePanel
+          doc={doc}
+          selected={selected}
+          canPickWord={Boolean(picked)}
+          pickedText={picked?.word.text}
+          onSelectAll={() => setEditingWord(false)}
+          onSelectWord={() => picked && selectWord(picked.word)}
+          onOps={applyOps}
+        />
+        <LinesPanel
+          doc={doc}
+          thisLine={target}
+          selectedWordId={selected?.word.id}
+          onSeek={seekTo}
+          onSelectWord={selectWord}
+          onOps={applyOps}
+        />
         <ExportPanel id={id} project={project} doc={doc} onStarted={refresh} saved={saved} />
       </section>
     </main>

@@ -16,7 +16,7 @@ export function QuickControls({ doc, onOps }: QuickControlsProps) {
   }
 
   return (
-    <div className="panel quick">
+    <div className="quick">
       <span>Position</span>
       <div className="seg">
         {POSITIONS.map((position) => (
