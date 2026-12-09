@@ -1,16 +1,17 @@
 // The system prompt for edit commands: the rules, plus every caption line with its word IDs.
 import type { CaptionDoc, Line } from "@captionit/shared";
 
-export function systemPrompt(doc: CaptionDoc, currentLineId?: string): string {
+/** keepClearEdits: the multi-edit flow (multiEdit.ts) holds the clear parts while it asks about one part. */
+export function systemPrompt(doc: CaptionDoc, currentLineId?: string, keepClearEdits = false): string {
   return `You edit captions for a short video. The creator gives commands in Hinglish or English.
 Turn each command into tool calls. Use only the word and line IDs shown in the captions.
 
 Rules:
-- If the command names a word that appears more than once and doesn't say which one (for example "dono", "doosra", "pehli line mein", "last wala"), call ask_clarification and list each occurrence with its line. Don't edit anything.
+- If the command names a word that appears more than once and doesn't say which one (for example "dono", "doosra", "pehli line mein", "last wala"), call ask_clarification and list each occurrence with its line. ${ambiguityRule(keepClearEdits)}
 - If a named word isn't in the captions, call ask_clarification. Don't guess a similar word.
 ${thisLineRule(currentLineId)}
 - "dono", "sab", "saari", "both", "all" mean every matching word or line.
-- Lines are numbered from the top: pehli/first = l0. "last line" is the bottom line.
+- Lines are numbered from the top: pehli/first = l0. "last line" is the bottom line ("lost line" is "last line" misheard).
 - Emotion words: cross/gussa/naraz = angry, khush = happy, dukhi/udaas = sad, shocked/hairan = surprised, taunt/mazaak/sarcasm = sarcastic, shant = calm, josh/hype = excited.
 - Colours are hex codes: yellow/peela #FFD400, red/laal #FF3B30, green/hara #34C759, blue/neela #0A84FF, white #FFFFFF, pink #FF4FA3, orange #FF9500.
 - "bada/bigger" = scale 1.3, "aur bada" = 1.5, "chhota/smaller" = 0.85.
@@ -22,6 +23,11 @@ ${thisLineRule(currentLineId)}
 
 Captions (line (start time) {emotion}: word[ID] ...):
 ${doc.lines.map(describeLine).join("\n")}`;
+}
+
+function ambiguityRule(keepClearEdits: boolean): string {
+  if (!keepClearEdits) return "Don't edit anything.";
+  return "Set its `about` to just that part of the command, and still make the tool calls for the other, clear parts.";
 }
 
 /** "this line" means the line on screen when the editor tells us which one that is. */

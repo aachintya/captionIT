@@ -67,6 +67,10 @@ const ClarificationInput = z.object({
     .array(z.string())
     .optional()
     .describe("Short answers the creator can tap, e.g. 'pehla free (line 1)'."),
+  about: z
+    .string()
+    .optional()
+    .describe("In a command with several parts: only the part this question is about, e.g. 'free ko yellow karo'."),
 });
 
 const TOOL_INPUTS = {
@@ -160,7 +164,7 @@ function toOp(doc: CaptionDoc, call: EditCall): ToolOutcome {
 
 export function toClarification(input: z.infer<typeof ClarificationInput>) {
   const options = (input.options ?? []).slice(0, MAX_OPTIONS);
-  return { question: input.question, options };
+  return { question: input.question, options, about: input.about };
 }
 
 function wordStyleOp(doc: CaptionDoc, input: z.infer<typeof WordStyleInput>): ToolOutcome {

@@ -18,8 +18,12 @@ export const NOT_UNDERSTOOD = 'Kuch samajh nahi aaya. Dobara bolo, jaise "free k
 
 /** e.g. `Done: "free" → yellow, bold; line 2 ("aaj ka din…") → happy` */
 export function describeOps(doc: CaptionDoc, ops: Op[]): string {
-  const parts = ops.map((op) => describeOp(doc, op)).filter(Boolean);
-  return "Done: " + parts.join("; ");
+  return "Done: " + listOps(doc, ops).join("; ");
+}
+
+/** One short description per op, e.g. `line 6 ("link bio mein…") → top`. */
+export function listOps(doc: CaptionDoc, ops: Op[]): string[] {
+  return ops.map((op) => describeOp(doc, op)).filter(Boolean);
 }
 
 function describeOp(doc: CaptionDoc, op: Op): string {
