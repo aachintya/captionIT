@@ -34,7 +34,9 @@ export const CaptionedVideo: React.FC<CaptionedVideoProps> = ({ doc }) => {
 
   return (
     <AbsoluteFill style={{ backgroundColor: "black" }}>
-      {doc.video.src ? <OffthreadVideo src={doc.video.src} style={{ width: "100%", height: "100%" }} /> : null}
+      {doc.video.src ? (
+        <OffthreadVideo src={doc.video.src} style={{ width: "100%", height: "100%" }} />
+      ) : null}
       <Captions doc={doc} t={t} frame={frame} fps={fps} />
     </AbsoluteFill>
   );
@@ -89,7 +91,8 @@ const Captions: React.FC<CaptionsProps> = ({ doc, t, frame, fps }) => {
 
   return (
     <AbsoluteFill style={{ alignItems: "center", ...placement }}>
-      {/* Words wrap like text, with a fixed gap, so a word's highlight or motion never shifts its neighbours. */}
+      {/* Words wrap like text, with a fixed gap, so a word's highlight or motion never shifts
+          its neighbours. */}
       <div
         style={{
           maxWidth: "88%",
@@ -143,10 +146,16 @@ const CaptionWord: React.FC<CaptionWordProps> = ({ word, t, fps, look, caption, 
   // Sizes are relative to the line's font size, which already includes the normal-word size.
   const size = word.style.scale?.value ?? (emphasised ? caption.stressed.size : 1);
 
-  // The word being said moves the emotion's way (× shake); elongated words stretch sideways while said (× stretch).
-  const move = active ? scaleMotion(look.activeWord(Math.round((t - word.start) * fps), fps), caption.shake) : NO_MOTION;
+  // The word being said moves the emotion's way (× shake); elongated words stretch sideways
+  // while said (× stretch).
+  const move = active
+    ? scaleMotion(look.activeWord(Math.round((t - word.start) * fps), fps), caption.shake)
+    : NO_MOTION;
   const stretch = elongated
-    ? interpolate(t, [word.start, word.end], [1, 1 + 0.1 * caption.stretch], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })
+    ? interpolate(t, [word.start, word.end], [1, 1 + 0.1 * caption.stretch], {
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+      })
     : 1;
   // Upcoming words: shown, dimmed, or hidden (still taking their space, so the line never jumps).
   const upcomingOpacity = caption.upcoming === "show" ? 1 : caption.upcoming === "dim" ? DIM_OPACITY : 0;
@@ -176,7 +185,8 @@ const CaptionWord: React.FC<CaptionWordProps> = ({ word, t, fps, look, caption, 
         ].join(" "),
         transformOrigin: "center 70%",
         opacity: spoken ? 1 : upcomingOpacity,
-        // On the highlight the outline isn't needed; everywhere else it keeps text readable on any background.
+        // On the highlight the outline isn't needed; everywhere else it keeps text readable on any
+        // background.
         WebkitTextStroke: onHighlight ? undefined : `${Math.max(1.5, px * 0.09)}px ${look.stroke}`,
         paintOrder: "stroke fill",
         textShadow: onHighlight ? undefined : shadows.join(", "),
