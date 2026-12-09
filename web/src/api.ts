@@ -25,6 +25,8 @@ export interface CommandResult {
   reply: string;
   question?: string; // set when the agent needs the creator to choose
   options?: string[];
+  /** Multi-edit commands: the edits held until the question is answered (saved together with it). */
+  waiting?: string[];
   skipped?: string[]; // changes not applied because the user had set those values
   ms?: number;
   sttMs?: number;
@@ -93,6 +95,15 @@ export function sendVoice(id: string, audio: Blob, history: History, currentLine
   return fetch(`/api/projects/${id}/voice`, { method: "POST", body: form }).then((resp) =>
     readJson<CommandResult>(resp),
   );
+}
+
+/** The question a multi-edit command is waiting on ({} if none): shown again after a reload. */
+export function getOpenQuestion(id: string) {
+  return fetch(`/api/projects/${id}/question`).then((resp) => readJson<CommandResult>(resp));
+}
+
+export function cancelQuestion(id: string) {
+  return fetch(`/api/projects/${id}/question`, { method: "DELETE" }).then((resp) => readJson<CommandResult>(resp));
 }
 
 export function patchDoc(id: string, ops: Op[]) {
