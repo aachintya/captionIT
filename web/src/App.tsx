@@ -1,9 +1,9 @@
 import { useEffect, useState, type MouseEvent } from "react";
-import { Upload } from "./Upload";
 import { Editor } from "./editor/Editor";
+import { Landing } from "./landing/Landing";
 
 /**
- * Two screens: upload ("/") and the editor ("/p/<project id>").
+ * Two screens: the landing page with upload ("/") and the editor ("/p/<project id>").
  * Uses the browser history API directly; a router library would be overkill for two routes.
  */
 export function App() {
@@ -28,6 +28,8 @@ export function App() {
 
   const projectId = path.match(/^\/p\/([a-z0-9]+)/)?.[1];
 
+  if (!projectId) return <Landing onUploaded={(id) => navigate(`/p/${id}`)} />;
+
   return (
     <div className="app">
       <header className="top">
@@ -37,11 +39,7 @@ export function App() {
         <span className="tagline">Hinglish captions that sound like you</span>
       </header>
 
-      {projectId ? (
-        <Editor id={projectId} />
-      ) : (
-        <Upload onUploaded={(id) => navigate(`/p/${id}`)} />
-      )}
+      <Editor id={projectId} />
     </div>
   );
 }
