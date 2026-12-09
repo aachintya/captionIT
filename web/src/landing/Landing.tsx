@@ -1,5 +1,5 @@
 // The landing page ("/"): what captionIT does, shown on a real reel, before anyone uploads.
-//   Header       logo and Upload
+//   Nav          sticky: logo (top), Demo / Voice edits / How it works, Upload
 //   Hero         headline, Upload and Try the demo, and the interactive reel beside them
 //   Voice edit   one recorded voice edit, before and after (a demo replay)
 //   Upload       the drop zone, for people who scrolled to the end
@@ -9,6 +9,7 @@ import { loadFont as loadDisplay } from "@remotion/google-fonts/BricolageGrotesq
 import { loadFont as loadBody } from "@remotion/google-fonts/DMSans";
 import { UploadDrop, useUpload } from "../Upload";
 import { HeroDemo, type HeroDemoHandle } from "./HeroDemo";
+import { LandingNav } from "./LandingNav";
 import { VoiceEditReplay } from "./VoiceEditReplay";
 import "./landing.css";
 
@@ -27,14 +28,7 @@ export function Landing({ onUploaded }: { onUploaded: (id: string) => void }) {
   return (
     <div className="landing">
       {upload.input}
-      <header className="l-top">
-        <span className="l-logo">
-          caption<b>IT</b>
-        </span>
-        <button className="btn small primary" onClick={upload.open} disabled={upload.uploading}>
-          Upload a reel
-        </button>
-      </header>
+      <LandingNav onUpload={upload.open} uploading={upload.uploading} />
 
       <section className="hero">
         <div className="hero-copy">
