@@ -1,5 +1,5 @@
 # captionIT: the API (serving the built editor) and the worker in one container.
-# Both use DATA_DIR=/data, which should be a persistent volume.
+# Both use DATA_DIR=/data: mount a persistent volume there (docker run -v, or the host's volume).
 #
 # x86-64 (linux/amd64) only: praat-parselmouth has no prebuilt Linux ARM package.
 FROM --platform=linux/amd64 node:22-bookworm-slim
@@ -40,6 +40,5 @@ ENV NODE_ENV=production \
     RENDER_CONCURRENCY=1 \
     RENDER_CACHE_MB=100
 EXPOSE 8080
-VOLUME /data
 
 CMD ["sh", "deploy/start.sh"]
